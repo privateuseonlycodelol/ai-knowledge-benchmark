@@ -8,3 +8,4 @@ data/*.sqlite-shm
 .env.local
 coverage/
 *.log
+tsconfig.tsbuildinfo

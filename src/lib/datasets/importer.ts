@@ -1304,11 +1304,12 @@ async function syncUrbanTransitLayout(limit: number): Promise<ItemCore[]> {
   try {
     const query = `
       SELECT ?system ?systemLabel ?cityLabel ?countryLabel ?inception ?stations WHERE {
-        ?system wdt:P31/wdt:P279* wd:Q707219;
-                wdt:P17 ?country.
-        OPTIONAL { ?system wdt:P131 ?city. }
+        VALUES ?type { wd:Q5503 wd:Q3407658 }
+        ?system wdt:P31 ?type;
+                wdt:P17 ?country;
+                wdt:P131 ?city.
         OPTIONAL { ?system wdt:P571 ?inception. }
-        OPTIONAL { ?system wdt:P1196 ?stations. }
+        OPTIONAL { ?system wdt:P1103 ?stations. }
         SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
       }
       LIMIT 300`;
@@ -1796,23 +1797,130 @@ function parseRestCountry(raw: Record<string, unknown>): RestCountry | null {
   };
 }
 
+async function fetchCountriesViaWikidataAndWorldBank(
+  codes: string[]
+): Promise<RestCountry[]> {
+  const wbUrl = `https://api.worldbank.org/v2/country/${codes.join(";")}?format=json&per_page=100`;
+  const valuesClause = codes.map((c) => `"${c}"`).join(" ");
+  const sparql = `SELECT ?code ?name ?capitalLabel ?currencyLabel ?currencyCode ?drivingLabel ?langLabel WHERE {
+    VALUES ?code { ${valuesClause} }
+    ?c wdt:P298 ?code ; rdfs:label ?name FILTER(LANG(?name)="en")
+    OPTIONAL { ?c wdt:P36 ?capital . ?capital rdfs:label ?capitalLabel FILTER(LANG(?capitalLabel)="en") }
+    OPTIONAL {
+      ?c wdt:P38 ?currency .
+      ?currency rdfs:label ?currencyLabel FILTER(LANG(?currencyLabel)="en")
+      OPTIONAL { ?currency wdt:P498 ?currencyCode }
+    }
+    OPTIONAL { ?c wdt:P1622 ?driving . ?driving rdfs:label ?drivingLabel FILTER(LANG(?drivingLabel)="en") }
+    OPTIONAL { ?c wdt:P37 ?lang . ?lang rdfs:label ?langLabel FILTER(LANG(?langLabel)="en") }
+  } LIMIT 250`;
+  const wdUrl = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`;
+
+  const [wbPayload, wdPayload] = await Promise.all([
+    fetchJson(wbUrl, {
+      headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+    }).catch(() => null),
+    fetchJson(wdUrl, {
+      headers: {
+        Accept: "application/sparql-results+json",
+        "User-Agent": USER_AGENT,
+      },
+    }).catch(() => null),
+  ]);
+
+  const byCode = new Map<string, RestCountry>();
+  if (Array.isArray(wbPayload) && wbPayload.length >= 2) {
+    for (const entry of asArray(wbPayload[1])) {
+      const rec = asRecord(entry);
+      if (!rec) continue;
+      const code = stringValue(rec["id"]) ?? "";
+      const commonName = stringValue(rec["name"]) ?? code;
+      if (!code) continue;
+      const regionRec = asRecord(rec["region"]);
+      const capitalCity = stringValue(rec["capitalCity"]);
+      byCode.set(code, {
+        code,
+        commonName,
+        officialName: commonName,
+        capitals: capitalCity ? [capitalCity] : [],
+        currencies: [],
+        languages: [],
+        carSide: null,
+        region: stringValue(regionRec?.["value"]) ?? null,
+        subregion: null,
+        independent: true,
+      });
+    }
+  }
+
+  const wdRecord = asRecord(wdPayload);
+  const resultsRecord = asRecord(wdRecord?.["results"]);
+  for (const bindingRaw of asArray(resultsRecord?.["bindings"])) {
+    const b = asRecord(bindingRaw);
+    if (!b) continue;
+    const val = (k: string): string | null => {
+      const field = asRecord(b[k]);
+      return stringValue(field?.["value"]) ?? null;
+    };
+    const code = val("code");
+    if (!code) continue;
+    const existing = byCode.get(code) ?? {
+      code,
+      commonName: val("name") ?? code,
+      officialName: val("name") ?? code,
+      capitals: [],
+      currencies: [],
+      languages: [],
+      carSide: null,
+      region: null,
+      subregion: null,
+      independent: true,
+    };
+    const cap = val("capitalLabel");
+    if (cap && !existing.capitals.includes(cap)) existing.capitals.push(cap);
+    const curName = val("currencyLabel");
+    const curCode = val("currencyCode");
+    if (curName) {
+      const resolvedCode = curCode ?? curName.slice(0, 3).toUpperCase();
+      if (!existing.currencies.some((c) => c.code === resolvedCode)) {
+        existing.currencies.push({ code: resolvedCode, name: curName });
+      }
+    }
+    const lang = val("langLabel");
+    if (lang && !existing.languages.includes(lang)) existing.languages.push(lang);
+    const driving = val("drivingLabel")?.toLowerCase();
+    if (driving) {
+      if (driving.includes("left")) existing.carSide = "left";
+      else if (driving.includes("right")) existing.carSide = "right";
+    }
+    byCode.set(code, existing);
+  }
+
+  return Array.from(byCode.values()).sort((a, b) => a.code.localeCompare(b.code));
+}
+
 async function fetchRestCountries(
   codes: string[],
   fields: string
 ): Promise<RestCountry[]> {
   const url = `https://restcountries.com/v3.1/alpha?codes=${codes.join(",")}&fields=${fields}`;
-  const payload = await fetchJson(url, {
-    headers: { Accept: "application/json", "User-Agent": USER_AGENT },
-  });
-  const rows = Array.isArray(payload) ? payload : [payload];
-  const countries: RestCountry[] = [];
-  for (const entry of rows) {
-    const record = asRecord(entry);
-    if (!record) continue;
-    const country = parseRestCountry(record);
-    if (country && country.code.length > 0) countries.push(country);
+  try {
+    const payload = await fetchJson(url, {
+      headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+    });
+    const rows = Array.isArray(payload) ? payload : [payload];
+    const countries: RestCountry[] = [];
+    for (const entry of rows) {
+      const record = asRecord(entry);
+      if (!record) continue;
+      const country = parseRestCountry(record);
+      if (country && country.code.length > 0) countries.push(country);
+    }
+    if (countries.length > 0) return countries;
+  } catch {
+    // Fall through to authoritative Wikidata + World Bank fallback
   }
-  return countries;
+  return fetchCountriesViaWikidataAndWorldBank(codes);
 }
 
 interface WorldBankValue {
