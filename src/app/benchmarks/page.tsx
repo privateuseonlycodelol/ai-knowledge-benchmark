@@ -20,7 +20,7 @@ import {
   EmptyState,
   PageHeader,
 } from "@/components/ui/primitives";
-import { BENCHMARK_MAP } from "@/lib/domain/benchmarks";
+import { BENCHMARK_MAP, BENCHMARK_SLUGS } from "@/lib/domain/benchmarks";
 import {
   CATEGORY_MAP,
   EVALUATION_CATEGORIES,
@@ -526,6 +526,13 @@ export default function BenchmarksPage() {
     Partial<Record<BenchmarkSlug, { ok: boolean; text: string }>>
   >({});
   const [refreshTick, setRefreshTick] = useState(0);
+  const [syncAllLimit, setSyncAllLimit] = useState(20);
+  const [syncAllRunning, setSyncAllRunning] = useState(false);
+  const [syncAllProgress, setSyncAllProgress] = useState<string | null>(null);
+  const [syncAllFeedback, setSyncAllFeedback] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -557,7 +564,70 @@ export default function BenchmarksPage() {
     [benchmarks]
   );
 
+  async function handleSyncAll() {
+    if (syncAllRunning) return;
+    setSyncAllRunning(true);
+    setSyncAllFeedback(null);
+    let okCount = 0;
+    const failures: string[] = [];
+    try {
+      for (const [index, slug] of BENCHMARK_SLUGS.entries()) {
+        const definition = BENCHMARK_MAP[slug];
+        const label = definition?.name ?? slug;
+        setSyncAllProgress(`Syncing ${index + 1}/6: ${label}...`);
+        setSyncingSlug(slug);
+        try {
+          const res = await fetch(`/api/benchmarks/${slug}/sync`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ limit: syncAllLimit }),
+          });
+          if (!res.ok) {
+            const body = await res.text().catch(() => "");
+            throw new Error(
+              `Sync failed (${res.status})${body ? `: ${body.slice(0, 200)}` : ""}`
+            );
+          }
+          const payload: { version: DatasetVersionRecord } = await res.json();
+          okCount += 1;
+          setSyncFeedback((prev) => ({
+            ...prev,
+            [slug]: statusMessage(
+              true,
+              `Synced ${formatInt(payload.version.itemCount)} items · version ${payload.version.version} · sha256 ${shortChecksum(payload.version.sha256)}`
+            ),
+          }));
+        } catch (err) {
+          const message =
+            err instanceof Error ? err.message : "Sync failed.";
+          failures.push(`${definition?.shortName ?? slug}: ${message}`);
+          setSyncFeedback((prev) => ({
+            ...prev,
+            [slug]: statusMessage(false, message),
+          }));
+        }
+      }
+      setRefreshTick((t) => t + 1);
+      setSyncAllFeedback(
+        failures.length === 0
+          ? {
+              ok: true,
+              text: `All 6 benchmarks synced (${okCount}/6) with a limit of ${syncAllLimit} items each.`,
+            }
+          : {
+              ok: false,
+              text: `Synced ${okCount}/6 benchmarks. Failed: ${failures.join("; ")}`,
+            }
+      );
+    } finally {
+      setSyncAllProgress(null);
+      setSyncingSlug(null);
+      setSyncAllRunning(false);
+    }
+  }
+
   async function handleSync(slug: BenchmarkSlug) {
+    if (syncAllRunning) return;
     const limit = syncLimits[slug] ?? 40;
     setSyncingSlug(slug);
     setSyncFeedback((prev) => ({ ...prev, [slug]: undefined }));
@@ -599,6 +669,30 @@ export default function BenchmarksPage() {
         eyebrow="Benchmarks &amp; datasets"
         title="Benchmarks &amp; Dataset Management"
         description="All six City &amp; Travel suites with weights, evidence tiers, live sources, and limitations. Sync open data to create a versioned, checksummed dataset, or import a curated JSONL file."
+        actions={
+          <div className="flex flex-wrap items-end gap-2">
+            <div className="w-36">
+              <label htmlFor="sync-all-limit" className={labelCls}>
+                Per-benchmark limit
+              </label>
+              <select
+                id="sync-all-limit"
+                className={inputCls}
+                value={syncAllLimit}
+                disabled={syncAllRunning}
+                onChange={(e) => setSyncAllLimit(Number(e.target.value))}
+              >
+                {SYNC_LIMIT_OPTIONS.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+            <Button onClick={() => void handleSyncAll()} disabled={syncAllRunning || loading}>
+              <RefreshCw className={`h-4 w-4 ${syncAllRunning ? "animate-spin" : ""}`} aria-hidden />
+              {syncAllRunning ? "Syncing all…" : "Sync All 6 Benchmarks"}
+            </Button>
+          </div>
+        }
       >
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge variant="neutral">
@@ -606,6 +700,33 @@ export default function BenchmarksPage() {
           </Badge>
           <Badge variant="verified">SHA-256 versioned snapshots</Badge>
         </div>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          Syncing downloads real open-data questions from OpenFlights,
+          Open-Meteo, World Bank, Wikidata, and OpenStreetMap into your
+          local database.
+        </p>
+        {syncAllProgress ? (
+          <p className="mt-2 text-sm font-medium text-neutral-900 dark:text-neutral-50" role="status" aria-live="polite">
+            {syncAllProgress}
+          </p>
+        ) : null}
+        {syncAllFeedback ? (
+          <p
+            className={`mt-2 flex max-w-3xl items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
+              syncAllFeedback.ok
+                ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
+                : "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"
+            }`}
+            role="status"
+          >
+            {syncAllFeedback.ok ? (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            ) : (
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            )}
+            {syncAllFeedback.text}
+          </p>
+        ) : null}
       </PageHeader>
 
       {error ? (
@@ -802,7 +923,7 @@ export default function BenchmarksPage() {
                     </div>
                     <Button
                       onClick={() => void handleSync(def.slug)}
-                      disabled={syncing || !def.liveSyncSupported}
+                      disabled={syncing || syncAllRunning || !def.liveSyncSupported}
                     >
                       <RefreshCw className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`} aria-hidden />
                       {syncing ? "Syncing…" : "Sync Live Open Data"}

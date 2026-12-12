@@ -6,6 +6,8 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  Copy,
+  Download,
   KeyRound,
   Pause,
   Play,
@@ -28,10 +30,12 @@ import type {
   BenchmarkDefinition,
   BenchmarkSlug,
   DatasetVersionRecord,
+  DetailedEvaluationReport,
   EvaluationRunRecord,
   ProviderId,
   RunStatus,
 } from "@/lib/domain/types";
+import type { GeneratedPromptPack } from "@/lib/engine/pack";
 
 interface ProvidersResponse {
   providers: ProviderStatus[];
@@ -56,6 +60,32 @@ interface EvaluationsResponse {
 interface CreateRunResponse {
   run: EvaluationRunRecord;
 }
+
+interface PackResponse {
+  pack: GeneratedPromptPack;
+}
+
+interface ImportResponsesResponse {
+  run: EvaluationRunRecord;
+  parsedCount: number;
+  missingCount: number;
+  report: DetailedEvaluationReport;
+}
+
+type ZeroKeySourceMode = "web_interface" | "t3_code" | "manual_import";
+type ZkSampleChoice = "3" | "5" | "10" | "20" | "all";
+type EvalMode = "zero-key" | "direct";
+
+const ZK_PROVIDER_FALLBACK: Array<{ id: ProviderId; label: string }> = [
+  { id: "openai", label: "OpenAI" },
+  { id: "anthropic", label: "Anthropic" },
+  { id: "gemini", label: "Gemini" },
+  { id: "xai", label: "xAI" },
+  { id: "deepseek", label: "DeepSeek" },
+  { id: "meta-llama", label: "Meta Llama" },
+  { id: "mistral", label: "Mistral" },
+  { id: "custom", label: "Custom" },
+];
 
 const STATUS_VARIANTS: Record<
   RunStatus,
@@ -152,6 +182,28 @@ export default function EvaluatePage() {
   const [monitorError, setMonitorError] = useState<string | null>(null);
   const runsRef = useRef<EvaluationRunRecord[]>([]);
 
+  // Zero-Key Mode state
+  const [mode, setMode] = useState<EvalMode>("direct");
+  const modeTouchedRef = useRef(false);
+  const [zkBenchmarks, setZkBenchmarks] = useState<BenchmarkSlug[]>([]);
+  const zkTouchedRef = useRef(false);
+  const [zkSample, setZkSample] = useState<ZkSampleChoice>("5");
+  const [pack, setPack] = useState<GeneratedPromptPack | null>(null);
+  const [packGenerating, setPackGenerating] = useState(false);
+  const [packError, setPackError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [zkRawOutput, setZkRawOutput] = useState("");
+  const [zkSourceMode, setZkSourceMode] =
+    useState<ZeroKeySourceMode>("web_interface");
+  const [zkProviderId, setZkProviderId] = useState<ProviderId>("openai");
+  const [zkModelId, setZkModelId] = useState("");
+  const [zkDisplayName, setZkDisplayName] = useState("");
+  const [zkReasoning, setZkReasoning] = useState(false);
+  const [zkNotes, setZkNotes] = useState("");
+  const [zkImporting, setZkImporting] = useState(false);
+  const [zkImportError, setZkImportError] = useState<string | null>(null);
+  const [zkResult, setZkResult] = useState<ImportResponsesResponse | null>(null);
+
   function setField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
@@ -226,6 +278,42 @@ export default function EvaluatePage() {
     };
   }, [hasActiveRuns]);
 
+  // Default to Zero-Key Mode when no provider has a server API key configured.
+  useEffect(() => {
+    if (modeTouchedRef.current) return;
+    if (providers.length === 0) return;
+    if (!providers.some((p) => p.configured)) setMode("zero-key");
+  }, [providers]);
+
+  // Pre-select every synced benchmark for the prompt pack (until user edits).
+  useEffect(() => {
+    if (zkTouchedRef.current) return;
+    if (benchmarks.length === 0) return;
+    const synced = benchmarks
+      .filter((b) => (b.latestVersion?.itemCount ?? 0) > 0)
+      .map((b) => b.definition.slug);
+    if (synced.length > 0) setZkBenchmarks(synced);
+  }, [benchmarks]);
+
+  const syncedZkSlugs = useMemo(
+    () =>
+      benchmarks
+        .filter((b) => (b.latestVersion?.itemCount ?? 0) > 0)
+        .map((b) => b.definition.slug),
+    [benchmarks]
+  );
+
+  const zkHallucinationPct = useMemo(() => {
+    if (!zkResult) return null;
+    let total = 0;
+    let incorrect = 0;
+    for (const score of zkResult.report.benchmarkScores) {
+      total += score.total;
+      incorrect += score.incorrect;
+    }
+    return total > 0 ? (incorrect / total) * 100 : null;
+  }, [zkResult]);
+
   const benchmarkBySlug = useMemo(() => {
     const map = new Map<BenchmarkSlug, BenchmarkListEntry>();
     for (const entry of benchmarks) map.set(entry.definition.slug, entry);
@@ -236,6 +324,140 @@ export default function EvaluatePage() {
     setSelectedBenchmarks((prev) =>
       checked ? [...new Set([...prev, slug])] : prev.filter((s) => s !== slug)
     );
+  }
+
+  function toggleZkBenchmark(slug: BenchmarkSlug, checked: boolean) {
+    zkTouchedRef.current = true;
+    setZkBenchmarks((prev) =>
+      checked ? [...new Set([...prev, slug])] : prev.filter((s) => s !== slug)
+    );
+  }
+
+  function selectAllSyncedZk() {
+    zkTouchedRef.current = true;
+    setZkBenchmarks(syncedZkSlugs);
+  }
+
+  function selectMode(next: EvalMode) {
+    modeTouchedRef.current = true;
+    setMode(next);
+  }
+
+  async function handleGeneratePack() {
+    setPackError(null);
+    setCopied(false);
+    if (zkBenchmarks.length === 0) {
+      setPackError("Select at least one synced benchmark.");
+      return;
+    }
+    setPackGenerating(true);
+    try {
+      const res = await fetch("/api/evaluations/pack", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          benchmarks: zkBenchmarks,
+          sampleSizePerBenchmark:
+            zkSample === "all" ? null : Number(zkSample),
+        }),
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(
+          `Prompt pack failed (${res.status})${body ? `: ${body.slice(0, 300)}` : ""}`
+        );
+      }
+      const payload: PackResponse = await res.json();
+      setPack(payload.pack);
+      setZkResult(null);
+      setZkImportError(null);
+    } catch (err) {
+      setPackError(err instanceof Error ? err.message : "Failed to generate prompt pack.");
+    } finally {
+      setPackGenerating(false);
+    }
+  }
+
+  async function handleCopyPack() {
+    if (!pack) return;
+    try {
+      await navigator.clipboard.writeText(pack.promptText);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = pack.promptText;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2500);
+  }
+
+  function handleDownloadPack() {
+    if (!pack) return;
+    const blob = new Blob([pack.promptText], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `prompt-pack-${pack.packId.slice(0, 8)}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleGradePack() {
+    setZkImportError(null);
+    if (!pack) {
+      setZkImportError("Generate a prompt pack first.");
+      return;
+    }
+    if (!zkModelId.trim()) {
+      setZkImportError("Model Name / ID is required.");
+      return;
+    }
+    if (!zkRawOutput.trim()) {
+      setZkImportError("Paste the model's reply first.");
+      return;
+    }
+    setZkImporting(true);
+    try {
+      const res = await fetch("/api/evaluations/import-responses", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          modelId: zkModelId.trim(),
+          ...(zkDisplayName.trim()
+            ? { modelDisplayName: zkDisplayName.trim() }
+            : {}),
+          providerId: zkProviderId,
+          sourceMode: zkSourceMode,
+          reasoningEnabled: zkReasoning,
+          benchmarks: pack.benchmarks,
+          datasetVersions: pack.datasetVersions,
+          itemIds: pack.items.map((item) => item.itemId),
+          rawOutput: zkRawOutput,
+          ...(zkNotes.trim() ? { notes: zkNotes.trim() } : {}),
+        }),
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(
+          `Grading failed (${res.status})${body ? `: ${body.slice(0, 300)}` : ""}`
+        );
+      }
+      const payload: ImportResponsesResponse = await res.json();
+      setZkResult(payload);
+      setRuns((prev) => [payload.run, ...prev.filter((r) => r.id !== payload.run.id)]);
+      runsRef.current = [payload.run, ...runsRef.current.filter((r) => r.id !== payload.run.id)];
+    } catch (err) {
+      setZkImportError(err instanceof Error ? err.message : "Failed to grade responses.");
+    } finally {
+      setZkImporting(false);
+    }
   }
 
   function pickSampleModel(modelId: string) {
@@ -370,6 +592,319 @@ export default function EvaluatePage() {
         </Card>
       ) : null}
 
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Evaluation mode">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "zero-key"}
+          onClick={() => selectMode("zero-key")}
+          className={
+            mode === "zero-key"
+              ? "rounded-lg border border-neutral-900 bg-neutral-900 px-4 py-2 text-sm font-semibold text-white shadow-sm dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
+              : "rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 shadow-sm hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
+          }
+        >
+          Zero-Key Mode (Web Chat / T3 Code)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "direct"}
+          onClick={() => selectMode("direct")}
+          className={
+            mode === "direct"
+              ? "rounded-lg border border-neutral-900 bg-neutral-900 px-4 py-2 text-sm font-semibold text-white shadow-sm dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
+              : "rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 shadow-sm hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
+          }
+        >
+          Direct API Mode (Automated Runner)
+        </button>
+      </div>
+
+      {mode === "zero-key" ? (
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Step 1 — Pick questions for the prompt pack</CardTitle>
+              <CardDescription>
+                No API key needed. Generate a prompt pack, paste it into any
+                web chat or T3 Code, then paste the reply back below for
+                deterministic grading.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button size="sm" variant="secondary" onClick={selectAllSyncedZk}>
+                    Select All Synced
+                  </Button>
+                  <span className="tnum text-xs text-neutral-500 dark:text-neutral-400">
+                    {syncedZkSlugs.length} benchmark(s) synced · {zkBenchmarks.length} selected
+                  </span>
+                </div>
+                {syncedZkSlugs.length === 0 && !loadingMeta ? (
+                  <p className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+                    <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
+                    No benchmarks are synced yet.
+                    <Link href="/benchmarks" className="font-medium underline underline-offset-4">
+                      Go to Benchmarks to sync data first
+                    </Link>
+                  </p>
+                ) : null}
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {BENCHMARKS.map((benchmark) => {
+                    const entry = benchmarkBySlug.get(benchmark.slug);
+                    const itemCount = entry?.latestVersion?.itemCount ?? 0;
+                    const synced = itemCount > 0;
+                    const checked = zkBenchmarks.includes(benchmark.slug);
+                    return (
+                      <label
+                        key={benchmark.slug}
+                        className={
+                          synced
+                            ? "flex cursor-pointer items-start gap-3 rounded-lg border border-neutral-200 px-3 py-2.5 dark:border-neutral-800"
+                            : "flex cursor-not-allowed items-start gap-3 rounded-lg border border-neutral-200 px-3 py-2.5 opacity-60 dark:border-neutral-800"
+                        }
+                      >
+                        <input
+                          type="checkbox"
+                          className="mt-0.5 h-4 w-4 rounded border-neutral-300 accent-neutral-900 dark:border-neutral-700"
+                          checked={checked}
+                          disabled={!synced}
+                          onChange={(e) => toggleZkBenchmark(benchmark.slug, e.target.checked)}
+                        />
+                        <span>
+                          <span className="block text-sm font-medium text-neutral-900 dark:text-neutral-50">
+                            {benchmark.shortName}
+                          </span>
+                          <span className="tnum mt-0.5 block text-xs text-neutral-500 dark:text-neutral-400">
+                            {synced
+                              ? `${formatInt(itemCount)} synced items (${entry?.latestVersion?.version ?? ""})`
+                              : "Not synced yet"}
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+                <div className="w-56">
+                  <label htmlFor="zk-sample" className={labelCls}>
+                    Questions per benchmark
+                  </label>
+                  <select
+                    id="zk-sample"
+                    className={inputCls}
+                    value={zkSample}
+                    onChange={(e) => setZkSample(e.target.value as ZkSampleChoice)}
+                  >
+                    <option value="3">3 questions</option>
+                    <option value="5">5 questions</option>
+                    <option value="10">10 questions</option>
+                    <option value="20">20 questions</option>
+                    <option value="all">All synced questions</option>
+                  </select>
+                </div>
+                {packError ? (
+                  <p className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300" role="alert">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    {packError}
+                  </p>
+                ) : null}
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button onClick={() => void handleGeneratePack()} disabled={packGenerating || zkBenchmarks.length === 0}>
+                    {packGenerating ? "Generating…" : "Generate Prompt Pack"}
+                  </Button>
+                  <span className="tnum text-xs text-neutral-500 dark:text-neutral-400">
+                    {zkBenchmarks.length} benchmark(s) · {zkSample === "all" ? "all questions each" : `${zkSample} questions each`}
+                  </span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {pack ? (
+            <Card>
+              <CardHeader>
+                <CardTitle>Step 2 — Copy the prompt into any chat model</CardTitle>
+                <CardDescription>
+                  Paste into ChatGPT, Claude.ai, Gemini, DeepSeek web, or T3 Code (turn off web search for fair closed-book scoring).
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <Badge variant="info">
+                    <span className="tnum">{pack.itemCount} questions</span>
+                  </Badge>
+                  {Object.entries(pack.datasetVersions).map(([slug, versionId]) => (
+                    <Badge key={slug} variant="neutral">
+                      <span className="font-mono" title={versionId}>
+                        {slug}: {versionId.slice(0, 8)}…
+                      </span>
+                    </Badge>
+                  ))}
+                </div>
+                <pre className="max-h-96 overflow-auto rounded-lg bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-pre-wrap text-neutral-100 dark:bg-neutral-900">
+                  {pack.promptText}
+                </pre>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Button onClick={() => void handleCopyPack()}>
+                    {copied ? (
+                      <CheckCircle2 className="h-4 w-4" aria-hidden />
+                    ) : (
+                      <Copy className="h-4 w-4" aria-hidden />
+                    )}
+                    {copied ? "Copied!" : "Copy Prompt Pack"}
+                  </Button>
+                  <Button variant="secondary" onClick={handleDownloadPack}>
+                    <Download className="h-4 w-4" aria-hidden />
+                    Download .txt
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Step 3 — Paste the reply and grade it</CardTitle>
+              <CardDescription>
+                Paste the full reply (including each [Qn | ITEM:...] header).
+                Every question is graded deterministically against the pinned
+                dataset version; missing answers count as unanswered.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div>
+                  <label htmlFor="zk-raw" className={labelCls}>Model reply *</label>
+                  <textarea
+                    id="zk-raw"
+                    className="min-h-48 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 font-mono text-xs text-neutral-900 shadow-sm outline-none focus:ring-2 focus:ring-neutral-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-neutral-500"
+                    value={zkRawOutput}
+                    onChange={(e) => setZkRawOutput(e.target.value)}
+                    placeholder={"[Q1 | ITEM:<itemId>]\nFINAL ANSWER: B"}
+                    spellCheck={false}
+                  />
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="zk-source" className={labelCls}>Source</label>
+                    <select id="zk-source" className={inputCls} value={zkSourceMode}
+                      onChange={(e) => setZkSourceMode(e.target.value as ZeroKeySourceMode)}>
+                      <option value="web_interface">Web Interface</option>
+                      <option value="t3_code">T3 Code</option>
+                      <option value="manual_import">Manual Import</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="zk-provider" className={labelCls}>Provider</label>
+                    <select id="zk-provider" className={inputCls} value={zkProviderId}
+                      onChange={(e) => setZkProviderId(e.target.value as ProviderId)}>
+                      {providers.length > 0
+                        ? providers.map((provider) => (
+                            <option key={provider.id} value={provider.id}>
+                              {provider.displayName}
+                            </option>
+                          ))
+                        : ZK_PROVIDER_FALLBACK.map((provider) => (
+                            <option key={provider.id} value={provider.id}>
+                              {provider.label}
+                            </option>
+                          ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="zk-model" className={labelCls}>Model Name / ID *</label>
+                    <input id="zk-model" className={inputCls} value={zkModelId}
+                      onChange={(e) => setZkModelId(e.target.value)}
+                      placeholder="e.g. gpt-5 (web) or claude-sonnet (T3 Code)" />
+                  </div>
+                  <div>
+                    <label htmlFor="zk-display" className={labelCls}>Model display name (optional)</label>
+                    <input id="zk-display" className={inputCls} value={zkDisplayName}
+                      onChange={(e) => setZkDisplayName(e.target.value)}
+                      placeholder="Defaults to Model Name / ID" />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-300">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4 rounded border-neutral-300 accent-neutral-900 dark:border-neutral-700"
+                        checked={zkReasoning}
+                        onChange={(e) => setZkReasoning(e.target.checked)}
+                      />
+                      Reasoning was enabled in the chat model
+                    </label>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label htmlFor="zk-notes" className={labelCls}>Notes (optional)</label>
+                    <input id="zk-notes" className={inputCls} value={zkNotes}
+                      onChange={(e) => setZkNotes(e.target.value)}
+                      placeholder="Stored with the run for audit context" />
+                  </div>
+                </div>
+                {zkImportError ? (
+                  <p className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300" role="alert">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    {zkImportError}
+                  </p>
+                ) : null}
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button onClick={() => void handleGradePack()} disabled={zkImporting || !pack}>
+                    {zkImporting ? "Grading…" : "Grade & Save to Leaderboard"}
+                  </Button>
+                  {!pack ? (
+                    <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Generate a prompt pack in Step 1 first.
+                    </span>
+                  ) : null}
+                </div>
+                {zkResult ? (
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-4 dark:border-emerald-900 dark:bg-emerald-950/60" role="status">
+                    <p className="flex items-center gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-200">
+                      <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
+                      Scored and saved to the leaderboard
+                    </p>
+                    <div className="tnum mt-3 grid gap-3 text-sm text-emerald-900 dark:text-emerald-100 sm:grid-cols-3">
+                      <p>
+                        Parsed {zkResult.parsedCount}/{zkResult.run.totalItems} items
+                        {zkResult.missingCount > 0 ? ` (${zkResult.missingCount} missing)` : ""}
+                      </p>
+                      <p>
+                        Overall Score:{" "}
+                        {zkResult.report.aggregate.rawWeightedPct !== null
+                          ? `${zkResult.report.aggregate.rawWeightedPct.toFixed(1)}%`
+                          : "—"}
+                        {zkResult.report.aggregate.ci95
+                          ? ` (95% CI ${zkResult.report.aggregate.ci95.lower.toFixed(1)}–${zkResult.report.aggregate.ci95.upper.toFixed(1)}%)`
+                          : ""}
+                      </p>
+                      <p>
+                        Hallucination Rate:{" "}
+                        {zkHallucinationPct !== null ? `${zkHallucinationPct.toFixed(1)}%` : "—"}
+                      </p>
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-4">
+                      <Link
+                        href={`/reports/${zkResult.run.id}`}
+                        className="inline-flex items-center gap-1 text-sm font-medium text-emerald-900 underline-offset-4 hover:underline dark:text-emerald-100"
+                      >
+                        View Full Report {"->"}
+                      </Link>
+                      <Link
+                        href="/compare"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-emerald-900 underline-offset-4 hover:underline dark:text-emerald-100"
+                      >
+                        Compare Models {"->"}
+                      </Link>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      ) : (
       <div className="grid gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-3">
           <CardHeader>
@@ -778,6 +1313,7 @@ export default function EvaluatePage() {
           </Card>
         </div>
       </div>
+      )}
     </div>
   );
 }
