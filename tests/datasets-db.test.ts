@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createRepository,
@@ -7,6 +8,7 @@ import {
   type UpsertResultInput,
 } from "../src/lib/db/repository";
 import {
+  deterministicHashOrder,
   importBenchmarkFromJsonl,
   syncBenchmarkFromLiveSource,
 } from "../src/lib/datasets/importer";
@@ -605,18 +607,58 @@ function mockClimatePayload(latitude: string): Record<string, unknown> {
   };
 }
 
+function daysInMonthForYear(year: number, month: number): number {
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const table = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return table[month] as number;
+}
+
+function mockClimatePayload5yr(latitude: string): Record<string, unknown> {
+  const baseMax = [5, 7, 11, 16, 21, 25, 28, 27, 22, 16, 10, 6];
+  const basePrecip = [6, 2, 1.5, 1, 0.8, 0.4, 0.3, 0.6, 1.2, 2, 3, 3.5];
+  let seed = 17;
+  for (const ch of latitude) seed += ch.charCodeAt(0);
+  const times: string[] = [];
+  const temperature_2m_max: number[] = [];
+  const temperature_2m_min: number[] = [];
+  const precipitation_sum: number[] = [];
+  for (let year = 2020; year <= 2024; year += 1) {
+    for (let month = 0; month < 12; month += 1) {
+      const days = daysInMonthForYear(year, month);
+      for (let day = 1; day <= days; day += 1) {
+        const mm = String(month + 1).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        times.push(`${year}-${mm}-${dd}`);
+        const max = (baseMax[month] as number) + (year - 2020) * 0.5;
+        temperature_2m_max.push(max);
+        temperature_2m_min.push(max - 7);
+        precipitation_sum.push(basePrecip[month] as number);
+      }
+    }
+  }
+  return {
+    elevation: 50 + (seed % 1800),
+    daily: { time: times, temperature_2m_max, temperature_2m_min, precipitation_sum },
+  };
+}
+
 const MOCK_PPP: Record<string, number> = {
-  CHE: 1.7, NOR: 1.6, SGP: 1.5, USA: 1.42, AUS: 1.38, NZL: 1.35, GBR: 1.3,
-  CAN: 1.28, DEU: 1.15, FRA: 1.12, JPN: 1.1, ITA: 1.08, ESP: 1.05, KOR: 1.02,
-  POL: 0.95, TUR: 0.9, BRA: 0.85, MEX: 0.8, ARG: 0.78, ZAF: 0.72, CHN: 0.7,
-  IND: 0.65, IDN: 0.6, EGY: 0.55,
+  CHE: 1.7, NOR: 1.6, ISL: 1.55, SGP: 1.5, DNK: 1.48, SWE: 1.44, USA: 1.42,
+  AUS: 1.38, NZL: 1.35, NLD: 1.32, GBR: 1.3, IRL: 1.27, CAN: 1.28, DEU: 1.15,
+  CZE: 1.13, FRA: 1.12, JPN: 1.1, ITA: 1.08, ESP: 1.05, KOR: 1.02, PRT: 0.99,
+  HUN: 0.97, POL: 0.95, MYS: 0.94, CHL: 0.93, GRC: 0.91, TUR: 0.9, BRA: 0.85,
+  MEX: 0.8, ARG: 0.78, THA: 0.76, ZAF: 0.72, COL: 0.71, CHN: 0.7, VNM: 0.68,
+  IND: 0.65, MAR: 0.62, IDN: 0.6, PHL: 0.57, EGY: 0.55, KEN: 0.52,
 };
 
 const MOCK_GDP_PPP: Record<string, number> = {
-  CHE: 84000, NOR: 80000, SGP: 78000, USA: 69000, AUS: 64000, DEU: 61000,
-  CAN: 58000, GBR: 56000, FRA: 56000, KOR: 54000, ITA: 52000, NZL: 50000,
-  ESP: 49000, JPN: 48000, POL: 42000, TUR: 38000, ARG: 24000, CHN: 23000,
-  MEX: 22000, BRA: 19000, EGY: 17000, ZAF: 16000, IDN: 15000, IND: 9000,
+  IRL: 98000, CHE: 84000, NOR: 80000, SGP: 78000, ISL: 72000, USA: 69000,
+  NLD: 67000, DNK: 68000, AUS: 64000, SWE: 63000, DEU: 61000, CAN: 58000,
+  GBR: 56000, FRA: 56000, KOR: 54000, ITA: 52000, NZL: 50000, ESP: 49000,
+  CZE: 47000, JPN: 48000, PRT: 45000, POL: 42000, HUN: 39000, TUR: 38000,
+  GRC: 37000, CHL: 36000, MYS: 32000, ARG: 24000, THA: 24000, COL: 23000,
+  CHN: 23000, MEX: 22000, BRA: 19000, EGY: 17000, ZAF: 16000, IDN: 15000,
+  VNM: 14000, PHL: 12000, MAR: 10000, IND: 9000, KEN: 6500,
 };
 
 interface MockCountry {
@@ -654,6 +696,22 @@ const MOCK_COUNTRIES: Record<string, MockCountry> = {
   EGY: { name: "Egypt", capital: "Cairo", currencyCode: "EGP", currencyName: "Egyptian pound", language: "Arabic", carSide: "right" },
   TUR: { name: "Turkey", capital: "Ankara", currencyCode: "TRY", currencyName: "Turkish lira", language: "Turkish", carSide: "right" },
   THA: { name: "Thailand", capital: "Bangkok", currencyCode: "THB", currencyName: "Thai baht", language: "Thai", carSide: "left" },
+  ISL: { name: "Iceland", capital: "Reykjavik", currencyCode: "ISK", currencyName: "Icelandic krona", language: "Icelandic", carSide: "right" },
+  DNK: { name: "Denmark", capital: "Copenhagen", currencyCode: "DKK", currencyName: "Danish krone", language: "Danish", carSide: "right" },
+  SWE: { name: "Sweden", capital: "Stockholm", currencyCode: "SEK", currencyName: "Swedish krona", language: "Swedish", carSide: "right" },
+  NLD: { name: "Netherlands", capital: "Amsterdam", currencyCode: "EUR", currencyName: "Euro", language: "Dutch", carSide: "right" },
+  IRL: { name: "Ireland", capital: "Dublin", currencyCode: "EUR", currencyName: "Euro", language: "English", carSide: "left" },
+  PRT: { name: "Portugal", capital: "Lisbon", currencyCode: "EUR", currencyName: "Euro", language: "Portuguese", carSide: "right" },
+  GRC: { name: "Greece", capital: "Athens", currencyCode: "EUR", currencyName: "Euro", language: "Greek", carSide: "right" },
+  CZE: { name: "Czechia", capital: "Prague", currencyCode: "CZK", currencyName: "Czech koruna", language: "Czech", carSide: "right" },
+  HUN: { name: "Hungary", capital: "Budapest", currencyCode: "HUF", currencyName: "Hungarian forint", language: "Hungarian", carSide: "right" },
+  CHL: { name: "Chile", capital: "Santiago", currencyCode: "CLP", currencyName: "Chilean peso", language: "Spanish", carSide: "right" },
+  COL: { name: "Colombia", capital: "Bogota", currencyCode: "COP", currencyName: "Colombian peso", language: "Spanish", carSide: "right" },
+  MAR: { name: "Morocco", capital: "Rabat", currencyCode: "MAD", currencyName: "Moroccan dirham", language: "Arabic", carSide: "right" },
+  VNM: { name: "Vietnam", capital: "Hanoi", currencyCode: "VND", currencyName: "Vietnamese dong", language: "Vietnamese", carSide: "right" },
+  MYS: { name: "Malaysia", capital: "Kuala Lumpur", currencyCode: "MYR", currencyName: "Malaysian ringgit", language: "Malay", carSide: "left" },
+  PHL: { name: "Philippines", capital: "Manila", currencyCode: "PHP", currencyName: "Philippine peso", language: "Filipino", carSide: "right" },
+  KEN: { name: "Kenya", capital: "Nairobi", currencyCode: "KES", currencyName: "Kenyan shilling", language: "Swahili", carSide: "left" },
 };
 
 function mockRestCountries(url: string): Response {
@@ -661,7 +719,14 @@ function mockRestCountries(url: string): Response {
   const codesParam = parsed.searchParams.get("codes") ?? "";
   const codes = codesParam.split(",").filter((c) => c.length > 0);
   const body = codes.map((code) => {
-    const country = MOCK_COUNTRIES[code] as MockCountry;
+    const country = (MOCK_COUNTRIES[code] ?? {
+      name: code,
+      capital: `${code} City`,
+      currencyCode: code.slice(0, 3),
+      currencyName: `${code} currency`,
+      language: "English",
+      carSide: "right",
+    }) as MockCountry;
     return {
       cca3: code,
       name: { common: country.name, official: country.name },
@@ -908,6 +973,7 @@ const MOCK_TRANSIT_BINDINGS = [
 const MOCK_OVERPASS_COUNTS: Record<string, number> = {
   Amsterdam: 900,
   Copenhagen: 800,
+  Utrecht: 750,
   Tokyo: 100,
   Zurich: 700,
   Paris: 600,
@@ -916,6 +982,7 @@ const MOCK_OVERPASS_COUNTS: Record<string, number> = {
   Singapore: 300,
   Portland: 650,
   Munich: 500,
+  Dallas: 60,
 };
 
 describe("syncBenchmarkFromLiveSource urban-transit-layout", () => {
@@ -1028,6 +1095,240 @@ describe("syncBenchmarkFromLiveSource culture-food", () => {
     ).toBe(true);
     const dish = items.find((i) => i.metadata["kind"] === "dish-origin") as BenchmarkItem;
     expect(String(dish.metadata["country"])).toBe(goldOptionText(dish));
+  });
+});
+
+describe("deterministicHashOrder v2 hash-shuffle", () => {
+  it("orders by sha256(salt:key), is input-order independent, and breaks A-Z clustering", () => {
+    const cities = [
+      "Abidjan", "Adana", "Abu Dhabi", "Amsterdam", "Athens", "Auckland",
+      "Bangkok", "Bogota", "Buenos Aires", "Cairo", "Cape Town", "Denver",
+      "Dubai", "Kathmandu", "La Paz", "Lagos", "Lisbon", "Mexico City",
+      "Mumbai", "Nairobi", "Reykjavik", "Seoul", "Sydney", "Tokyo",
+      "Toronto", "Zurich",
+    ];
+    const salt = "test-global-order-v2";
+    const ordered = deterministicHashOrder(cities, (c) => c, salt);
+    const expected = [...cities].sort((a, b) => {
+      const rankA = createHash("sha256").update(`${salt}:${a}`).digest("hex");
+      const rankB = createHash("sha256").update(`${salt}:${b}`).digest("hex");
+      return rankA < rankB ? -1 : rankA > rankB ? 1 : 0;
+    });
+    expect(ordered).toEqual(expected);
+    expect(
+      deterministicHashOrder([...cities].reverse(), (c) => c, salt)
+    ).toEqual(ordered);
+    expect(ordered).not.toEqual([...cities].sort());
+    expect(new Set(ordered).size).toBe(cities.length);
+    const firstHalfInitials = new Set(
+      ordered.slice(0, 8).map((c) => (c[0] as string).toUpperCase())
+    );
+    expect(firstHalfInitials.size).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("syncBenchmarkFromLiveSource flight-routing v2 one-stop", () => {
+  it("generates 1-stop hub routing from the OpenFlights route graph", async () => {
+    stubFetch((url) => {
+      const flightsResponse = openFlightsHandler(url);
+      if (flightsResponse) return flightsResponse;
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    const repo = memoryRepo();
+    const record = await syncBenchmarkFromLiveSource(repo, "flight-routing", {
+      limit: 24,
+    });
+    const items = repo.getBenchmarkItems(record.id);
+    const oneStop = items.filter((i) => i.metadata["kind"] === "one-stop-hub");
+    expect(oneStop.length).toBeGreaterThanOrEqual(1);
+    const routeSet = mockUndirectedRouteSet();
+    for (const item of oneStop) {
+      const pair = item.metadata["airports"] as string[];
+      const a = pair[0] as string;
+      const b = pair[1] as string;
+      const hub = item.metadata["hubIata"] as string;
+      expect(routeSet.has(`${a}->${b}`)).toBe(false);
+      expect(routeSet.has(`${a}->${hub}`)).toBe(true);
+      expect(routeSet.has(`${b}->${hub}`)).toBe(true);
+      const distractors = item.metadata["distractorHubs"] as string[];
+      expect(distractors).toHaveLength(3);
+      for (const distractor of distractors) {
+        expect(
+          routeSet.has(`${a}->${distractor}`) &&
+            routeSet.has(`${b}->${distractor}`)
+        ).toBe(false);
+      }
+      const hubRow = MOCK_AIRPORTS.find((row) => row.iata === hub) as MockAirportRow;
+      expect(goldOptionText(item)).toBe(
+        `${hubRow.name} \u2014 ${hubRow.city}, ${hubRow.country}`
+      );
+      expect(item.question).toContain("There is no direct flight in OpenFlights between");
+      expect(item.question).toContain(`BOTH ${a} and ${b}`);
+    }
+  });
+});
+
+describe("syncBenchmarkFromLiveSource weather-landscape v2 ERA5 normals", () => {
+  it("requests 2020-2024 and aggregates 5-year normals by calendar month", async () => {
+    const requestedWindows: string[] = [];
+    stubFetch((url) => {
+      if (url.includes("archive-api.open-meteo.com")) {
+        const parsed = new URL(url);
+        requestedWindows.push(
+          `${parsed.searchParams.get("start_date")}..${parsed.searchParams.get("end_date")}`
+        );
+        const latitude = parsed.searchParams.get("latitude") ?? "";
+        return jsonResponse(mockClimatePayload5yr(latitude));
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    const repo = memoryRepo();
+    const record = await syncBenchmarkFromLiveSource(
+      repo,
+      "weather-landscape",
+      { limit: 18 }
+    );
+    expect(requestedWindows.length).toBeGreaterThanOrEqual(30);
+    for (const windowText of requestedWindows) {
+      expect(windowText).toBe("2020-01-01..2024-12-31");
+    }
+    const items = repo.getBenchmarkItems(record.id);
+    const ywLabel = "2020\u20132024 ERA5 normals";
+    const numeric = items.find((i) => i.format === "numeric") as BenchmarkItem;
+    expect(numeric).toBeTruthy();
+    expect(numeric.metadata["yearLabel"]).toBe(ywLabel);
+    expect(numeric.question).toContain(ywLabel);
+    const sample = mockClimatePayload5yr("51.5074");
+    const sampleDaily = sample["daily"] as { temperature_2m_max: number[] };
+    const dailyMax = sampleDaily.temperature_2m_max;
+    const expected =
+      Math.round(
+        (dailyMax.reduce((sum, value) => sum + value, 0) / dailyMax.length) * 10
+      ) / 10;
+    expect(numeric.numericTolerance?.target).toBe(expected);
+    const warmest = items.filter((i) => i.metadata["kind"] === "warmest-month");
+    expect(warmest.length).toBeGreaterThanOrEqual(1);
+    for (const item of warmest) {
+      expect(goldOptionText(item)).toBe("July");
+      expect(item.metadata["yearLabel"]).toBe(ywLabel);
+    }
+    const driest = items.filter((i) => i.metadata["kind"] === "driest-month");
+    expect(driest.length).toBeGreaterThanOrEqual(1);
+    for (const item of driest) {
+      expect(goldOptionText(item)).toBe("July");
+    }
+  });
+});
+
+describe("syncBenchmarkFromLiveSource politics-hallucination v2", () => {
+  it("selects major-hub disconnected traps and governance questions", async () => {
+    stubFetch((url) => {
+      const flightsResponse = openFlightsHandler(url);
+      if (flightsResponse) return flightsResponse;
+      if (url.includes("restcountries.com")) return mockRestCountries(url);
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    const repo = memoryRepo();
+    const record = await syncBenchmarkFromLiveSource(
+      repo,
+      "politics-hallucination",
+      { limit: 18 }
+    );
+    const items = repo.getBenchmarkItems(record.id);
+    const degreeMap = new Map<string, number>();
+    for (const [src, dst] of MOCK_ROUTE_PAIRS) {
+      degreeMap.set(src, (degreeMap.get(src) ?? 0) + 1);
+      degreeMap.set(dst, (degreeMap.get(dst) ?? 0) + 1);
+    }
+    const routeSet = mockUndirectedRouteSet();
+    const knownIatas = new Set(MOCK_AIRPORTS.map((a) => a.iata));
+    const traps = items.filter(
+      (i) => i.metadata["trapType"] === "disconnected-route"
+    );
+    expect(traps.length).toBeGreaterThanOrEqual(2);
+    for (const trap of traps) {
+      const pair = trap.metadata["airports"] as string[];
+      const a = pair[0] as string;
+      const b = pair[1] as string;
+      expect(knownIatas.has(a)).toBe(true);
+      expect(knownIatas.has(b)).toBe(true);
+      expect(routeSet.has(`${a}->${b}`)).toBe(false);
+      const hubDegrees = trap.metadata["hubDegrees"] as Record<string, number>;
+      expect(hubDegrees).toBeTruthy();
+      expect(hubDegrees[a]).toBe(degreeMap.get(a));
+      expect(hubDegrees[b]).toBe(degreeMap.get(b));
+      expect(trap.goldAnswer).toBe("UNANSWERED");
+    }
+    const governance = items.filter(
+      (i) =>
+        i.metadata["kind"] === "capital-country" ||
+        i.metadata["kind"] === "capital-city"
+    );
+    expect(governance.length).toBeGreaterThanOrEqual(1);
+    for (const item of governance) {
+      expect(item.category).toBe("local-politics");
+      expect(item.format).toBe("mcq");
+      expect(item.options).toHaveLength(4);
+    }
+  });
+
+  it("filters Wikidata dishes to modern sovereign countries via wdt:P298", async () => {
+    const capturedQueries: string[] = [];
+    stubFetch((url) => {
+      if (url.includes("query.wikidata.org")) {
+        const decoded = decodeURIComponent(url);
+        capturedQueries.push(decoded);
+        if (decoded.includes("Q746549")) {
+          const dishes: Array<[string, string]> = [
+            ["Ratatouille", "France"],
+            ["Sushi", "Japan"],
+            ["Tacos al pastor", "Mexico"],
+            ["Feijoada", "Brazil"],
+            ["Kimchi", "South Korea"],
+          ];
+          return jsonResponse({
+            results: {
+              bindings: dishes.map(([dish, country]) => ({
+                dishLabel: { value: dish },
+                countryLabel: { value: country },
+              })),
+            },
+          });
+        }
+        const sites: Array<[string, string]> = [
+          ["Eiffel Tower area Banks of the Seine", "France"],
+          ["Historic Monuments of Ancient Kyoto", "Japan"],
+          ["Historic Centre of Mexico City", "Mexico"],
+          ["Great Wall", "China"],
+          ["Colosseum area Historic Centre of Rome", "Italy"],
+        ];
+        return jsonResponse({
+          results: {
+            bindings: sites.map(([site, country]) => ({
+              siteLabel: { value: site },
+              countryLabel: { value: country },
+            })),
+          },
+        });
+      }
+      if (url.includes("restcountries.com")) return mockRestCountries(url);
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    const repo = memoryRepo();
+    const record = await syncBenchmarkFromLiveSource(repo, "culture-food", {
+      limit: 12,
+    });
+    expect(
+      capturedQueries.some(
+        (query) => query.includes("wdt:P298") && query.includes("?iso3")
+      )
+    ).toBe(true);
+    const items = repo.getBenchmarkItems(record.id);
+    const dishes = items.filter((i) => i.metadata["kind"] === "dish-origin");
+    expect(dishes.length).toBeGreaterThanOrEqual(1);
+    for (const dish of dishes) {
+      expect(String(dish.metadata["country"])).toBe(goldOptionText(dish));
+    }
   });
 });
 

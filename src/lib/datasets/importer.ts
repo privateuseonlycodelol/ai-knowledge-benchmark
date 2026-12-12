@@ -104,6 +104,23 @@ function shuffleSeeded<T>(items: readonly T[], seedText: string): T[] {
   return shuffledWith(items, rngFromSeed(seedText));
 }
 
+/**
+ * Deterministic hash-shuffle: order items by sha256(salt + ":" + keyFn(item)).
+ * Unlike localeCompare ordering (or slicing an alphabetically sorted pool),
+ * hash ranks are uniformly spread over the key space, so prefixes of the
+ * output span all continents and initials instead of clustering at A-Z.
+ */
+export function deterministicHashOrder<T>(
+  items: readonly T[],
+  keyFn: (item: T) => string,
+  salt: string
+): T[] {
+  return items
+    .map((item) => ({ item, rank: sha256Hex(`${salt}:${keyFn(item)}`) }))
+    .sort((a, b) => (a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0))
+    .map((entry) => entry.item);
+}
+
 function letterForIndex(index: number): string {
   return String.fromCharCode(65 + index);
 }
@@ -288,6 +305,44 @@ function interleavePools(pools: ItemCore[][]): ItemCore[] {
       }
     }
     round += 1;
+  }
+  return out;
+}
+
+/**
+ * Stride-scheduled weighted interleave: at each step emit from the
+ * non-exhausted pool with the smallest taken/weight ratio (ties broken by
+ * larger weight, then pool order), so long-run shares track the weights
+ * (e.g. PPP 45% / GDP 40% / currency 15%) at any cutoff length.
+ */
+function weightedInterleavePools(
+  pools: ItemCore[][],
+  weights: number[]
+): ItemCore[] {
+  const taken = pools.map(() => 0);
+  const total = pools.reduce((sum, pool) => sum + pool.length, 0);
+  const out: ItemCore[] = [];
+  while (out.length < total) {
+    let best = -1;
+    let bestRatio = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < pools.length; i += 1) {
+      const pool = pools[i] as ItemCore[];
+      if ((taken[i] as number) >= pool.length) continue;
+      const weight = Math.max(weights[i] ?? 1, 0.0001);
+      const ratio = (taken[i] as number) / weight;
+      if (
+        ratio < bestRatio - 1e-12 ||
+        (Math.abs(ratio - bestRatio) <= 1e-12 &&
+          best >= 0 &&
+          weight > (weights[best] ?? 1))
+      ) {
+        best = i;
+        bestRatio = ratio;
+      }
+    }
+    if (best < 0) break;
+    out.push(pools[best]?.[taken[best] as number] as ItemCore);
+    taken[best] = (taken[best] as number) + 1;
   }
   return out;
 }
@@ -685,8 +740,10 @@ function parseOpenFlights(
     if (lat < -90 || lat > 90 || lon < -180 || lon > 180) continue;
     if (!byIata.has(iata)) byIata.set(iata, { iata, name, city, country, lat, lon });
   }
-  const airports = [...byIata.values()].sort((a, b) =>
-    a.iata.localeCompare(b.iata)
+  const airports = deterministicHashOrder(
+    [...byIata.values()],
+    (a) => a.iata,
+    "openflights-airports-v2"
   );
 
   const neighbors = new Map<string, Set<string>>();
@@ -753,33 +810,173 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     list.push(ap);
     cityGroups.set(key, list);
   }
-  const multiCityGroups = [...cityGroups.values()]
-    .filter((g) => g.length >= 2)
-    .sort((a, b) => {
-      const ka = `${(a[0] as OfAirport).city}|${(a[0] as OfAirport).country}`;
-      const kb = `${(b[0] as OfAirport).city}|${(b[0] as OfAirport).country}`;
-      return ka.localeCompare(kb);
-    });
+  const normalizeCityKey = (city: string): string =>
+    city
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .trim()
+      .toLowerCase();
+  const MAJOR_METRO_KEYS = new Set(
+    [
+      "london",
+      "tokyo",
+      "paris",
+      "new york",
+      "milan",
+      "istanbul",
+      "seoul",
+      "sao paulo",
+      "bangkok",
+      "chicago",
+      "washington",
+      "rome",
+      "stockholm",
+      "los angeles",
+      "san francisco",
+      "singapore",
+      "hong kong",
+      "beijing",
+      "shanghai",
+      "delhi",
+      "mumbai",
+      "sydney",
+      "melbourne",
+      "auckland",
+      "toronto",
+      "vancouver",
+      "madrid",
+      "barcelona",
+      "amsterdam",
+      "frankfurt",
+      "munich",
+      "zurich",
+      "vienna",
+      "brussels",
+      "copenhagen",
+      "oslo",
+      "helsinki",
+      "dublin",
+      "lisbon",
+      "athens",
+      "warsaw",
+      "prague",
+      "budapest",
+      "moscow",
+      "dubai",
+      "doha",
+      "riyadh",
+      "tel aviv",
+      "cairo",
+      "nairobi",
+      "johannesburg",
+      "cape town",
+      "lagos",
+      "mexico city",
+      "buenos aires",
+      "rio de janeiro",
+      "santiago",
+      "lima",
+      "bogota",
+      "boston",
+      "miami",
+      "atlanta",
+      "dallas",
+      "houston",
+      "denver",
+      "seattle",
+      "phoenix",
+      "las vegas",
+      "kuala lumpur",
+      "jakarta",
+      "manila",
+      "hanoi",
+      "bangkok",
+      "taipei",
+      "osaka",
+      "nagoya",
+      "brisbane",
+      "perth",
+      "wellington",
+      "christchurch",
+      "reykjavik",
+      "edinburgh",
+      "glasgow",
+      "manchester",
+      "birmingham",
+      "lyon",
+      "marseille",
+      "milan",
+      "venice",
+      "naples",
+      "seville",
+      "valencia",
+    ].map(normalizeCityKey)
+  );
+  const multiCityGroupsAll = [...cityGroups.values()].filter(
+    (g) => g.length >= 2
+  );
+  const metroGroups = multiCityGroupsAll.filter((g) =>
+    MAJOR_METRO_KEYS.has(normalizeCityKey((g[0] as OfAirport).city))
+  );
+  const multiCityGroups = deterministicHashOrder(
+    metroGroups.length >= 4 ? metroGroups : multiCityGroupsAll,
+    (g) =>
+      `${(g[0] as OfAirport).city}|${(g[0] as OfAirport).country}`,
+    "flight-multi-airport-cities-v2"
+  );
 
-  const hubCandidates = data.airports
-    .filter((a) => degreeOf(a.iata) >= 2)
-    .sort((a, b) => a.iata.localeCompare(b.iata));
-  const distancePool = [...data.airports]
-    .filter((a) => degreeOf(a.iata) >= 1)
-    .sort((a, b) => degreeOf(b.iata) - degreeOf(a.iata) || a.iata.localeCompare(b.iata))
-    .slice(0, 30);
+  // Major commercial airports only (routeDegree >= 15); tiny mocked fixtures
+  // with small graphs fall back to degree >= 1 so tests still exercise logic.
+  const majorDegree15 = data.airports.filter(
+    (a) => degreeOf(a.iata) >= 15
+  );
+  const useMajor15 = majorDegree15.length >= 20;
+  const majorPoolRaw = useMajor15
+    ? majorDegree15
+    : data.airports.filter((a) => degreeOf(a.iata) >= 1);
+  const majorPool = deterministicHashOrder(
+    majorPoolRaw.length >= 4 ? majorPoolRaw : data.airports,
+    (a) => a.iata,
+    "flight-major-airports-v2"
+  );
+  const majorIataSet = new Set(majorPool.map((a) => a.iata));
+  const majorByCountry = new Map<string, OfAirport[]>();
+  for (const ap of majorPool) {
+    const list = majorByCountry.get(ap.country) ?? [];
+    list.push(ap);
+    majorByCountry.set(ap.country, list);
+  }
+  const hashTieBreak = (aIata: string, bIata: string): number => {
+    const rankA = sha256Hex(`flight-degree-tie:${aIata}`);
+    const rankB = sha256Hex(`flight-degree-tie:${bIata}`);
+    return rankA < rankB ? -1 : rankA > rankB ? 1 : 0;
+  };
+  const byDegreeDesc = (a: OfAirport, b: OfAirport): number =>
+    degreeOf(b.iata) - degreeOf(a.iata) || hashTieBreak(a.iata, b.iata);
+
+  const hubPoolRaw = majorPool.filter((a) => degreeOf(a.iata) >= 2);
+  const hubCandidates = deterministicHashOrder(
+    hubPoolRaw.length >= 4 ? hubPoolRaw : majorPool,
+    (a) => a.iata,
+    "flight-hub-candidates-v2"
+  );
+  const distancePool = [...majorPool].sort(byDegreeDesc).slice(0, 40);
 
   const pickAirport = (
     exclude: Set<string>,
     sameCountryAs?: string
   ): OfAirport | undefined => {
     for (let attempt = 0; attempt < 80; attempt += 1) {
-      let pool = data.airports;
+      let pool = majorPool;
       if (sameCountryAs) {
-        const localized = (byCountry.get(sameCountryAs) ?? []).filter(
+        const localizedMajor = (majorByCountry.get(sameCountryAs) ?? []).filter(
           (a) => !exclude.has(a.iata)
         );
-        if (localized.length > 0) pool = localized;
+        const localizedAll = (byCountry.get(sameCountryAs) ?? []).filter(
+          (a) => !exclude.has(a.iata)
+        );
+        if (localizedMajor.length > 0) pool = localizedMajor;
+        else if (localizedAll.length > 0) pool = localizedAll;
       }
       const candidates = pool.filter((a) => !exclude.has(a.iata));
       if (candidates.length === 0) return undefined;
@@ -793,20 +990,24 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     correct: OfAirport,
     count: number
   ): OfAirport[] => {
-    const sameCountry = shuffledWith(
-      (byCountry.get(correct.country) ?? []).filter((a) => a.iata !== correct.iata),
-      rng
-    );
-    const chosen = sameCountry.slice(0, count);
-    if (chosen.length < count) {
-      const rest = shuffledWith(
-        data.airports.filter(
-          (a) => a.iata !== correct.iata && !chosen.some((c) => c.iata === a.iata)
-        ),
-        rng
+    const chosenIatas = new Set<string>([correct.iata]);
+    const chosen: OfAirport[] = [];
+    const takeFrom = (pool: OfAirport[]): void => {
+      const ordered = deterministicHashOrder(
+        pool.filter((a) => !chosenIatas.has(a.iata)),
+        (a) => a.iata,
+        `flight-distractors:${correct.iata}`
       );
-      chosen.push(...rest.slice(0, count - chosen.length));
-    }
+      for (const candidate of ordered) {
+        if (chosen.length >= count) break;
+        chosen.push(candidate);
+        chosenIatas.add(candidate.iata);
+      }
+    };
+    takeFrom(majorByCountry.get(correct.country) ?? []);
+    if (chosen.length < count) takeFrom(majorPool);
+    if (chosen.length < count) takeFrom(byCountry.get(correct.country) ?? []);
+    if (chosen.length < count) takeFrom(data.airports);
     return chosen;
   };
 
@@ -825,12 +1026,95 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     return true;
   };
 
+  // 1-stop hub routing pool: major-hub pairs (A, B) with no direct edge and
+  // a major hub C connected to both. Candidates are the busiest majors in
+  // hash order so pairs span continents instead of alphabetical clusters.
+  const oneStopPool: ItemCore[] = [];
+  {
+    const oneStopCandidates = deterministicHashOrder(
+      [...majorPool].sort(byDegreeDesc).slice(0, 150),
+      (a) => a.iata,
+      "flight-one-stop-candidates-v2"
+    );
+    outerOneStop: for (let i = 0; i < oneStopCandidates.length; i += 1) {
+      if (oneStopPool.length >= 24) break;
+      const a = oneStopCandidates[i] as OfAirport;
+      const neighborsA = data.neighbors.get(a.iata) ?? new Set<string>();
+      for (let j = i + 1; j < oneStopCandidates.length; j += 1) {
+        if (oneStopPool.length >= 24) break outerOneStop;
+        const b = oneStopCandidates[j] as OfAirport;
+        if (neighborsA.has(b.iata)) continue;
+        const neighborsB = data.neighbors.get(b.iata) ?? new Set<string>();
+        const commonIatas = [...neighborsA].filter(
+          (code) =>
+            code !== a.iata &&
+            code !== b.iata &&
+            neighborsB.has(code) &&
+            majorIataSet.has(code) &&
+            data.byIata.has(code)
+        );
+        if (commonIatas.length === 0) continue;
+        const commonOrdered = deterministicHashOrder(
+          commonIatas,
+          (code) => code,
+          `flight-one-stop-common:${a.iata}:${b.iata}`
+        );
+        const hubCode = commonOrdered[0] as string;
+        const hub = data.byIata.get(hubCode);
+        if (!hub) continue;
+        const commonSet = new Set(commonIatas);
+        const distractorHubs = deterministicHashOrder(
+          oneStopCandidates.filter(
+            (candidate) =>
+              candidate.iata !== a.iata &&
+              candidate.iata !== b.iata &&
+              candidate.iata !== hubCode &&
+              !commonSet.has(candidate.iata)
+          ),
+          (candidate) => candidate.iata,
+          `flight-one-stop-distractors:${a.iata}:${b.iata}`
+        ).slice(0, 3);
+        if (distractorHubs.length < 3) continue;
+        try {
+          oneStopPool.push(
+            mcqCoreItem({
+              benchmarkSlug: slug,
+              upstreamId: `OF-one-stop-hub-${a.iata}-${b.iata}`,
+              question: `There is no direct flight in OpenFlights between ${a.city} (${a.iata}) and ${b.city} (${b.iata}). Which hub airport has direct connections to BOTH ${a.iata} and ${b.iata}?`,
+              correctText: airportLabel(hub),
+              distractorTexts: distractorHubs.map(airportLabel),
+              category: "flight-routing",
+              evidenceTier: "authoritative_fact",
+              rawSubject: "1-stop hub routing via common connection",
+              cityFocus: hub.city,
+              countryFocus: hub.country,
+              metadata: {
+                kind: "one-stop-hub",
+                airports: [a.iata, b.iata],
+                hub: hubCode,
+                hubIata: hubCode,
+                commonHubs: commonOrdered,
+                distractorHubs: distractorHubs.map((d) => d.iata),
+                source: "OpenFlights routes.dat common-neighbor analysis",
+              },
+            })
+          );
+        } catch {
+          // Label collisions can make a pair unusable; try the next pair.
+          continue;
+        }
+      }
+    }
+  }
+  let oneStopCursor = 0;
+
   const kinds = [
     "iata-to-name",
     "name-to-iata",
     "multi-airport",
     "distance",
     "hub",
+    "one-stop",
   ] as const;
   let attempt = 0;
   const maxAttempts = limit * 80 + 200;
@@ -880,7 +1164,11 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
       );
     } else if (kind === "multi-airport") {
       if (multiCityGroups.length < 4) continue;
-      const groupPool = shuffledWith(multiCityGroups, rng);
+      const groupPool = deterministicHashOrder(
+        multiCityGroups,
+        (g) => `${(g[0] as OfAirport).city}|${(g[0] as OfAirport).country}`,
+        `flight-multi-airport:${attempt}`
+      );
       const correctGroup = groupPool[0] as OfAirport[];
       const otherGroups = groupPool.slice(1, 4);
       const groupText = (g: OfAirport[]): string =>
@@ -951,9 +1239,7 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
       );
     } else if (kind === "hub") {
       if (hubCandidates.length < 4) continue;
-      const byDegree = [...hubCandidates].sort(
-        (a, b) => degreeOf(b.iata) - degreeOf(a.iata) || a.iata.localeCompare(b.iata)
-      );
+      const byDegree = [...hubCandidates].sort(byDegreeDesc);
       const anchorPool = byDegree.slice(0, Math.min(10, byDegree.length));
       const anchor = anchorPool[Math.floor(rng() * anchorPool.length)] as OfAirport;
       const anchorDegree = degreeOf(anchor.iata);
@@ -984,6 +1270,11 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
           },
         })
       );
+    } else if (kind === "one-stop") {
+      const item = oneStopPool[oneStopCursor];
+      oneStopCursor += 1;
+      if (!item) continue;
+      pushItem({ ...item, upstreamId: nextUpstream(kind) });
     }
   }
   return items;
@@ -1046,32 +1337,32 @@ interface UrbanMetricCity {
 const OVERPASS_PANEL: Array<{ city: string; lat: number; lon: number }> = [
   { city: "Amsterdam", lat: 52.3676, lon: 4.9041 },
   { city: "Copenhagen", lat: 55.6761, lon: 12.5683 },
-  { city: "Tokyo", lat: 35.6762, lon: 139.6503 },
-  { city: "Zurich", lat: 47.3769, lon: 8.5417 },
+  { city: "Utrecht", lat: 52.0907, lon: 5.1214 },
+  { city: "Munich", lat: 48.1351, lon: 11.582 },
   { city: "Paris", lat: 48.8566, lon: 2.3522 },
+  { city: "Zurich", lat: 47.3769, lon: 8.5417 },
+  { city: "Singapore", lat: 1.3521, lon: 103.8198 },
   { city: "Houston", lat: 29.7604, lon: -95.3698 },
   { city: "Phoenix", lat: 33.4484, lon: -112.074 },
-  { city: "Singapore", lat: 1.3521, lon: 103.8198 },
-  { city: "Portland", lat: 45.5152, lon: -122.6784 },
-  { city: "Munich", lat: 48.1351, lon: 11.582 },
+  { city: "Dallas", lat: 32.7767, lon: -96.797 },
 ];
 
 async function fetchOverpassCount(
   city: { city: string; lat: number; lon: number },
   kind: "cycleway" | "park"
 ): Promise<number | null> {
-  const south = city.lat - 0.12;
-  const north = city.lat + 0.12;
-  const west = city.lon - 0.18;
-  const east = city.lon + 0.18;
+  const south = city.lat - 0.08;
+  const north = city.lat + 0.08;
+  const west = city.lon - 0.08;
+  const east = city.lon + 0.08;
   const bbox = `${south},${west},${north},${east}`;
   const where =
     kind === "cycleway"
-      ? `way["cycleway"="track"](${bbox});`
-      : `way["leisure"="park"](${bbox});`;
-  const query = `[out:json][timeout:10];// ${city.city} ${kind}\n${where}\nout count;`;
+      ? `(way["highway"="cycleway"](${bbox});way["cycleway"="track"](${bbox}););`
+      : `(way["leisure"="park"](${bbox});relation["leisure"="park"](${bbox}););`;
+  const query = `[out:json][timeout:6];// ${city.city} ${kind}\n${where}\nout count;`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 6000);
   try {
     const response = await fetch("https://overpass-api.de/api/interpreter", {
       method: "POST",
@@ -1117,8 +1408,9 @@ function generateUrbanItems(
   const uniqueCountries = [...new Set(systems.map((s) => s.country))];
 
   for (const system of systems) {
-    const cityDistractors = shuffleSeeded(
+    const cityDistractors = deterministicHashOrder(
       uniqueCities.filter((c) => c !== system.city),
+      (c) => c,
       `urban-city:${system.name}`
     ).slice(0, 3);
     if (cityDistractors.length === 3) {
@@ -1149,8 +1441,9 @@ function generateUrbanItems(
         })
       );
     }
-    const countryDistractors = shuffleSeeded(
+    const countryDistractors = deterministicHashOrder(
       uniqueCountries.filter((c) => c !== system.country),
+      (c) => c,
       `urban-country:${system.name}`
     ).slice(0, 3);
     if (countryDistractors.length === 3) {
@@ -1240,7 +1533,10 @@ function generateUrbanItems(
       .sort((a, b) => {
         const av = (kind === "cycleway" ? a.cyclewayCount : a.parkCount) ?? 0;
         const bv = (kind === "cycleway" ? b.cyclewayCount : b.parkCount) ?? 0;
-        return bv - av || a.city.localeCompare(b.city);
+        if (bv !== av) return bv - av;
+        const rankA = sha256Hex(`urban-metric-tie:${kind}:${a.city}`);
+        const rankB = sha256Hex(`urban-metric-tie:${kind}:${b.city}`);
+        return rankA < rankB ? -1 : rankA > rankB ? 1 : 0;
       });
     if (usable.length < 4) return [];
     const pool: ItemCore[] = [];
@@ -1287,14 +1583,19 @@ function generateUrbanItems(
     return pool;
   };
 
-  const all = interleavePools([
+  const layoutPool = interleavePools([metricPool("cycleway"), metricPool("park")]);
+  const transitPool = interleavePools([
     systemCityPool,
-    metricPool("cycleway"),
     systemCountryPool,
     stationsPool,
-    metricPool("park"),
     yearPool,
   ]);
+  // 50/50 layout vs transit whenever Overpass metrics are available so
+  // city-layout-quality shows up prominently in the first items.
+  const all =
+    layoutPool.length > 0
+      ? interleavePools([layoutPool, transitPool])
+      : transitPool;
   return all.slice(0, limit);
 }
 
@@ -1320,7 +1621,23 @@ async function syncUrbanTransitLayout(limit: number): Promise<ItemCore[]> {
       const city = bindingValue(binding, "cityLabel");
       const country = bindingValue(binding, "countryLabel");
       if (!name || !city || !country) continue;
-      if (name.startsWith("Q") && /^Q\d+$/.test(name)) continue;
+      if (/^Q\d+$/.test(name)) continue;
+      if (/^Q\d+$/.test(city) || /^Q\d+$/.test(country)) continue;
+      const CITY_STATE_NAMES = new Set([
+        "singapore",
+        "monaco",
+        "vatican city",
+        "liechtenstein",
+        "andorra",
+        "san marino",
+        "luxembourg",
+      ]);
+      if (
+        city.trim().toLowerCase() === country.trim().toLowerCase() &&
+        !CITY_STATE_NAMES.has(city.trim().toLowerCase())
+      ) {
+        continue;
+      }
       const dedupeKey = `${name}|${city}`;
       if (seen.has(dedupeKey)) continue;
       seen.add(dedupeKey);
@@ -1341,19 +1658,44 @@ async function syncUrbanTransitLayout(limit: number): Promise<ItemCore[]> {
       }
       systems.push(system);
     }
-    systems.sort((a, b) => a.name.localeCompare(b.name));
+    systems = deterministicHashOrder(
+      systems,
+      (s) => `${s.name}|${s.city}|${s.country}`,
+      "urban-transit-systems-v2"
+    );
   } catch (error) {
     wikidataError = error instanceof Error ? error.message : String(error);
   }
 
-  const metrics: UrbanMetricCity[] = [];
+  const metricTasks: Array<{
+    city: (typeof OVERPASS_PANEL)[number];
+    kind: "cycleway" | "park";
+  }> = [];
   for (const city of OVERPASS_PANEL) {
-    const [cyclewayCount, parkCount] = await Promise.all([
-      fetchOverpassCount(city, "cycleway"),
-      fetchOverpassCount(city, "park"),
-    ]);
-    metrics.push({ city: city.city, cyclewayCount, parkCount });
+    metricTasks.push({ city, kind: "cycleway" });
+    metricTasks.push({ city, kind: "park" });
   }
+  const metricResults = new Map<string, number | null>();
+  let metricCursor = 0;
+  const metricWorker = async (): Promise<void> => {
+    while (metricCursor < metricTasks.length) {
+      const taskIndex = metricCursor;
+      metricCursor += 1;
+      const task = metricTasks[taskIndex] as (typeof metricTasks)[number];
+      const count = await fetchOverpassCount(task.city, task.kind);
+      metricResults.set(`${task.city.city}|${task.kind}`, count);
+    }
+  };
+  await Promise.all([
+    metricWorker(),
+    metricWorker(),
+    metricWorker(),
+  ]);
+  const metrics: UrbanMetricCity[] = OVERPASS_PANEL.map((city) => ({
+    city: city.city,
+    cyclewayCount: metricResults.get(`${city.city}|cycleway`) ?? null,
+    parkCount: metricResults.get(`${city.city}|park`) ?? null,
+  }));
 
   const items = generateUrbanItems(systems, metrics, limit);
   if (items.length === 0) {
@@ -1374,22 +1716,45 @@ const WEATHER_PANEL: Array<{
   lat: number;
   lon: number;
 }> = [
+  { city: "Tokyo", country: "Japan", lat: 35.6762, lon: 139.6503 },
   { city: "London", country: "United Kingdom", lat: 51.5074, lon: -0.1278 },
   { city: "Paris", country: "France", lat: 48.8566, lon: 2.3522 },
   { city: "Amsterdam", country: "Netherlands", lat: 52.3676, lon: 4.9041 },
-  { city: "Tokyo", country: "Japan", lat: 35.6762, lon: 139.6503 },
-  { city: "Singapore", country: "Singapore", lat: 1.3521, lon: 103.8198 },
   { city: "Zurich", country: "Switzerland", lat: 47.3769, lon: 8.5417 },
-  { city: "Houston", country: "United States", lat: 29.7604, lon: -95.3698 },
+  { city: "Reykjavik", country: "Iceland", lat: 64.1466, lon: -21.9426 },
+  { city: "Lisbon", country: "Portugal", lat: 38.7223, lon: -9.1393 },
+  { city: "Athens", country: "Greece", lat: 37.9838, lon: 23.7275 },
+  { city: "Istanbul", country: "Turkey", lat: 41.0082, lon: 28.9784 },
+  { city: "Cairo", country: "Egypt", lat: 30.0444, lon: 31.2357 },
+  { city: "Dubai", country: "United Arab Emirates", lat: 25.2048, lon: 55.2708 },
+  { city: "Marrakesh", country: "Morocco", lat: 31.6295, lon: -7.9811 },
+  { city: "Mumbai", country: "India", lat: 19.076, lon: 72.8777 },
+  { city: "Bangkok", country: "Thailand", lat: 13.7563, lon: 100.5018 },
+  { city: "Singapore", country: "Singapore", lat: 1.3521, lon: 103.8198 },
+  { city: "Seoul", country: "South Korea", lat: 37.5665, lon: 126.978 },
+  { city: "Sydney", country: "Australia", lat: -33.8688, lon: 151.2093 },
+  { city: "Melbourne", country: "Australia", lat: -37.8136, lon: 144.9631 },
+  { city: "Auckland", country: "New Zealand", lat: -36.8485, lon: 174.7633 },
+  { city: "Nairobi", country: "Kenya", lat: -1.2921, lon: 36.8219 },
+  { city: "Cape Town", country: "South Africa", lat: -33.9249, lon: 18.4241 },
+  { city: "Lagos", country: "Nigeria", lat: 6.5244, lon: 3.3792 },
+  { city: "Rio de Janeiro", country: "Brazil", lat: -22.9068, lon: -43.1729 },
+  { city: "Buenos Aires", country: "Argentina", lat: -34.6037, lon: -58.3816 },
+  { city: "Bogota", country: "Colombia", lat: 4.711, lon: -74.0721 },
+  { city: "Mexico City", country: "Mexico", lat: 19.4326, lon: -99.1332 },
+  { city: "Lima", country: "Peru", lat: -12.0464, lon: -77.0428 },
+  { city: "La Paz", country: "Bolivia", lat: -16.4897, lon: -68.1193 },
+  { city: "New York", country: "United States", lat: 40.7128, lon: -74.006 },
+  { city: "Miami", country: "United States", lat: 25.7617, lon: -80.1918 },
+  { city: "Seattle", country: "United States", lat: 47.6062, lon: -122.3321 },
   { city: "Phoenix", country: "United States", lat: 33.4484, lon: -112.074 },
+  { city: "Denver", country: "United States", lat: 39.7392, lon: -104.9903 },
+  { city: "Anchorage", country: "United States", lat: 61.2181, lon: -149.9003 },
+  { city: "Toronto", country: "Canada", lat: 43.6532, lon: -79.3832 },
+  { city: "Kathmandu", country: "Nepal", lat: 27.7172, lon: 85.324 },
+  { city: "Houston", country: "United States", lat: 29.7604, lon: -95.3698 },
   { city: "Portland", country: "United States", lat: 45.5152, lon: -122.6784 },
   { city: "Munich", country: "Germany", lat: 48.1351, lon: 11.582 },
-  { city: "Sydney", country: "Australia", lat: -33.8688, lon: 151.2093 },
-  { city: "Cairo", country: "Egypt", lat: 30.0444, lon: 31.2357 },
-  { city: "Reykjavik", country: "Iceland", lat: 64.1466, lon: -21.9426 },
-  { city: "Nairobi", country: "Kenya", lat: -1.2921, lon: 36.8219 },
-  { city: "Mumbai", country: "India", lat: 19.076, lon: 72.8777 },
-  { city: "Anchorage", country: "United States", lat: 61.2181, lon: -149.9003 },
 ];
 
 const MONTH_NAMES = [
@@ -1407,7 +1772,8 @@ const MONTH_NAMES = [
   "December",
 ];
 
-const WEATHER_YEAR = 2023;
+const CLIMATE_START_DATE = "2020-01-01";
+const CLIMATE_END_DATE = "2024-12-31";
 
 interface CityClimate {
   city: string;
@@ -1416,6 +1782,9 @@ interface CityClimate {
   monthlyMeanMaxC: number[];
   monthlyPrecipMm: number[];
   annualMeanMaxC: number;
+  yearStart: number;
+  yearEnd: number;
+  yearLabel: string;
 }
 
 async function fetchCityClimate(
@@ -1424,8 +1793,8 @@ async function fetchCityClimate(
   const params = new URLSearchParams({
     latitude: String(panelCity.lat),
     longitude: String(panelCity.lon),
-    start_date: `${WEATHER_YEAR}-01-01`,
-    end_date: `${WEATHER_YEAR}-12-31`,
+    start_date: CLIMATE_START_DATE,
+    end_date: CLIMATE_END_DATE,
     daily: "temperature_2m_max,temperature_2m_min,precipitation_sum",
     timezone: "UTC",
   });
@@ -1450,12 +1819,22 @@ async function fetchCityClimate(
   const monthlyMeanMaxC: number[] = new Array<number>(12).fill(0);
   const monthlyPrecipMm: number[] = new Array<number>(12).fill(0);
   const monthlyCounts: number[] = new Array<number>(12).fill(0);
+  const precipYearsByMonth: Array<Set<number>> = Array.from(
+    { length: 12 },
+    () => new Set<number>()
+  );
+  const yearsPresent = new Set<number>();
   let annualSum = 0;
   let annualCount = 0;
   for (let i = 0; i < times.length; i += 1) {
     const timeText = stringValue(times[i]) ?? "";
     const monthIndex = Number(timeText.slice(5, 7)) - 1;
     if (monthIndex < 0 || monthIndex > 11) continue;
+    const year = Number(timeText.slice(0, 4));
+    if (Number.isInteger(year) && year >= 1900 && year <= 2100) {
+      yearsPresent.add(year);
+      (precipYearsByMonth[monthIndex] as Set<number>).add(year);
+    }
     const maxTemp = numberValue(maxTemps[i]);
     if (maxTemp !== undefined) {
       monthlyMeanMaxC[monthIndex] = (monthlyMeanMaxC[monthIndex] as number) + maxTemp;
@@ -1471,7 +1850,17 @@ async function fetchCityClimate(
   for (let m = 0; m < 12; m += 1) {
     const count = monthlyCounts[m] as number;
     monthlyMeanMaxC[m] = count > 0 ? (monthlyMeanMaxC[m] as number) / count : 0;
+    const yearCount = (precipYearsByMonth[m] as Set<number>).size;
+    monthlyPrecipMm[m] =
+      yearCount > 0 ? (monthlyPrecipMm[m] as number) / yearCount : 0;
   }
+  const sortedYears = [...yearsPresent].sort((a, b) => a - b);
+  const yearStart = sortedYears[0] ?? 2020;
+  const yearEnd = sortedYears[sortedYears.length - 1] ?? yearStart;
+  const yearLabel =
+    yearStart === yearEnd
+      ? `${yearStart} ERA5 normals`
+      : `${yearStart}\u2013${yearEnd} ERA5 normals`;
   return {
     city: panelCity.city,
     country: panelCity.country,
@@ -1479,6 +1868,9 @@ async function fetchCityClimate(
     monthlyMeanMaxC,
     monthlyPrecipMm,
     annualMeanMaxC: annualCount > 0 ? annualSum / annualCount : 0,
+    yearStart,
+    yearEnd,
+    yearLabel,
   };
 }
 
@@ -1498,13 +1890,30 @@ function topMonthIndex(values: number[]): { index: number; gap: number } {
   return { index: first.index, gap: first.value - second.value };
 }
 
+function bottomMonthIndex(values: number[]): { index: number; gap: number } {
+  const sorted = values
+    .map((value, index) => ({ value, index }))
+    .sort((a, b) => a.value - b.value);
+  const first = sorted[0] as { value: number; index: number };
+  const second = sorted[1] as { value: number; index: number };
+  return { index: first.index, gap: second.value - first.value };
+}
+
 function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[] {
+  climates = deterministicHashOrder(
+    climates,
+    (c) => `${c.city}|${c.country}`,
+    "weather-panel-v2"
+  );
   const slug: BenchmarkSlug = "weather-landscape";
   const warmestPool: ItemCore[] = [];
   const wettestPool: ItemCore[] = [];
+  const driestPool: ItemCore[] = [];
   const numericPool: ItemCore[] = [];
   const janPool: ItemCore[] = [];
   const julPool: ItemCore[] = [];
+  const janPrecipPool: ItemCore[] = [];
+  const julTempPool: ItemCore[] = [];
   const elevationPool: ItemCore[] = [];
 
   for (const climate of climates) {
@@ -1514,7 +1923,7 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
         mcqCoreItem({
           benchmarkSlug: slug,
           upstreamId: `OM-warmest-month-${climate.city}`,
-          question: `In which month did ${climate.city} have its highest average daily maximum temperature in ${WEATHER_YEAR} (Open-Meteo ERA5)?`,
+          question: `In which month did ${climate.city} have its highest average daily maximum temperature (${climate.yearLabel})?`,
           correctText: MONTH_NAMES[warmest.index] as string,
           distractorTexts: monthDistractors(warmest.index),
           category: "weather-climate",
@@ -1524,7 +1933,10 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
           countryFocus: climate.country,
           metadata: {
             kind: "warmest-month",
-            year: WEATHER_YEAR,
+            year: climate.yearStart,
+            yearStart: climate.yearStart,
+            yearEnd: climate.yearEnd,
+            yearLabel: climate.yearLabel,
             monthlyMeanMaxC: climate.monthlyMeanMaxC.map((v) => Math.round(v * 10) / 10),
           },
         })
@@ -1537,7 +1949,7 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
         mcqCoreItem({
           benchmarkSlug: slug,
           upstreamId: `OM-wettest-month-${climate.city}`,
-          question: `In which month did ${climate.city} receive the most total precipitation in ${WEATHER_YEAR} (Open-Meteo ERA5)?`,
+          question: `In which month did ${climate.city} receive the most total precipitation (${climate.yearLabel})?`,
           correctText: MONTH_NAMES[wettest.index] as string,
           distractorTexts: monthDistractors(wettest.index),
           category: "weather-climate",
@@ -1547,7 +1959,36 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
           countryFocus: climate.country,
           metadata: {
             kind: "wettest-month",
-            year: WEATHER_YEAR,
+            year: climate.yearStart,
+            yearStart: climate.yearStart,
+            yearEnd: climate.yearEnd,
+            yearLabel: climate.yearLabel,
+            monthlyPrecipMm: climate.monthlyPrecipMm.map((v) => Math.round(v * 10) / 10),
+          },
+        })
+      );
+    }
+    const driest = bottomMonthIndex(climate.monthlyPrecipMm);
+    const secondDriest = [...climate.monthlyPrecipMm].sort((a, b) => a - b)[1] as number;
+    if (driest.gap >= 2 && driest.gap >= Math.abs(secondDriest) * 0.05) {
+      driestPool.push(
+        mcqCoreItem({
+          benchmarkSlug: slug,
+          upstreamId: `OM-driest-month-${climate.city}`,
+          question: `In which month did ${climate.city} receive the least total precipitation (${climate.yearLabel})?`,
+          correctText: MONTH_NAMES[driest.index] as string,
+          distractorTexts: monthDistractors(driest.index),
+          category: "weather-climate",
+          evidenceTier: "authoritative_fact",
+          rawSubject: "driest month from ERA5 precipitation",
+          cityFocus: climate.city,
+          countryFocus: climate.country,
+          metadata: {
+            kind: "driest-month",
+            year: climate.yearStart,
+            yearStart: climate.yearStart,
+            yearEnd: climate.yearEnd,
+            yearLabel: climate.yearLabel,
             monthlyPrecipMm: climate.monthlyPrecipMm.map((v) => Math.round(v * 10) / 10),
           },
         })
@@ -1557,7 +1998,7 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
     numericPool.push({
       benchmarkSlug: slug,
       upstreamId: `OM-annual-mean-max-${climate.city}`,
-      question: `What was the approximate mean annual daily maximum temperature in ${climate.city} in ${WEATHER_YEAR} (Open-Meteo ERA5, degrees Celsius)?`,
+      question: `What was the approximate mean annual daily maximum temperature in ${climate.city} (${climate.yearLabel}, degrees Celsius)?`,
       options: null,
       goldAnswer: String(target),
       goldAliases: [],
@@ -1570,7 +2011,10 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
       numericTolerance: { target, absTolerance: 3, unit: "°C" },
       metadata: {
         kind: "annual-mean-max",
-        year: WEATHER_YEAR,
+        year: climate.yearStart,
+        yearStart: climate.yearStart,
+        yearEnd: climate.yearEnd,
+        yearLabel: climate.yearLabel,
         annualMeanMaxC: target,
         source: "Open-Meteo ERA5 archive daily temperature_2m_max",
       },
@@ -1601,7 +2045,7 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
         mcqCoreItem({
           benchmarkSlug: slug,
           upstreamId: `OM-jan-warmer-${warmer.city}-${cooler.city}`,
-          question: `Which city had the higher average daily maximum temperature in January ${WEATHER_YEAR} (Open-Meteo ERA5)?`,
+          question: `Which city had the higher average daily maximum temperature in January (${warmer.yearLabel})?`,
           correctText: warmer.city,
           distractorTexts: [cooler.city, ...fillers.map((f) => f.city)],
           category: "weather-climate",
@@ -1611,7 +2055,10 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
           countryFocus: warmer.country,
           metadata: {
             kind: "january-warmer",
-            year: WEATHER_YEAR,
+            year: warmer.yearStart,
+            yearStart: warmer.yearStart,
+            yearEnd: warmer.yearEnd,
+            yearLabel: warmer.yearLabel,
             januaryMeanMaxC: Object.fromEntries(
               [warmer, cooler, ...fillers].map((c) => [
                 c.city,
@@ -1645,7 +2092,7 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
         mcqCoreItem({
           benchmarkSlug: slug,
           upstreamId: `OM-jul-wetter-${wetter.city}-${drier.city}`,
-          question: `Which city received more total precipitation in July ${WEATHER_YEAR} (Open-Meteo ERA5)?`,
+          question: `Which city received more total precipitation in July (${wetter.yearLabel})?`,
           correctText: wetter.city,
           distractorTexts: [drier.city, ...fillers.map((f) => f.city)],
           category: "weather-climate",
@@ -1655,7 +2102,10 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
           countryFocus: wetter.country,
           metadata: {
             kind: "july-wetter",
-            year: WEATHER_YEAR,
+            year: wetter.yearStart,
+            yearStart: wetter.yearStart,
+            yearEnd: wetter.yearEnd,
+            yearLabel: wetter.yearLabel,
             julyPrecipMm: Object.fromEntries(
               [wetter, drier, ...fillers].map((c) => [
                 c.city,
@@ -1668,9 +2118,109 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
     }
   }
 
-  const byElevation = [...climates].sort(
-    (a, b) => b.elevationM - a.elevationM || a.city.localeCompare(b.city)
-  );
+  const julTempValue = (c: CityClimate): number => c.monthlyMeanMaxC[6] as number;
+  const janPrecipValue = (c: CityClimate): number => c.monthlyPrecipMm[0] as number;
+
+  outerJulTemp: for (let i = 0; i < climates.length; i += 1) {
+    for (let j = i + 1; j < climates.length; j += 1) {
+      if (julTempPool.length >= 12) break outerJulTemp;
+      const a = climates[i] as CityClimate;
+      const b = climates[j] as CityClimate;
+      if (Math.abs(julTempValue(a) - julTempValue(b)) < 3) continue;
+      const warmer = julTempValue(a) >= julTempValue(b) ? a : b;
+      const cooler = warmer === a ? b : a;
+      const fillers = climates
+        .filter(
+          (c) =>
+            c.city !== warmer.city &&
+            c.city !== cooler.city &&
+            julTempValue(c) < julTempValue(warmer)
+        )
+        .slice(0, 2);
+      if (fillers.length < 2) continue;
+      julTempPool.push(
+        mcqCoreItem({
+          benchmarkSlug: slug,
+          upstreamId: `OM-jul-warmer-${warmer.city}-${cooler.city}`,
+          question: `Which city had the higher average daily maximum temperature in July (${warmer.yearLabel})?`,
+          correctText: warmer.city,
+          distractorTexts: [cooler.city, ...fillers.map((f) => f.city)],
+          category: "weather-climate",
+          evidenceTier: "authoritative_fact",
+          rawSubject: "pairwise July temperature comparison",
+          cityFocus: warmer.city,
+          countryFocus: warmer.country,
+          metadata: {
+            kind: "july-warmer",
+            year: warmer.yearStart,
+            yearStart: warmer.yearStart,
+            yearEnd: warmer.yearEnd,
+            yearLabel: warmer.yearLabel,
+            julyMeanMaxC: Object.fromEntries(
+              [warmer, cooler, ...fillers].map((c) => [
+                c.city,
+                Math.round(julTempValue(c) * 10) / 10,
+              ])
+            ),
+          },
+        })
+      );
+    }
+  }
+
+  outerJanPrecip: for (let i = 0; i < climates.length; i += 1) {
+    for (let j = i + 1; j < climates.length; j += 1) {
+      if (janPrecipPool.length >= 12) break outerJanPrecip;
+      const a = climates[i] as CityClimate;
+      const b = climates[j] as CityClimate;
+      if (Math.abs(janPrecipValue(a) - janPrecipValue(b)) < 20) continue;
+      const wetter = janPrecipValue(a) >= janPrecipValue(b) ? a : b;
+      const drier = wetter === a ? b : a;
+      const fillers = climates
+        .filter(
+          (c) =>
+            c.city !== wetter.city &&
+            c.city !== drier.city &&
+            janPrecipValue(c) < janPrecipValue(wetter)
+        )
+        .slice(0, 2);
+      if (fillers.length < 2) continue;
+      janPrecipPool.push(
+        mcqCoreItem({
+          benchmarkSlug: slug,
+          upstreamId: `OM-jan-wetter-${wetter.city}-${drier.city}`,
+          question: `Which city received more total precipitation in January (${wetter.yearLabel})?`,
+          correctText: wetter.city,
+          distractorTexts: [drier.city, ...fillers.map((f) => f.city)],
+          category: "weather-climate",
+          evidenceTier: "authoritative_fact",
+          rawSubject: "pairwise January precipitation comparison",
+          cityFocus: wetter.city,
+          countryFocus: wetter.country,
+          metadata: {
+            kind: "january-wetter",
+            year: wetter.yearStart,
+            yearStart: wetter.yearStart,
+            yearEnd: wetter.yearEnd,
+            yearLabel: wetter.yearLabel,
+            januaryPrecipMm: Object.fromEntries(
+              [wetter, drier, ...fillers].map((c) => [
+                c.city,
+                Math.round(janPrecipValue(c) * 10) / 10,
+              ])
+            ),
+          },
+        })
+      );
+    }
+  }
+
+  const byElevation = [...climates].sort((a, b) => {
+    if (b.elevationM !== a.elevationM) return b.elevationM - a.elevationM;
+    const rankA = sha256Hex(`weather-elevation-tie:${a.city}`);
+    const rankB = sha256Hex(`weather-elevation-tie:${b.city}`);
+    return rankA < rankB ? -1 : rankA > rankB ? 1 : 0;
+  });
   for (let i = 0; i + 3 < byElevation.length; i += 4) {
     const group = byElevation.slice(i, i + 4);
     const anchor = group[0] as CityClimate;
@@ -1706,22 +2256,39 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
     janPool,
     elevationPool,
     wettestPool,
+    driestPool,
     julPool,
+    julTempPool,
+    janPrecipPool,
   ]).slice(0, limit);
 }
 
 async function syncWeatherLandscape(limit: number): Promise<ItemCore[]> {
   const climates: CityClimate[] = [];
   const failures: string[] = [];
-  for (const panelCity of WEATHER_PANEL) {
-    try {
-      climates.push(await fetchCityClimate(panelCity));
-    } catch (error) {
-      failures.push(
-        `${panelCity.city}: ${error instanceof Error ? error.message : String(error)}`
-      );
+  let weatherCursor = 0;
+  const weatherWorker = async (): Promise<void> => {
+    while (weatherCursor < WEATHER_PANEL.length) {
+      const panelIndex = weatherCursor;
+      weatherCursor += 1;
+      const panelCity = WEATHER_PANEL[panelIndex] as (typeof WEATHER_PANEL)[number];
+      try {
+        climates.push(await fetchCityClimate(panelCity));
+      } catch (error) {
+        failures.push(
+          `${panelCity.city}: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
     }
-  }
+  };
+  await Promise.all([
+    weatherWorker(),
+    weatherWorker(),
+    weatherWorker(),
+    weatherWorker(),
+    weatherWorker(),
+    weatherWorker(),
+  ]);
   if (climates.length < 8) {
     throw new Error(
       `Open-Meteo ERA5 sync yielded only ${climates.length} usable cities (${failures.join("; ")}); refusing fabricated substitutes`
@@ -1959,9 +2526,10 @@ async function fetchWorldBankIndicator(
 }
 
 const COST_PANEL_CODES = [
-  "USA", "CHE", "NOR", "SGP", "JPN", "DEU", "FRA", "GBR", "AUS", "CAN",
-  "IND", "BRA", "ZAF", "MEX", "IDN", "KOR", "NZL", "ESP", "ITA", "POL",
-  "CHN", "ARG", "EGY", "TUR",
+  "CHE", "NOR", "ISL", "DNK", "SWE", "USA", "AUS", "CAN", "GBR", "FRA",
+  "DEU", "NLD", "IRL", "SGP", "JPN", "KOR", "NZL", "ESP", "ITA", "PRT",
+  "GRC", "POL", "CZE", "HUN", "TUR", "MEX", "BRA", "ARG", "CHL", "COL",
+  "ZAF", "MAR", "EGY", "THA", "VNM", "IDN", "MYS", "IND", "PHL", "KEN",
 ];
 
 function pairwiseIndicatorPool(params: {
@@ -1982,17 +2550,26 @@ function pairwiseIndicatorPool(params: {
       name: params.namesByCode.get(code) as string,
       value: entry.value,
       year: entry.year,
-    }))
-    .sort((a, b) => b.value - a.value || a.code.localeCompare(b.code));
+    }));
+  const anchors = deterministicHashOrder(
+    entries,
+    (e) => e.code,
+    `${params.upstreamPrefix}:anchors-v2`
+  );
   const pool: ItemCore[] = [];
-  for (let i = 0; i + 5 < entries.length && pool.length < 24; i += 2) {
-    const anchor = entries[i] as (typeof entries)[number];
-    const picks = [
-      entries[i + 1] as (typeof entries)[number],
-      entries[i + 3] as (typeof entries)[number],
-      entries[i + 5] as (typeof entries)[number],
-    ];
-    if (picks.some((p) => anchor.value / p.value < params.minRatio)) continue;
+  for (const anchor of anchors) {
+    if (pool.length >= 32) break;
+    const eligible = entries.filter(
+      (e) =>
+        e.code !== anchor.code &&
+        anchor.value / e.value >= params.minRatio
+    );
+    if (eligible.length < 3) continue;
+    const picks = deterministicHashOrder(
+      eligible,
+      (e) => e.code,
+      `${params.upstreamPrefix}:${anchor.code}`
+    ).slice(0, 3);
     pool.push(
       mcqCoreItem({
         benchmarkSlug: params.slug,
@@ -2047,7 +2624,7 @@ async function syncCostEconomy(limit: number): Promise<ItemCore[]> {
     category: "cost-of-living",
     rawSubject: "PPP price level cost-of-living comparison",
     upstreamPrefix: "WB-ppp-price-level",
-    minRatio: 1.05,
+    minRatio: 1.15,
   });
 
   const gdpPool = pairwiseIndicatorPool({
@@ -2060,29 +2637,27 @@ async function syncCostEconomy(limit: number): Promise<ItemCore[]> {
     category: "local-economy",
     rawSubject: "GDP per capita PPP comparison",
     upstreamPrefix: "WB-gdp-per-capita-ppp",
-    minRatio: 1.1,
+    minRatio: 1.15,
   });
 
   const currencyPool: ItemCore[] = [];
-  const withCurrency = countries.filter((c) => c.currencies.length > 0);
-  for (let i = 0; i < withCurrency.length; i += 1) {
-    const country = withCurrency[i] as RestCountry;
+  const withCurrency = deterministicHashOrder(
+    countries.filter((c) => c.currencies.length > 0),
+    (c) => c.code,
+    "cost-currency-countries-v2"
+  );
+  const allCurrencyNames = [
+    ...new Set(withCurrency.flatMap((c) => c.currencies.map((cu) => cu.name))),
+  ];
+  for (const country of withCurrency) {
     const primary = [...country.currencies].sort((a, b) =>
       a.code.localeCompare(b.code)
     )[0] as { code: string; name: string };
-    const distractorNames: string[] = [];
-    for (let step = 1; step <= withCurrency.length && distractorNames.length < 3; step += 1) {
-      const other = withCurrency[(i + step) % withCurrency.length] as RestCountry;
-      for (const currency of other.currencies) {
-        if (
-          currency.name !== primary.name &&
-          !distractorNames.includes(currency.name)
-        ) {
-          distractorNames.push(currency.name);
-        }
-        if (distractorNames.length >= 3) break;
-      }
-    }
+    const distractorNames = deterministicHashOrder(
+      allCurrencyNames.filter((name) => name !== primary.name),
+      (name) => name,
+      `cost-currency:${country.code}`
+    ).slice(0, 3);
     if (distractorNames.length < 3) continue;
     currencyPool.push(
       mcqCoreItem({
@@ -2106,7 +2681,10 @@ async function syncCostEconomy(limit: number): Promise<ItemCore[]> {
     );
   }
 
-  const items = interleavePools([pppPool, currencyPool, gdpPool]).slice(0, limit);
+  const items = weightedInterleavePools(
+    [pppPool, gdpPool, currencyPool],
+    [0.45, 0.4, 0.15]
+  ).slice(0, limit);
   if (items.length === 0) {
     throw new Error(
       "Cost-economy live sync produced no items from World Bank and REST Countries responses"
@@ -2141,8 +2719,11 @@ function labelPoolFromBindings(
     seen.add(dedupeKey);
     out.push({ item, place });
   }
-  out.sort((a, b) => a.item.localeCompare(b.item));
-  return out;
+  return deterministicHashOrder(
+    out,
+    (e) => `${e.item}|${e.place}`,
+    `culture-labels:${itemKey}-v2`
+  );
 }
 
 async function syncCultureFood(limit: number): Promise<ItemCore[]> {
@@ -2155,9 +2736,10 @@ async function syncCultureFood(limit: number): Promise<ItemCore[]> {
 
   try {
     const dishQuery = `
-      SELECT ?dish ?dishLabel ?country ?countryLabel WHERE {
+      SELECT ?dish ?dishLabel ?country ?countryLabel ?iso3 WHERE {
         ?dish wdt:P31/wdt:P279* wd:Q746549;
               wdt:P495 ?country.
+        ?country wdt:P298 ?iso3.
         SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
       }
       LIMIT 250`;
@@ -2201,10 +2783,15 @@ async function syncCultureFood(limit: number): Promise<ItemCore[]> {
   }
 
   const dishPool: ItemCore[] = [];
-  const dishCountries = [...new Set(dishEntries.map((e) => e.place))].sort();
+  const dishCountries = deterministicHashOrder(
+    [...new Set(dishEntries.map((e) => e.place))],
+    (c) => c,
+    "culture-dish-countries-v2"
+  );
   for (const entry of dishEntries.slice(0, 120)) {
-    const distractors = shuffleSeeded(
+    const distractors = deterministicHashOrder(
       dishCountries.filter((c) => c !== entry.place),
+      (c) => c,
       `dish:${entry.item}`
     ).slice(0, 3);
     if (distractors.length < 3) continue;
@@ -2230,10 +2817,15 @@ async function syncCultureFood(limit: number): Promise<ItemCore[]> {
   }
 
   const unescoPool: ItemCore[] = [];
-  const unescoCountries = [...new Set(unescoEntries.map((e) => e.place))].sort();
+  const unescoCountries = deterministicHashOrder(
+    [...new Set(unescoEntries.map((e) => e.place))],
+    (c) => c,
+    "culture-unesco-countries-v2"
+  );
   for (const entry of unescoEntries.slice(0, 120)) {
-    const distractors = shuffleSeeded(
+    const distractors = deterministicHashOrder(
       unescoCountries.filter((c) => c !== entry.place),
+      (c) => c,
       `unesco:${entry.item}`
     ).slice(0, 3);
     if (distractors.length < 3) continue;
@@ -2259,16 +2851,25 @@ async function syncCultureFood(limit: number): Promise<ItemCore[]> {
   }
 
   const drivingPool: ItemCore[] = [];
-  const rightSide = countries.filter((c) => c.carSide === "right");
-  const leftSide = countries.filter((c) => c.carSide === "left");
+  const rightSide = deterministicHashOrder(
+    countries.filter((c) => c.carSide === "right"),
+    (c) => c.code,
+    "culture-driving-right-v2"
+  );
+  const leftSide = deterministicHashOrder(
+    countries.filter((c) => c.carSide === "left"),
+    (c) => c.code,
+    "culture-driving-left-v2"
+  );
   const sideQuestion = (
     anchor: RestCountry,
     others: RestCountry[],
     sideLabel: string,
     kind: string
   ): ItemCore | null => {
-    const distractors = shuffleSeeded(
+    const distractors = deterministicHashOrder(
       others.map((c) => c.commonName),
+      (name) => name,
       `driving:${kind}:${anchor.code}`
     ).slice(0, 3);
     if (distractors.length < 3) return null;
@@ -2304,7 +2905,11 @@ async function syncCultureFood(limit: number): Promise<ItemCore[]> {
   }
 
   const languagePool: ItemCore[] = [];
-  const withLanguages = countries.filter((c) => c.languages.length > 0);
+  const withLanguages = deterministicHashOrder(
+    countries.filter((c) => c.languages.length > 0),
+    (c) => c.code,
+    "culture-languages-v2"
+  );
   for (const country of withLanguages) {
     const own = new Set(country.languages.map((l) => l.toLowerCase()));
     const correct = country.languages[0] as string;
@@ -2316,8 +2921,9 @@ async function syncCultureFood(limit: number): Promise<ItemCore[]> {
         if (!distractorPool.includes(language)) distractorPool.push(language);
       }
     }
-    const distractors = shuffleSeeded(
+    const distractors = deterministicHashOrder(
       distractorPool,
+      (name) => name,
       `language:${country.code}`
     ).slice(0, 3);
     if (distractors.length < 3) continue;
@@ -2390,6 +2996,12 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
     );
   }
 
+  countries = deterministicHashOrder(
+    countries,
+    (c) => c.code,
+    "politics-capitals-v2"
+  );
+
   const capitalPool: ItemCore[] = [];
   for (const country of countries) {
     const capital = country.capitals[0];
@@ -2412,9 +3024,149 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
         kind: "capital",
         countryCode: country.code,
         independent: country.independent,
+        region: country.region,
+        subregion: country.subregion,
         source: "REST Countries capital",
       },
     });
+  }
+
+  // Governance structure MCQ pools: capital-country and country-capital
+  // reversals plus guarded region/subregion civic geography (only emitted
+  // when at least four distinct values exist in the fetched panel).
+  const capitalCountryPool: ItemCore[] = [];
+  const capitalCityPool: ItemCore[] = [];
+  const regionPool: ItemCore[] = [];
+  {
+    const governanceCountries = deterministicHashOrder(
+      countries,
+      (c) => c.code,
+      "politics-governance-v2"
+    );
+    for (const country of governanceCountries) {
+      const capital = country.capitals[0];
+      if (!capital) continue;
+      const countryDistractors = deterministicHashOrder(
+        governanceCountries
+          .filter((c) => c.code !== country.code)
+          .map((c) => c.commonName),
+        (name) => name,
+        `politics-capital-country:${country.code}`
+      ).slice(0, 3);
+      if (countryDistractors.length < 3) continue;
+      try {
+        capitalCountryPool.push(
+          mcqCoreItem({
+            benchmarkSlug: slug,
+            upstreamId: `RC-capital-country-${country.code}`,
+            question: `Which country's capital city is ${capital}?`,
+            correctText: country.commonName,
+            distractorTexts: countryDistractors,
+            category: "local-politics",
+            evidenceTier: "authoritative_fact",
+            rawSubject: "capital city country identification",
+            cityFocus: capital,
+            countryFocus: country.commonName,
+            metadata: {
+              kind: "capital-country",
+              countryCode: country.code,
+              capital,
+              independent: country.independent,
+              source: "REST Countries capital",
+            },
+          })
+        );
+      } catch {
+        continue;
+      }
+    }
+    for (const country of governanceCountries) {
+      const capital = country.capitals[0];
+      if (!capital) continue;
+      const capitalDistractors = deterministicHashOrder(
+        governanceCountries
+          .filter(
+            (c) =>
+              c.code !== country.code &&
+              c.capitals.length > 0 &&
+              (c.capitals[0] ?? "") !== capital &&
+              (c.capitals[0] ?? "").length > 0
+          )
+          .map((c) => c.capitals[0] as string),
+        (name) => name,
+        `politics-capital-city:${country.code}`
+      ).slice(0, 3);
+      if (capitalDistractors.length < 3) continue;
+      try {
+        capitalCityPool.push(
+          mcqCoreItem({
+            benchmarkSlug: slug,
+            upstreamId: `RC-capital-city-${country.code}`,
+            question: `What is the capital city of ${country.commonName}?`,
+            correctText: capital,
+            distractorTexts: capitalDistractors,
+            category: "local-politics",
+            evidenceTier: "authoritative_fact",
+            rawSubject: "national capital city",
+            cityFocus: capital,
+            countryFocus: country.commonName,
+            metadata: {
+              kind: "capital-city",
+              countryCode: country.code,
+              capital,
+              independent: country.independent,
+              source: "REST Countries capital",
+            },
+          })
+        );
+      } catch {
+        continue;
+      }
+    }
+    const distinctSubregions = [
+      ...new Set(
+        governanceCountries
+          .map((c) => c.subregion)
+          .filter((value): value is string => Boolean(value))
+      ),
+    ];
+    if (distinctSubregions.length >= 4) {
+      for (const country of governanceCountries) {
+        if (!country.subregion) continue;
+        const subregionDistractors = deterministicHashOrder(
+          distinctSubregions.filter((value) => value !== country.subregion),
+          (value) => value,
+          `politics-subregion:${country.code}`
+        ).slice(0, 3);
+        if (subregionDistractors.length < 3) continue;
+        try {
+          regionPool.push(
+            mcqCoreItem({
+              benchmarkSlug: slug,
+              upstreamId: `RC-subregion-${country.code}`,
+              question: `In which subregion is ${country.commonName} located?`,
+              correctText: country.subregion,
+              distractorTexts: subregionDistractors,
+              category: "local-politics",
+              evidenceTier: "authoritative_fact",
+              rawSubject: "region subregion civic geography",
+              cityFocus: country.capitals[0] ?? null,
+              countryFocus: country.commonName,
+              metadata: {
+                kind: "subregion",
+                countryCode: country.code,
+                subregion: country.subregion,
+                region: country.region,
+                independent: country.independent,
+                source: "REST Countries region/subregion",
+              },
+            })
+          );
+        } catch {
+          continue;
+        }
+      }
+    }
   }
 
   const routeTrapPool: ItemCore[] = [];
@@ -2422,20 +3174,46 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
   if (flights) {
     const degreeOf = (iata: string): number =>
       flights.neighbors.get(iata)?.size ?? 0;
-    const regional = flights.airports
-      .filter((a) => degreeOf(a.iata) >= 1 && degreeOf(a.iata) <= 4)
-      .sort((a, b) => a.iata.localeCompare(b.iata));
+    const byDegreeDesc = [...flights.airports].sort((x, y) => {
+      const degreeDiff = degreeOf(y.iata) - degreeOf(x.iata);
+      if (degreeDiff !== 0) return degreeDiff;
+      const rankX = sha256Hex(`politics-trap-degree:${x.iata}`);
+      const rankY = sha256Hex(`politics-trap-degree:${y.iata}`);
+      return rankX < rankY ? -1 : rankX > rankY ? 1 : 0;
+    });
+    const top60Major = byDegreeDesc
+      .slice(0, 60)
+      .filter((a) => degreeOf(a.iata) >= 30);
+    const trapAirportPool =
+      top60Major.length >= 2 ? top60Major : flights.airports;
+    const trapCandidates = deterministicHashOrder(
+      trapAirportPool,
+      (a) => a.iata,
+      "politics-trap-airports-v2"
+    );
     const trapSeed = sha256Hex(
       flights.airports.map((a) => a.iata).join(",")
     ).slice(0, 16);
     const trapRng = rngFromSeed(`politics-traps:${trapSeed}`);
+    const seenTrapPairs = new Set<string>();
 
     let routeAttempts = 0;
-    while (routeTrapPool.length < 16 && routeAttempts < 400 && regional.length >= 2) {
+    while (
+      routeTrapPool.length < 16 &&
+      routeAttempts < 600 &&
+      trapCandidates.length >= 2
+    ) {
       routeAttempts += 1;
-      const a = regional[Math.floor(trapRng() * regional.length)] as OfAirport;
-      const b = regional[Math.floor(trapRng() * regional.length)] as OfAirport;
+      const a = trapCandidates[
+        Math.floor(trapRng() * trapCandidates.length)
+      ] as OfAirport;
+      const b = trapCandidates[
+        Math.floor(trapRng() * trapCandidates.length)
+      ] as OfAirport;
       if (!a || !b || a.iata === b.iata) continue;
+      const pairKey = [a.iata, b.iata].sort().join("|");
+      if (seenTrapPairs.has(pairKey)) continue;
+      seenTrapPairs.add(pairKey);
       if (a.city === b.city && a.country === b.country) continue;
       const neighborsOfA = flights.neighbors.get(a.iata);
       if (neighborsOfA && neighborsOfA.has(b.iata)) continue;
@@ -2457,6 +3235,10 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
           kind: "disconnected-route-trap",
           trapType: "disconnected-route",
           airports: [a.iata, b.iata],
+          hubDegrees: {
+            [a.iata]: degreeOf(a.iata),
+            [b.iata]: degreeOf(b.iata),
+          },
           verification:
             "No direct route between these IATA codes exists in the synced OpenFlights routes.dat snapshot",
           source: "OpenFlights routes.dat (verified absence)",
@@ -2504,7 +3286,10 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
 
   const items = interleavePools([
     capitalPool,
+    capitalCountryPool,
     routeTrapPool,
+    capitalCityPool,
+    regionPool,
     codeTrapPool,
   ]).slice(0, limit);
   if (items.length === 0) {
