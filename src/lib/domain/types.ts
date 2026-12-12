@@ -1,26 +1,26 @@
 export type BenchmarkSlug =
-  | "mmlu-pro"
-  | "simpleqa-verified"
-  | "hle"
-  | "triviaqa"
-  | "gpqa-diamond";
+  | "flight-routing"
+  | "urban-transit-layout"
+  | "weather-landscape"
+  | "cost-economy"
+  | "culture-food"
+  | "politics-hallucination";
 
 export type EvaluationCategory =
-  | "science-and-technology"
-  | "mathematics"
-  | "history"
-  | "geography"
-  | "politics-and-government"
-  | "economics-and-finance"
-  | "arts-and-literature"
-  | "philosophy"
-  | "religion-and-mythology"
-  | "medicine-and-biology"
-  | "computer-science"
-  | "sports"
-  | "entertainment-and-popular-culture"
-  | "current-affairs"
-  | "general-trivia";
+  | "flight-routing"
+  | "public-transportation"
+  | "city-layout-quality"
+  | "landscape-geography"
+  | "weather-climate"
+  | "cost-of-living"
+  | "local-economy"
+  | "local-politics"
+  | "local-culture-food";
+
+export type EvidenceTier =
+  | "authoritative_fact"
+  | "measured_index"
+  | "curated_rubric";
 
 export type ProviderId =
   | "openai"
@@ -32,7 +32,7 @@ export type ProviderId =
   | "mistral"
   | "custom";
 
-export type QuestionFormat = "mcq" | "short-answer" | "open-ended";
+export type QuestionFormat = "mcq" | "short-answer" | "numeric" | "abstention-trap";
 
 export type GradingMethod = "deterministic" | "hybrid";
 
@@ -52,17 +52,14 @@ export interface BenchmarkDefinition {
   slug: BenchmarkSlug;
   name: string;
   shortName: string;
-  weight: number; // 0..1, sums to 1.0 across all 5 benchmarks
+  weight: number; // 0..1, sums to 1.0 across all 6 benchmarks
   description: string;
   format: QuestionFormat;
-  chanceBaseline: number; // e.g., 0.10 for 10-option MMLU-Pro, 0.25 for 4-option GPQA, 0 for free-response
+  evidenceTier: EvidenceTier;
+  chanceBaseline: number; // e.g., 0.25 for 4-option MCQ, 0 for short-answer/abstention
   officialSource: string;
-  huggingFaceDataset?: {
-    dataset: string;
-    config: string;
-    split: string;
-    gated: boolean;
-  };
+  dataSources: string[];
+  liveSyncSupported: boolean;
   license: string;
   citation: string;
   gradingSummary: string;
@@ -75,6 +72,7 @@ export interface CategoryDefinition {
   label: string;
   shortLabel: string;
   description: string;
+  evidenceSummary: string;
 }
 
 export interface DatasetVersionRecord {
@@ -96,12 +94,21 @@ export interface BenchmarkItem {
   benchmarkSlug: BenchmarkSlug;
   upstreamId: string;
   question: string;
-  options: string[] | null; // null for free-response
+  options: string[] | null; // null for free-response / numeric / abstention-trap
   goldAnswer: string;
   goldAliases: string[];
   category: EvaluationCategory;
+  evidenceTier: EvidenceTier;
+  cityFocus: string | null;
+  countryFocus: string | null;
   rawSubject: string;
   format: QuestionFormat;
+  numericTolerance?: {
+    target: number;
+    absTolerance?: number;
+    relTolerance?: number; // e.g. 0.10 = ±10%
+    unit?: string;
+  } | null;
   metadata: Record<string, unknown>;
 }
 
@@ -153,6 +160,7 @@ export interface EvaluationResultRecord {
   itemId: string;
   benchmarkSlug: BenchmarkSlug;
   category: EvaluationCategory;
+  evidenceTier: EvidenceTier;
   promptSent: string;
   rawResponse: string;
   extractedAnswer: string | null;
@@ -201,6 +209,11 @@ export interface BenchmarkScoreSummary extends ScoreBreakdown {
 
 export interface CategoryScoreSummary extends ScoreBreakdown {
   category: EvaluationCategory;
+  label: string;
+}
+
+export interface EvidenceTierSummary extends ScoreBreakdown {
+  evidenceTier: EvidenceTier;
   label: string;
 }
 
@@ -272,6 +285,7 @@ export interface DetailedEvaluationReport {
   aggregate: AggregateScore;
   benchmarkScores: BenchmarkScoreSummary[];
   categoryScores: CategoryScoreSummary[];
+  evidenceTierScores: EvidenceTierSummary[];
   failurePatterns: FailurePattern[];
   peerComparison: {
     rankAmongVerified: number | null;

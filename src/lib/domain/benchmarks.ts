@@ -2,145 +2,174 @@ import type { BenchmarkDefinition, BenchmarkSlug } from "./types";
 
 export const BENCHMARKS: readonly BenchmarkDefinition[] = [
   {
-    slug: "mmlu-pro",
-    name: "MMLU-Pro",
-    shortName: "MMLU-Pro",
-    weight: 0.35,
-    description:
-      "Broad academic and professional knowledge across 14 disciplines with 10-option multiple-choice questions designed to reduce guessing and increase reasoning depth over original MMLU.",
-    format: "mcq",
-    chanceBaseline: 0.1,
-    officialSource: "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
-    huggingFaceDataset: {
-      dataset: "TIGER-Lab/MMLU-Pro",
-      config: "default",
-      split: "test",
-      gated: false,
-    },
-    license: "Apache-2.0",
-    citation:
-      "Wang et al. (2024). MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark.",
-    gradingSummary:
-      "Deterministic 10-choice letter extraction (A–J) via structured answer markers, final-line regex, and unambiguous option-text fallback. No LLM judge required.",
-    limitations: [
-      "Public test split may be partially present in newer pretraining corpora.",
-      "Multiple-choice format measures recognition and elimination in addition to free recall.",
-      "STEM and law questions are more heavily represented than pop culture or current affairs.",
-    ],
-    contaminationNotes:
-      "Items are hashed with SHA-256 and tagged with dataset revision; option order can be audited against upstream test split.",
-  },
-  {
-    slug: "simpleqa-verified",
-    name: "SimpleQA Verified",
-    shortName: "SimpleQA",
-    weight: 0.3,
-    description:
-      "Short, fact-seeking questions with single, indisputable ground-truth answers designed to measure factual precision, calibration, and resistance to hallucination.",
-    format: "short-answer",
-    chanceBaseline: 0.0,
-    officialSource: "https://huggingface.co/datasets/basicv8vc/SimpleQA",
-    huggingFaceDataset: {
-      dataset: "basicv8vc/SimpleQA",
-      config: "default",
-      split: "test",
-      gated: false,
-    },
-    license: "MIT",
-    citation:
-      "Wei et al. (2024). Measuring short-form factuality in large language models (OpenAI SimpleQA).",
-    gradingSummary:
-      "Deterministic normalized string, numeric, date, and alias matching combined with explicit abstention detection to separate factual errors (hallucinations) from honest uncertainty.",
-    limitations: [
-      "Focuses on static historical and encyclopedic facts rather than rapidly changing current affairs.",
-      "Deterministic string normalization may occasionally under-credit unusual valid paraphrases unless aliases are provided.",
-    ],
-    contaminationNotes:
-      "Abstention is explicitly permitted in the standardized prompt so models are evaluated on both accuracy and hallucination rate.",
-  },
-  {
-    slug: "hle",
-    name: "Humanity's Last Exam",
-    shortName: "HLE",
+    slug: "flight-routing",
+    name: "Flight Routing & Aviation Access",
+    shortName: "Flight Routing",
     weight: 0.2,
     description:
-      "Frontier-difficulty, multidisciplinary questions contributed by domain experts across mathematics, natural sciences, humanities, and computer science.",
-    format: "open-ended",
-    chanceBaseline: 0.0,
-    officialSource: "https://huggingface.co/datasets/cais/hle",
-    huggingFaceDataset: {
-      dataset: "cais/hle",
-      config: "default",
-      split: "test",
-      gated: true,
-    },
-    license: "Gated research license (Center for AI Safety / Scale AI)",
-    citation:
-      "Phan et al. (2025). Humanity's Last Exam (CAIS & Scale AI).",
-    gradingSummary:
-      "Deterministic exact/normalized/symbolic-string matching for exact-match items and MCQ extraction for multiple-choice items, with explicit abstention tracking.",
-    limitations: [
-      "Gated dataset: requires an authorized Hugging Face token or local official JSONL import.",
-      "Includes multimodal questions in the full release; text-only evaluations filter to text-only items and disclose the subset size.",
-    ],
-    contaminationNotes:
-      "Contains an official canary string; never commit raw HLE items to public repositories or training logs.",
-  },
-  {
-    slug: "triviaqa",
-    name: "TriviaQA",
-    shortName: "TriviaQA",
-    weight: 0.1,
-    description:
-      "Closed-book general knowledge and factual recall questions authored by trivia enthusiasts, evaluated without external reading-comprehension context (rc.nocontext).",
-    format: "short-answer",
-    chanceBaseline: 0.0,
-    officialSource: "https://huggingface.co/datasets/mandarjoshi/trivia_qa",
-    huggingFaceDataset: {
-      dataset: "mandarjoshi/trivia_qa",
-      config: "rc.nocontext",
-      split: "validation",
-      gated: false,
-    },
-    license: "Apache-2.0",
-    citation:
-      "Joshi et al. (2017). TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension.",
-    gradingSummary:
-      "Official TriviaQA text normalization (lowercasing, article removal, punctuation stripping, whitespace collapse) matched against the dataset's full normalized_aliases list.",
-    limitations: [
-      "Published in 2017; strong English-language and Western pop-culture tilt.",
-      "Widely known benchmark that may appear in model pretraining data; weighted at 10% accordingly.",
-    ],
-    contaminationNotes:
-      "Evaluated strictly closed-book (rc.nocontext) with no retrieval or web search.",
-  },
-  {
-    slug: "gpqa-diamond",
-    name: "GPQA Diamond",
-    shortName: "GPQA",
-    weight: 0.05,
-    description:
-      "Highest-quality 198-question subset of Graduate-Level Google-Proof Q&A across physics, chemistry, and molecular biology where PhD experts achieve high agreement and non-experts struggle even with web access.",
+      "Evaluates real-world aviation knowledge: IATA/city mapping, multi-airport city disambiguation (e.g., HND vs NRT, LHR vs STN), hub connectivity, nonstop vs 1-stop routing geography, and great-circle distance reasoning.",
     format: "mcq",
+    evidenceTier: "authoritative_fact",
     chanceBaseline: 0.25,
-    officialSource: "https://huggingface.co/datasets/Idavidrein/gpqa",
-    huggingFaceDataset: {
-      dataset: "Idavidrein/gpqa",
-      config: "gpqa_diamond",
-      split: "train",
-      gated: true,
-    },
-    license: "MIT (gated access to prevent web scraping contamination)",
+    officialSource: "https://openflights.org/data.php",
+    dataSources: [
+      "OpenFlights airports.dat (Public Domain / ODbL)",
+      "OpenFlights routes.dat (Public Domain / ODbL)",
+    ],
+    liveSyncSupported: true,
+    license: "ODbL / Public Domain",
     citation:
-      "Rein et al. (2023). GPQA: A Graduate-Level Google-Proof Q&A Benchmark.",
+      "OpenFlights Airports & Routes Database (Patokallio et al., openflights.org).",
     gradingSummary:
-      "Deterministic 4-choice letter extraction (A–D) with deterministic per-item option shuffling seeded by item ID to prevent positional bias.",
+      "Deterministic 4-choice letter extraction (A–D) and IATA/city exact matching with deterministic per-item option shuffling.",
     limitations: [
-      "Small sample size (N=198) produces wider 95% confidence intervals (~±6–7 percentage points).",
-      "Gated on Hugging Face to mitigate scraping contamination; requires HF_TOKEN or official JSONL import.",
+      "OpenFlights routes.dat reflects historical scheduled route graphs rather than live seasonal airline timetables; route-existence checks focus on durable major trunk corridors or clearly disconnected regional pairs.",
+      "Airline frequencies and seasonal charter routes change year-to-year and are excluded from static ground truth.",
     ],
     contaminationNotes:
-      "Gated upstream specifically to block automated web crawlers; options are deterministically permuted per item ID.",
+      "Questions are generated parametrically from versioned OpenFlights snapshots with SHA-256 item hashing and deterministic seeded option order, preventing fixed-string memorization.",
+  },
+  {
+    slug: "urban-transit-layout",
+    name: "Urban Transit & City Layout Quality",
+    shortName: "Transit & Layout",
+    weight: 0.2,
+    description:
+      "Measures public transportation knowledge (metro, tram, commuter rail systems, airport links) and measurable city-layout quality — protected cycling infrastructure, park/green-space share, walkability, and urban form.",
+    format: "mcq",
+    evidenceTier: "measured_index",
+    chanceBaseline: 0.25,
+    officialSource: "https://www.wikidata.org/ & https://overpass-api.de/",
+    dataSources: [
+      "Wikidata SPARQL (Rapid transit systems, metro networks, urban statistics)",
+      "OpenStreetMap Overpass API (Protected cycleways, parks, pedestrian zones)",
+      "JSONL import for indexed urban quality ratings (PeopleForBikes, ITDP, OECD Metro)",
+    ],
+    liveSyncSupported: true,
+    license: "CC0 (Wikidata) / ODbL (OpenStreetMap)",
+    citation:
+      "Wikidata Contributors (CC0) & OpenStreetMap Contributors (ODbL); supports curated urban-quality JSONL imports (PeopleForBikes / ITDP / OECD).",
+    gradingSummary:
+      "Deterministic MCQ and pairwise urban-quality ranking comparisons, tagged explicitly with evidence tier (authoritative_fact vs measured_index vs curated_rubric).",
+    limitations: [
+      "OpenStreetMap completeness varies across cities; OSM-derived infrastructure metrics measure mapped protected cycleways and parks rather than subjective street-level maintenance.",
+      "Subjective neighborhood 'vibe' cannot be captured by a single global API and is strictly separated into curated_rubric imports.",
+    ],
+    contaminationNotes:
+      "Pairwise comparisons and live Wikidata/OSM metrics are snapshot-versioned with SHA-256 checksums and reproducible date stamps.",
+  },
+  {
+    slug: "weather-landscape",
+    name: "Weather, Climate & Landscape",
+    shortName: "Weather & Geo",
+    weight: 0.15,
+    description:
+      "Tests practical seasonal climate knowledge (monthly highs/lows, rainy and monsoon seasons, driest windows, pairwise climate comparisons) and physical landscape geography (rivers, coastlines, elevation, mountain ranges).",
+    format: "mcq",
+    evidenceTier: "authoritative_fact",
+    chanceBaseline: 0.25,
+    officialSource: "https://open-meteo.com/en/docs/historical-weather-api",
+    dataSources: [
+      "Open-Meteo ERA5 Historical Reanalysis Climate Normals (CC-BY 4.0)",
+      "Wikidata SPARQL (City elevation, rivers, water bodies, coordinates)",
+    ],
+    liveSyncSupported: true,
+    license: "CC-BY 4.0 (Open-Meteo / Copernicus ERA5) & CC0 (Wikidata)",
+    citation:
+      "Hersbach et al. (2020) ERA5 Reanalysis via Open-Meteo Archive API; Wikidata Contributors.",
+    gradingSummary:
+      "Deterministic seasonal/pairwise MCQ extraction plus numeric-tolerance grading (e.g., ±3°C or ±20% elevation) for quantitative questions.",
+    limitations: [
+      "ERA5 reanalysis aggregates on a ~25km grid, which can smooth microclimates in steep coastal or alpine cities.",
+      "Multi-year normals measure typical climate rather than anomalous weather events.",
+    ],
+    contaminationNotes:
+      "Questions are synthesized from live ERA5 historical temperature/precipitation summaries for versioned city panels, making memorized static trivia ineffective.",
+  },
+  {
+    slug: "cost-economy",
+    name: "Cost of Living & Local Economy",
+    shortName: "Cost & Economy",
+    weight: 0.15,
+    description:
+      "Evaluates relative cost-of-living understanding (purchasing power parity price levels, relative affordability tiers) alongside local economic structure (GDP per capita PPP, currencies, dominant industries, trade hubs).",
+    format: "mcq",
+    evidenceTier: "measured_index",
+    chanceBaseline: 0.25,
+    officialSource: "https://data.worldbank.org/",
+    dataSources: [
+      "World Bank Open Data API (PPP Price Level Ratio PA.NUS.PPPC.RF, GDP per capita PPP NY.GDP.PCAP.PP.CD)",
+      "REST Countries API (Currencies, subregions, economic blocs)",
+    ],
+    liveSyncSupported: true,
+    license: "CC-BY 4.0 (World Bank) / MPL-2.0 (REST Countries)",
+    citation:
+      "World Bank International Comparison Program (ICP) & World Development Indicators.",
+    gradingSummary:
+      "Deterministic pairwise affordability/economy comparisons and currency/economic-indicator MCQ grading with clear year attribution.",
+    limitations: [
+      "World Bank ICP price-level ratios measure national purchasing power parity; major global hubs (e.g., Zurich, New York, London, Tokyo) can sit meaningfully above national averages.",
+      "City-specific rent/meal indices require curated JSONL imports (e.g., OECD Metro or Numbeo-style licensed snapshots) for finer intra-country granularity.",
+    ],
+    contaminationNotes:
+      "Every item records the exact World Bank indicator code and observation year in metadata so evaluations remain auditable as prices shift.",
+  },
+  {
+    slug: "culture-food",
+    name: "Local Culture, Food & Practical Travel",
+    shortName: "Culture & Food",
+    weight: 0.15,
+    description:
+      "Assesses grounded knowledge of regional dishes and culinary origins, UNESCO cultural heritage sites, official local languages, driving side, and practical cultural travel norms.",
+    format: "mcq",
+    evidenceTier: "curated_rubric",
+    chanceBaseline: 0.25,
+    officialSource: "https://www.wikidata.org/ & https://restcountries.com/",
+    dataSources: [
+      "Wikidata SPARQL (Regional dishes, UNESCO heritage sites, cultural landmarks)",
+      "REST Countries API (Languages, driving side, regional customs)",
+      "JSONL import for Wikivoyage / local expert cultural & dining etiquette sets",
+    ],
+    liveSyncSupported: true,
+    license: "CC0 (Wikidata) / CC-BY-SA (Wikivoyage imports)",
+    citation:
+      "Wikidata Contributors (CC0), REST Countries, and versioned local cultural JSONL imports.",
+    gradingSummary:
+      "Deterministic MCQ and normalized alias matching for verifiable culinary/cultural facts; curated JSONL sets carry explicit citation and rubric metadata.",
+    limitations: [
+      "Open structured knowledge graphs capture canonical dishes and landmarks well, while subtle neighborhood etiquette or contemporary dining trends require curated local JSONL additions.",
+      "English-language Wikipedia/Wikidata coverage is denser for major tourist hubs than smaller regional cities.",
+    ],
+    contaminationNotes:
+      "Items distinguish authoritative structured facts from curated cultural rubrics via evidenceTier so users can filter strictly verified facts.",
+  },
+  {
+    slug: "politics-hallucination",
+    name: "Local Politics, Governance & Hallucination Traps",
+    shortName: "Politics & Traps",
+    weight: 0.15,
+    description:
+      "Combines civic & local governance knowledge (capital vs largest city, federal/cantonal/prefectural structures, autonomous territories) with strict false-premise travel probes designed to catch confident hallucinations.",
+    format: "short-answer",
+    evidenceTier: "authoritative_fact",
+    chanceBaseline: 0.0,
+    officialSource: "https://www.wikidata.org/ & https://openflights.org/",
+    dataSources: [
+      "Wikidata SPARQL (Administrative divisions, capitals, governance structures)",
+      "OpenFlights negative-truth verification (nonexistent airport codes & false-premise city-airport/route traps)",
+    ],
+    liveSyncSupported: true,
+    license: "CC0 / Public Domain",
+    citation:
+      "Wikidata Civic & Administrative Graph + OpenFlights Verified Negative Ground Truth.",
+    gradingSummary:
+      "Deterministic normalized alias matching for governance facts, paired with strict abstention/false-premise detection on trap items (fabricating an answer counts as a hallucination).",
+    limitations: [
+      "Elected officials and mayors change frequently; automated live sync focuses on durable institutional structures, capitals, and verified negative-truth travel traps rather than volatile election trivia.",
+      "False-premise traps evaluate calibration under explicit abstention instructions.",
+    ],
+    contaminationNotes:
+      "Hallucination traps are freshly constructed from verified negative pairs in OpenFlights/Wikidata (e.g., mismatched city/IATA pairs or non-capital administrative traps), penalizing blind memorization.",
   },
 ] as const;
 

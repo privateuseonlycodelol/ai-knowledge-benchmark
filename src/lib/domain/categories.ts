@@ -1,95 +1,77 @@
-import type { CategoryDefinition, EvaluationCategory } from "./types";
+import type { CategoryDefinition, EvaluationCategory, EvidenceTier } from "./types";
 
 export const EVALUATION_CATEGORIES: readonly CategoryDefinition[] = [
   {
-    id: "science-and-technology",
-    label: "Science and technology",
-    shortLabel: "Sci & Tech",
-    description: "Physics, chemistry, engineering, astronomy, earth sciences, and applied technology.",
+    id: "flight-routing",
+    label: "Flight routing",
+    shortLabel: "Flights",
+    description:
+      "Airports, IATA/ICAO codes, multi-airport city disambiguation, hub connectivity, nonstop vs 1-stop routing, and great-circle flight geography.",
+    evidenceSummary: "OpenFlights airports & routes graph (authoritative_fact)",
   },
   {
-    id: "mathematics",
-    label: "Mathematics",
-    shortLabel: "Math",
-    description: "Pure and applied mathematics, logic, probability, and statistics.",
+    id: "public-transportation",
+    label: "Public transportation",
+    shortLabel: "Transit",
+    description:
+      "Urban metro, rail, tram, ferry, and airport-to-downtown transit systems, network structure, and practical transit connectivity.",
+    evidenceSummary: "Wikidata rapid transit & OSM/GTFS metadata (authoritative_fact / measured_index)",
   },
   {
-    id: "history",
-    label: "History",
-    shortLabel: "History",
-    description: "Ancient, medieval, and modern world history, historical figures, and events.",
+    id: "city-layout-quality",
+    label: "City layout & urban quality",
+    shortLabel: "City Layout",
+    description:
+      "Measurable urban form and livability quality: protected bike lanes vs painted lanes, park/green-space share, walkability, street connectivity, and neighborhood structure.",
+    evidenceSummary: "OSM urban form + PeopleForBikes / ITDP / OECD quality indices (measured_index / curated_rubric)",
   },
   {
-    id: "geography",
-    label: "Geography",
-    shortLabel: "Geography",
-    description: "Physical and political geography, capitals, borders, and demographics.",
+    id: "landscape-geography",
+    label: "Landscape & geography",
+    shortLabel: "Landscape",
+    description:
+      "City topography, elevation, rivers, coastlines, surrounding mountains, climate zones, bordering regions, and spatial orientation.",
+    evidenceSummary: "Wikidata & GeoNames geographic attributes (authoritative_fact)",
   },
   {
-    id: "politics-and-government",
-    label: "Politics and government",
+    id: "weather-climate",
+    label: "Weather & climate",
+    shortLabel: "Weather",
+    description:
+      "Historical monthly temperatures, rainfall patterns, monsoon/dry windows, seasonal comparisons, and practical climate expectations.",
+    evidenceSummary: "Open-Meteo ERA5 multi-year historical reanalysis (authoritative_fact)",
+  },
+  {
+    id: "cost-of-living",
+    label: "Cost of living",
+    shortLabel: "Cost of Living",
+    description:
+      "Relative price levels, purchasing power parity (PPP) affordability comparisons, and travel/living cost tiers across cities and countries.",
+    evidenceSummary: "World Bank ICP PPP price level ratios & OECD Metro imports (measured_index)",
+  },
+  {
+    id: "local-economy",
+    label: "Local economy",
+    shortLabel: "Economy",
+    description:
+      "GDP per capita (PPP), local currencies, major industrial/financial sectors, ports, trade specialization, and economic scale.",
+    evidenceSummary: "World Bank WDI & REST Countries economic indicators (measured_index / authoritative_fact)",
+  },
+  {
+    id: "local-politics",
+    label: "Local politics & governance",
     shortLabel: "Politics",
-    description: "Constitutional law, political institutions, public policy, and international relations.",
+    description:
+      "Administrative structures (cantons, prefectures, federal districts, autonomous cities), capital vs commercial-hub distinctions, and local governance.",
+    evidenceSummary: "Wikidata civic & administrative graph (authoritative_fact)",
   },
   {
-    id: "economics-and-finance",
-    label: "Economics and finance",
-    shortLabel: "Economics",
-    description: "Microeconomics, macroeconomics, markets, corporate finance, and business.",
-  },
-  {
-    id: "arts-and-literature",
-    label: "Arts and literature",
-    shortLabel: "Arts & Lit",
-    description: "Visual arts, music, architecture, classical and modern literature.",
-  },
-  {
-    id: "philosophy",
-    label: "Philosophy",
-    shortLabel: "Philosophy",
-    description: "Ethics, epistemology, metaphysics, logic, and history of philosophy.",
-  },
-  {
-    id: "religion-and-mythology",
-    label: "Religion and mythology",
-    shortLabel: "Religion",
-    description: "World religions, theology, sacred texts, and classical mythology.",
-  },
-  {
-    id: "medicine-and-biology",
-    label: "Medicine and biology",
-    shortLabel: "Med & Bio",
-    description: "Human medicine, clinical health, molecular biology, genetics, and ecology.",
-  },
-  {
-    id: "computer-science",
-    label: "Computer science",
-    shortLabel: "CS",
-    description: "Algorithms, systems, AI/ML, networking, cryptography, and software engineering.",
-  },
-  {
-    id: "sports",
-    label: "Sports",
-    shortLabel: "Sports",
-    description: "International athletics, records, championships, rules, and sports history.",
-  },
-  {
-    id: "entertainment-and-popular-culture",
-    label: "Entertainment and popular culture",
-    shortLabel: "Pop Culture",
-    description: "Film, television, popular music, gaming, and cultural phenomena.",
-  },
-  {
-    id: "current-affairs",
-    label: "Current affairs",
-    shortLabel: "Current Affairs",
-    description: "Recent global events, contemporary science, policy, and modern public figures.",
-  },
-  {
-    id: "general-trivia",
-    label: "General trivia",
-    shortLabel: "General Trivia",
-    description: "Broad cross-disciplinary factual recall and miscellaneous world knowledge.",
+    id: "local-culture-food",
+    label: "Local culture & food",
+    shortLabel: "Culture & Food",
+    description:
+      "Regional dishes and culinary heritage, UNESCO cultural sites, official languages, driving side, dining customs, and practical cultural travel norms.",
+    evidenceSummary: "Wikidata cuisine/UNESCO + REST Countries + curated local JSONL (authoritative_fact / curated_rubric)",
   },
 ] as const;
 
@@ -98,124 +80,121 @@ export const CATEGORY_MAP: Record<EvaluationCategory, CategoryDefinition> =
     EVALUATION_CATEGORIES.map((c) => [c.id, c])
   ) as Record<EvaluationCategory, CategoryDefinition>;
 
+export const EVIDENCE_TIER_LABELS: Record<EvidenceTier, string> = {
+  authoritative_fact: "Authoritative Fact",
+  measured_index: "Measured Urban/Economic Index",
+  curated_rubric: "Curated Local Rubric",
+};
+
 /**
- * Deterministic mapping from raw upstream benchmark subject/topic labels
- * into the platform's standardized 15-category taxonomy.
+ * Deterministic mapping from raw subject/topic labels (in upstream datasets or
+ * user-imported JSONL files) into the 9 City & Travel Knowledge categories.
  */
 export function mapSubjectToCategory(
   rawSubject: string | null | undefined,
-  fallback: EvaluationCategory = "general-trivia"
+  fallback: EvaluationCategory = "landscape-geography"
 ): EvaluationCategory {
   if (!rawSubject) return fallback;
   const s = rawSubject.trim().toLowerCase();
 
   if (
-    s.includes("computer") ||
-    s.includes("software") ||
-    s.includes("algorithm") ||
-    s.includes("machine learning") ||
-    s === "cs"
+    s.includes("flight") ||
+    s.includes("airport") ||
+    s.includes("aviation") ||
+    s.includes("iata") ||
+    s.includes("airline") ||
+    s.includes("route")
   ) {
-    return "computer-science";
+    return "flight-routing";
   }
   if (
-    s.includes("math") ||
-    s.includes("algebra") ||
-    s.includes("calculus") ||
-    s.includes("geometry") ||
-    s.includes("statistic") ||
-    s.includes("number theory")
+    s.includes("transit") ||
+    s.includes("metro") ||
+    s.includes("subway") ||
+    s.includes("rail") ||
+    s.includes("tram") ||
+    s.includes("bus") ||
+    s.includes("public transport")
   ) {
-    return "mathematics";
+    return "public-transportation";
   }
   if (
-    s.includes("biology") ||
-    s.includes("medicine") ||
-    s.includes("medical") ||
-    s.includes("health") ||
-    s.includes("anatomy") ||
-    s.includes("clinical") ||
-    s.includes("neuroscience") ||
-    s.includes("genetics") ||
-    s.includes("psychology")
+    s.includes("layout") ||
+    s.includes("park") ||
+    s.includes("bike") ||
+    s.includes("cycl") ||
+    s.includes("walkab") ||
+    s.includes("green space") ||
+    s.includes("urban") ||
+    s.includes("livab") ||
+    s.includes("neighborhood")
   ) {
-    return "medicine-and-biology";
+    return "city-layout-quality";
   }
   if (
-    s.includes("physics") ||
-    s.includes("chemistry") ||
-    s.includes("engineering") ||
-    s.includes("science") ||
-    s.includes("technology") ||
-    s.includes("astronomy") ||
-    s.includes("geology")
+    s.includes("weather") ||
+    s.includes("climate") ||
+    s.includes("rain") ||
+    s.includes("temp") ||
+    s.includes("monsoon") ||
+    s.includes("season")
   ) {
-    return "science-and-technology";
-  }
-  if (s.includes("history") || s.includes("archaeology")) {
-    return "history";
-  }
-  if (s.includes("geography") || s.includes("geopolit")) {
-    return "geography";
+    return "weather-climate";
   }
   if (
-    s.includes("politic") ||
-    s.includes("government") ||
-    s.includes("law") ||
-    s.includes("legal") ||
-    s.includes("civics")
+    s.includes("cost") ||
+    s.includes("price") ||
+    s.includes("ppp") ||
+    s.includes("afford") ||
+    s.includes("rent") ||
+    s.includes("living")
   ) {
-    return "politics-and-government";
+    return "cost-of-living";
   }
   if (
     s.includes("econom") ||
-    s.includes("finance") ||
-    s.includes("business") ||
-    s.includes("accounting") ||
-    s.includes("market")
+    s.includes("gdp") ||
+    s.includes("industry") ||
+    s.includes("currency") ||
+    s.includes("trade") ||
+    s.includes("finance")
   ) {
-    return "economics-and-finance";
+    return "local-economy";
   }
   if (
-    s.includes("art") ||
-    s.includes("literature") ||
-    s.includes("music") ||
-    s.includes("poetry") ||
-    s.includes("architecture") ||
-    s.includes("humanities")
+    s.includes("politic") ||
+    s.includes("govern") ||
+    s.includes("capital") ||
+    s.includes("admin") ||
+    s.includes("civic") ||
+    s.includes("municipal") ||
+    s.includes("federal")
   ) {
-    return "arts-and-literature";
-  }
-  if (s.includes("philosoph") || s.includes("ethics") || s.includes("logic")) {
-    return "philosophy";
+    return "local-politics";
   }
   if (
-    s.includes("religion") ||
-    s.includes("mytholog") ||
-    s.includes("theolog")
+    s.includes("culture") ||
+    s.includes("food") ||
+    s.includes("cuisine") ||
+    s.includes("dish") ||
+    s.includes("etiquette") ||
+    s.includes("heritage") ||
+    s.includes("unesco") ||
+    s.includes("language") ||
+    s.includes("custom")
   ) {
-    return "religion-and-mythology";
-  }
-  if (s.includes("sport") || s.includes("olympic") || s.includes("athlet")) {
-    return "sports";
+    return "local-culture-food";
   }
   if (
-    s.includes("entertainment") ||
-    s.includes("pop culture") ||
-    s.includes("tv") ||
-    s.includes("television") ||
-    s.includes("film") ||
-    s.includes("movie") ||
-    s.includes("video game") ||
-    s.includes("gaming")
+    s.includes("landscape") ||
+    s.includes("geo") ||
+    s.includes("river") ||
+    s.includes("mountain") ||
+    s.includes("coast") ||
+    s.includes("elevation") ||
+    s.includes("topograph")
   ) {
-    return "entertainment-and-popular-culture";
-  }
-  if (s.includes("current") || s.includes("news") || s.includes("recent")) {
-    return "current-affairs";
-  }
-  if (s.includes("trivia") || s.includes("other") || s.includes("general")) {
-    return "general-trivia";
+    return "landscape-geography";
   }
 
   return fallback;
