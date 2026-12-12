@@ -19,11 +19,11 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AI Knowledge Benchmark",
-    template: "%s · AI Knowledge Benchmark",
+    default: "AtlasEval — City & Travel Knowledge Benchmark",
+    template: "%s · AtlasEval",
   },
   description:
-    "Independent, reproducible evaluation of general knowledge across MMLU-Pro, SimpleQA Verified, Humanity's Last Exam, TriviaQA, and GPQA Diamond. Zero fabricated data — every score is independently verified.",
+    "Independent, reproducible evaluation of city and travel knowledge across six weighted benchmarks and nine categories — flight routing, transit and urban quality, weather and landscape, cost and economy, culture and food, and politics and hallucination traps. Every item traces to authoritative open data. Zero fabricated scores.",
 };
 
 export const viewport: Viewport = {
