@@ -1,51 +1,54 @@
 {
-  "benchmark": "South Korea Hard District & Topography Quiz (200 Questions)",
+  "benchmark": "South Korea Hard Spatial & Topography Benchmark v2 (200 Questions)",
+  "version": "v2",
   "countryCode": "KR",
   "countryName": "South Korea",
-  "seed": "korea-spatial-200-v1",
-  "sha256": "0fb9e6d6216411cf912111d11f0cf55c606d01d98493d732003c4814d2fb4dc7",
+  "seed": "korea-spatial-200-v2",
+  "sha256": "aba616baae80c4e89b9e6067e13750c2c98eaa344d450fcfca7b9aedb85828ba",
   "questionsFile": "benchmarks/south-korea-spatial-200/questions.jsonl",
   "itemCount": 200,
-  "evaluationMode": "closed-book (no tools, no web search)",
+  "mixedGranularityCount": 0,
+  "evaluationMode": "closed-book (no tools, no web search), matched high reasoning effort",
   "sources": [
-    "Wikidata Spatial Graph",
-    "District Topography & Urban Geography",
+    "Wikidata Spatial Graph (Same-Tier Parks, Rivers, Mountains, WGS-84 Haversine, Disjoint Traps)",
+    "District Topography & Urban Geography (Seoul & Busan)",
     "OpenFlights",
-    "Curated City Facts",
-    "Synced Benchmark DB"
+    "Curated City Facts"
   ],
   "formats": {
-    "mcq": 168,
-    "numeric": 14,
-    "abstention-trap": 12,
-    "short-answer": 6
+    "mcq": 155,
+    "numeric": 22,
+    "short-answer": 12,
+    "abstention-trap": 11
   },
   "results": [
     {
       "rank": 1,
-      "model": "Gemini 4 Neon (medium)",
+      "model": "Gemini 4 Neon (high)",
       "modelId": "gemini-4-neon",
-      "reasoningSetting": "thought_level: medium",
-      "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/gemini-4-neon-medium.txt",
-      "correct": 195,
-      "incorrect": 5,
-      "unanswered": 0,
-      "accuracyPct": 97.5,
-      "chanceAdjustedPct": 96.84,
-      "ci95": { "lower": 94.28, "upper": 98.93, "method": "wilson" },
-      "hallucinationRatePct": 2.5,
-      "abstentionRatePct": 0.0,
+      "reasoningSetting": "thought_level: high",
+      "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/gemini-4-neon-high.txt",
+      "correct": 189,
+      "incorrect": 7,
+      "unanswered": 4,
+      "accuracyPct": 94.5,
+      "chanceAdjustedPct": 93.18,
+      "ci95": { "lower": 90.42, "upper": 96.9, "method": "wilson" },
+      "hallucinationRatePct": 3.5,
+      "abstentionRatePct": 2.0,
       "byCategory": {
-        "local-culture-food": { "correct": 62, "total": 63, "accuracyPct": 98.41 },
-        "city-layout-quality": { "correct": 61, "total": 63, "accuracyPct": 96.83 },
-        "landscape-geography": { "correct": 60, "total": 62, "accuracyPct": 96.77 },
-        "local-politics": { "correct": 12, "total": 12, "accuracyPct": 100.0 }
+        "landscape-geography": { "correct": 91, "total": 96, "accuracyPct": 94.79 },
+        "city-layout-quality": { "correct": 69, "total": 75, "accuracyPct": 92.0 },
+        "local-culture-food": { "correct": 11, "total": 11, "accuracyPct": 100.0 },
+        "local-politics": { "correct": 10, "total": 10, "accuracyPct": 100.0 },
+        "flight-routing": { "correct": 6, "total": 6, "accuracyPct": 100.0 },
+        "public-transportation": { "correct": 2, "total": 2, "accuracyPct": 100.0 }
       },
       "byFormat": {
-        "mcq": { "correct": 164, "incorrect": 4, "unanswered": 0, "total": 168 },
-        "numeric": { "correct": 13, "incorrect": 1, "unanswered": 0, "total": 14 },
-        "short-answer": { "correct": 6, "incorrect": 0, "unanswered": 0, "total": 6 },
-        "abstention-trap": { "correct": 12, "incorrect": 0, "unanswered": 0, "total": 12 }
+        "mcq": { "correct": 148, "incorrect": 7, "unanswered": 0, "total": 155 },
+        "numeric": { "correct": 19, "incorrect": 0, "unanswered": 3, "total": 22 },
+        "short-answer": { "correct": 11, "incorrect": 0, "unanswered": 1, "total": 12 },
+        "abstention-trap": { "correct": 11, "incorrect": 0, "unanswered": 0, "total": 11 }
       }
     },
     {
@@ -54,52 +57,56 @@
       "modelId": "claude-opus-5-5",
       "reasoningSetting": "effort: high",
       "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/claude-opus-5-5-high.txt",
-      "correct": 180,
-      "incorrect": 12,
-      "unanswered": 8,
-      "accuracyPct": 90.0,
-      "chanceAdjustedPct": 87.34,
-      "ci95": { "lower": 85.06, "upper": 93.43, "method": "wilson" },
-      "hallucinationRatePct": 6.0,
-      "abstentionRatePct": 4.0,
+      "correct": 173,
+      "incorrect": 16,
+      "unanswered": 11,
+      "accuracyPct": 86.5,
+      "chanceAdjustedPct": 83.26,
+      "ci95": { "lower": 81.07, "upper": 90.55, "method": "wilson" },
+      "hallucinationRatePct": 8.0,
+      "abstentionRatePct": 5.5,
       "byCategory": {
-        "local-culture-food": { "correct": 60, "total": 63, "accuracyPct": 95.24 },
-        "city-layout-quality": { "correct": 56, "total": 63, "accuracyPct": 88.89 },
-        "landscape-geography": { "correct": 53, "total": 62, "accuracyPct": 85.48 },
-        "local-politics": { "correct": 11, "total": 12, "accuracyPct": 91.67 }
+        "landscape-geography": { "correct": 84, "total": 96, "accuracyPct": 87.5 },
+        "city-layout-quality": { "correct": 60, "total": 75, "accuracyPct": 80.0 },
+        "local-culture-food": { "correct": 11, "total": 11, "accuracyPct": 100.0 },
+        "local-politics": { "correct": 10, "total": 10, "accuracyPct": 100.0 },
+        "flight-routing": { "correct": 6, "total": 6, "accuracyPct": 100.0 },
+        "public-transportation": { "correct": 2, "total": 2, "accuracyPct": 100.0 }
       },
       "byFormat": {
-        "mcq": { "correct": 157, "incorrect": 11, "unanswered": 0, "total": 168 },
-        "numeric": { "correct": 6, "incorrect": 0, "unanswered": 8, "total": 14 },
-        "short-answer": { "correct": 6, "incorrect": 0, "unanswered": 0, "total": 6 },
-        "abstention-trap": { "correct": 11, "incorrect": 1, "unanswered": 0, "total": 12 }
+        "mcq": { "correct": 139, "incorrect": 16, "unanswered": 0, "total": 155 },
+        "numeric": { "correct": 12, "incorrect": 0, "unanswered": 10, "total": 22 },
+        "short-answer": { "correct": 11, "incorrect": 0, "unanswered": 1, "total": 12 },
+        "abstention-trap": { "correct": 11, "incorrect": 0, "unanswered": 0, "total": 11 }
       }
     },
     {
       "rank": 3,
-      "model": "Muse Ember 1.1 (max)",
+      "model": "Muse Ember 1.1 (high)",
       "modelId": "muse-ember-1.1",
-      "reasoningSetting": "reasoningEffort: max",
-      "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/muse-ember-1-1-max.txt",
-      "correct": 144,
-      "incorrect": 18,
-      "unanswered": 38,
-      "accuracyPct": 72.0,
-      "chanceAdjustedPct": 64.56,
-      "ci95": { "lower": 65.41, "upper": 77.76, "method": "wilson" },
-      "hallucinationRatePct": 9.0,
-      "abstentionRatePct": 19.0,
+      "reasoningSetting": "reasoningEffort: high",
+      "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/muse-ember-1-1-high.txt",
+      "correct": 161,
+      "incorrect": 38,
+      "unanswered": 1,
+      "accuracyPct": 80.5,
+      "chanceAdjustedPct": 75.81,
+      "ci95": { "lower": 74.46, "upper": 85.39, "method": "wilson" },
+      "hallucinationRatePct": 19.0,
+      "abstentionRatePct": 0.5,
       "byCategory": {
-        "local-culture-food": { "correct": 51, "total": 63, "accuracyPct": 80.95 },
-        "city-layout-quality": { "correct": 35, "total": 63, "accuracyPct": 55.56 },
-        "landscape-geography": { "correct": 46, "total": 62, "accuracyPct": 74.19 },
-        "local-politics": { "correct": 12, "total": 12, "accuracyPct": 100.0 }
+        "landscape-geography": { "correct": 78, "total": 96, "accuracyPct": 81.25 },
+        "city-layout-quality": { "correct": 55, "total": 75, "accuracyPct": 73.33 },
+        "local-culture-food": { "correct": 11, "total": 11, "accuracyPct": 100.0 },
+        "local-politics": { "correct": 9, "total": 10, "accuracyPct": 90.0 },
+        "flight-routing": { "correct": 6, "total": 6, "accuracyPct": 100.0 },
+        "public-transportation": { "correct": 2, "total": 2, "accuracyPct": 100.0 }
       },
       "byFormat": {
-        "mcq": { "correct": 122, "incorrect": 17, "unanswered": 29, "total": 168 },
-        "numeric": { "correct": 4, "incorrect": 1, "unanswered": 9, "total": 14 },
-        "short-answer": { "correct": 6, "incorrect": 0, "unanswered": 0, "total": 6 },
-        "abstention-trap": { "correct": 12, "incorrect": 0, "unanswered": 0, "total": 12 }
+        "mcq": { "correct": 129, "incorrect": 25, "unanswered": 1, "total": 155 },
+        "numeric": { "correct": 10, "incorrect": 12, "unanswered": 0, "total": 22 },
+        "short-answer": { "correct": 12, "incorrect": 0, "unanswered": 0, "total": 12 },
+        "abstention-trap": { "correct": 10, "incorrect": 1, "unanswered": 0, "total": 11 }
       }
     }
   ]

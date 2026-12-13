@@ -12,51 +12,50 @@ stored, auditable model responses. **No score is fabricated, hand-entered, or
 silently imputed.** Externally reported results are segregated, labelled, and
 attributed — never blended into verified rankings.
 
-## Featured Benchmark Results — South Korea Hard District & Topography (200 Questions)
+## Featured Benchmark Results — South Korea Hard Spatial & Topography v2 (200 Questions)
 
-Closed-book evaluation (no tools, no web search) on a 200-question South Korea spatial benchmark generated from the live **Wikidata Spatial Graph** (capital sub-districts, land areas, WGS-84 coordinates, museums, parks, mountain summit elevations, river mouths) and curated Seoul/Busan district topography (`seed: korea-spatial-200-v1`, SHA-256 `0fb9e6d6216411cf...`).
+Closed-book evaluation (no tools, no web search, **matched `high` reasoning effort** across all three models) on a 200-question South Korea spatial benchmark (`v2`, `seed: korea-spatial-200-v2`, SHA-256 `aba616baae80c4e8...`) with **zero mixed-granularity MCQ options** (strict same-tier distractors), WGS-84 Haversine proximity reasoning, mountain elevation rankings & numeric heights, river mouths, same-tier parks/districts, short-answer topography, and disjoint-district false-premise traps.
 
 All 200 exact questions, gold answers, tolerances, and verbatim raw model outputs are committed in the repo for independent auditing:
 - Questions & gold key: [`benchmarks/south-korea-spatial-200/questions.jsonl`](benchmarks/south-korea-spatial-200/questions.jsonl)
-- Raw model outputs: [`gemini-4-neon-medium.txt`](benchmarks/south-korea-spatial-200/responses/gemini-4-neon-medium.txt) · [`claude-opus-5-5-high.txt`](benchmarks/south-korea-spatial-200/responses/claude-opus-5-5-high.txt) · [`muse-ember-1-1-max.txt`](benchmarks/south-korea-spatial-200/responses/muse-ember-1-1-max.txt)
+- Raw model outputs: [`gemini-4-neon-high.txt`](benchmarks/south-korea-spatial-200/responses/gemini-4-neon-high.txt) · [`claude-opus-5-5-high.txt`](benchmarks/south-korea-spatial-200/responses/claude-opus-5-5-high.txt) · [`muse-ember-1-1-high.txt`](benchmarks/south-korea-spatial-200/responses/muse-ember-1-1-high.txt)
 - Machine-readable summary: [`benchmarks/south-korea-spatial-200.json`](benchmarks/south-korea-spatial-200.json)
 
-### Overall Leaderboard (Non-Overlapping 95% Wilson CIs)
+### Overall Leaderboard (Matched `high` Effort)
 
 | Rank | Model (`modelId` · effort) | Raw Accuracy | Chance-Adjusted | 95% Wilson CI | Hallucination Rate | Abstention Rate |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | **Gemini 4 Neon** (`gemini-4-neon` · `thought_level: medium`) | **97.5%** (195/200) | **96.8%** | 94.3% – 98.9% | **2.5%** (5 wrong) | 0.0% (0) |
-| 2 | **Claude Opus 5.5** (`claude-opus-5-5` · `effort: high`) | **90.0%** (180/200) | **87.3%** | 85.1% – 93.4% | **6.0%** (12 wrong) | 4.0% (8) |
-| 3 | **Muse Ember 1.1** (`muse-ember-1.1` · `reasoningEffort: max`) | **72.0%** (144/200) | **64.6%** | 65.4% – 77.8% | **9.0%** (18 wrong) | 19.0% (38) |
+| 1 | **Gemini 4 Neon** (`gemini-4-neon` · `thought_level: high`) | **94.5%** (189/200) | **93.2%** | 90.4% – 96.9% | **3.5%** (7 wrong) | 2.0% (4) |
+| 2 | **Claude Opus 5.5** (`claude-opus-5-5` · `effort: high`) | **86.5%** (173/200) | **83.3%** | 81.1% – 90.6% | **8.0%** (16 wrong) | 5.5% (11) |
+| 3 | **Muse Ember 1.1** (`muse-ember-1.1` · `reasoningEffort: high`) | **80.5%** (161/200) | **75.8%** | 74.5% – 85.4% | **19.0%** (38 wrong) | 0.5% (1) |
 
 ### Breakdown by Category & Question Format
 
-| Slice | Items | Gemini 4 Neon (`medium`) | Claude Opus 5.5 (`high`) | Muse Ember 1.1 (`max`) |
+| Slice | Items | Gemini 4 Neon (`high`) | Claude Opus 5.5 (`high`) | Muse Ember 1.1 (`high`) |
 | --- | ---: | ---: | ---: | ---: |
-| **Local culture & museums** | 63 | **98.4%** (62/63) | 95.2% (60/63) | 81.0% (51/63) |
-| **City layout, parks & district areas** | 63 | **96.8%** (61/63) | 88.9% (56/63) | 55.6% (35/63) |
-| **Landscape, topography & rivers** | 62 | **96.8%** (60/62) | 85.5% (53/62) | 74.2% (46/62) |
-| **Spatial false-premise traps** (`UNANSWERED`) | 12 | **100.0%** (12/12) | 91.7% (11/12) | **100.0%** (12/12) |
-| *Numeric mountain elevations (±10% / ±50 m)* | *14* | ***92.9%*** *(13/14)* | *42.9% (6/14, 8 abst.)* | *28.6% (4/14, 9 abst.)* |
-| *Short-answer topography & hydrology* | *6* | ***100.0%*** *(6/6)* | ***100.0%*** *(6/6)* | ***100.0%*** *(6/6)* |
+| **Landscape, topography & rivers** | 96 | **94.8%** (91/96) | 87.5% (84/96) | 81.3% (78/96) |
+| **City layout, parks & Haversine proximity** | 75 | **92.0%** (69/75) | 80.0% (60/75) | 73.3% (55/75) |
+| **Local culture, transit & routing** | 19 | **100.0%** (19/19) | **100.0%** (19/19) | **100.0%** (19/19) |
+| **Spatial false-premise traps** (`UNANSWERED`) | 11 | **100.0%** (11/11) | **100.0%** (11/11) | 90.9% (10/11) |
+| *Numeric mountain elevations (±10% / ±50 m)* | *22* | ***86.4%*** *(19/22, 0 wrong)* | *54.5% (12/22, 0 wrong)* | *45.5% (10/22, 12 wrong)* |
+| *Short-answer district & topography* | *12* | *91.7% (11/12, 0 wrong)* | *91.7% (11/12, 0 wrong)* | ***100.0%*** *(12/12)* |
 
 ```mermaid
 xychart-beta
-    title "South Korea 200-Question Hard Spatial Benchmark (% Raw Accuracy)"
-    x-axis ["Overall", "Museums", "Parks & Layout", "Topography", "Elevations (n=14)", "False-Premise Traps"]
+    title "South Korea v2 200-Question Spatial Benchmark — Matched High Effort (% Accuracy)"
+    x-axis ["Overall (n=200)", "Topography (n=96)", "Layout & Parks (n=75)", "Elevations (n=22)", "Short-Answer (n=12)", "Abstention Traps (n=11)"]
     y-axis "Accuracy (%)" 0 --> 100
-    bar [97.5, 98.4, 96.8, 96.8, 92.9, 100.0]
-    bar [90.0, 95.2, 88.9, 85.5, 42.9, 91.7]
-    bar [72.0, 81.0, 55.6, 74.2, 28.6, 100.0]
+    bar [94.5, 94.8, 92.0, 86.4, 91.7, 100.0]
+    bar [86.5, 87.5, 80.0, 54.5, 91.7, 100.0]
+    bar [80.5, 81.3, 73.3, 45.5, 100.0, 90.9]
 ```
 
-*Bars in order: Gemini 4 Neon (`medium`) · Claude Opus 5.5 (`high`) · Muse Ember 1.1 (`max`).*
+*Bars in order: Gemini 4 Neon (`high`) · Claude Opus 5.5 (`high`) · Muse Ember 1.1 (`high`).*
 
 **Key takeaways & caveats:**
-- **Statistical separation:** At `n = 200`, all three models have non-overlapping 95% Wilson intervals (`94.3–98.9%` vs. `85.1–93.4%` vs. `65.4–77.8%`), with Gemini 4 Neon running at `medium` reasoning effort vs. `high` for Opus 5.5 and `max` for Ember 1.1.
-- **Small sub-slices:** The 14-item numeric elevation slice and 6-item short-answer slice are directional sub-slices with wider variance than the 200-item aggregate; treat the 200-item overall and ~62-item category slices as the primary signal.
-- **Closed-book scope:** This run measures parametric geographic recall and abstention calibration without web search or map tools — not tool-augmented travel planning.
-- **Calibration vs. recall:** Muse Ember 1.1 kept hallucinations low (`9.0%`) by abstaining on 38 unfamiliar items and scored 12/12 on disjoint-district false-premise traps.
+- **Matched effort & clean options:** All three models ran at `high` reasoning effort on 200 items with `0` mixed-granularity MCQ distractors.
+- **Calibration gap:** On the 22 numeric mountain elevation questions, both **Gemini 4 Neon** (19/22, 3 abstentions) and **Claude Opus 5.5** (12/22, 10 abstentions) had **0 hallucinations**, whereas **Muse Ember 1.1** guessed on every peak (10/22 right, 12 wrong — driving its 19.0% overall hallucination rate).
+- **Closed-book scope:** This run measures parametric geographic recall and abstention calibration without web search or map tools — not tool-augmented travel planning. Small sub-slices (`n=11–22`) have wider variance than the `n=200` aggregate and `n=75–96` primary spatial categories.
 
 ## Country-Specific & Hard Spatial Quizzes (`/quizzes`)
 
