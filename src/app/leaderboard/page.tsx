@@ -26,6 +26,7 @@ import {
   cn,
 } from "@/components/ui/primitives";
 import { BENCHMARKS, BENCHMARK_MAP } from "@/lib/domain/benchmarks";
+import { PublishedBenchmarksSection } from "@/components/published-benchmarks-section";
 import type {
   BenchmarkSlug,
   ExternalReportedResult,
@@ -476,6 +477,8 @@ export default function LeaderboardPage() {
           </Button>
         }
       />
+
+      <PublishedBenchmarksSection />
 
       {showLogForm ? (
         <Card>

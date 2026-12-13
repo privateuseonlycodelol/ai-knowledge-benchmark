@@ -11,6 +11,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { PerformanceTrendChart } from "@/components/charts/benchmark-charts";
+import { PublishedBenchmarksSection } from "@/components/published-benchmarks-section";
 import {
   Badge,
   Button,
@@ -189,6 +190,8 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
       ) : null}
+
+      <PublishedBenchmarksSection />
 
       {loading && !data ? (
         <p className="py-16 text-center text-sm text-neutral-500 dark:text-neutral-400">
