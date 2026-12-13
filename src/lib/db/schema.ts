@@ -152,4 +152,49 @@ CREATE INDEX IF NOT EXISTS idx_evaluation_results_evidence_tier
   ON evaluation_results (evidence_tier);
 CREATE INDEX IF NOT EXISTS idx_external_reported_model
   ON external_reported_results (model_id, reported_date DESC);
+
+CREATE TABLE IF NOT EXISTS country_quizzes (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  country_code TEXT NOT NULL,
+  country_name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  categories_json TEXT NOT NULL DEFAULT '[]',
+  item_count INTEGER NOT NULL DEFAULT 0,
+  sha256 TEXT NOT NULL,
+  source_summary TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS country_quiz_items (
+  id TEXT PRIMARY KEY,
+  quiz_id TEXT NOT NULL REFERENCES country_quizzes(id) ON DELETE CASCADE,
+  position INTEGER NOT NULL,
+  benchmark_slug TEXT NOT NULL,
+  question TEXT NOT NULL,
+  options_json TEXT,
+  gold_answer TEXT NOT NULL,
+  gold_aliases_json TEXT NOT NULL DEFAULT '[]',
+  category TEXT NOT NULL CHECK (category IN (
+    'flight-routing','public-transportation','city-layout-quality',
+    'landscape-geography','weather-climate','cost-of-living',
+    'local-economy','local-politics','local-culture-food'
+  )),
+  evidence_tier TEXT NOT NULL CHECK (evidence_tier IN (
+    'authoritative_fact','measured_index','curated_rubric'
+  )),
+  city_focus TEXT,
+  country_focus TEXT NOT NULL,
+  format TEXT NOT NULL CHECK (format IN (
+    'mcq','short-answer','numeric','abstention-trap'
+  )),
+  numeric_tolerance_json TEXT,
+  metadata_json TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE INDEX IF NOT EXISTS idx_country_quizzes_country
+  ON country_quizzes (country_code, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_country_quiz_items_quiz
+  ON country_quiz_items (quiz_id, position ASC);
 `;

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { CITY_FACTS } from "./city-facts";
 import { BENCHMARK_MAP } from "../domain/benchmarks";
 import { EVALUATION_CATEGORIES, mapSubjectToCategory } from "../domain/categories";
 import type { BenchmarkRepository } from "../db/repository";
@@ -215,6 +216,210 @@ function mcqCoreItem(params: {
   };
 }
 
+/** Standard accepted aliases per country (bidirectional groups). */
+const COUNTRY_ALIAS_GROUPS: string[][] = [
+  ["United States", "USA", "US", "United States of America", "America"],
+  [
+    "United Kingdom",
+    "UK",
+    "U.K.",
+    "Great Britain",
+    "Britain",
+    "United Kingdom of Great Britain and Northern Ireland",
+  ],
+  ["United Arab Emirates", "UAE", "U.A.E.", "Emirates"],
+  [
+    "Ivory Coast",
+    "Côte d'Ivoire",
+    "Cote d'Ivoire",
+    "Côte d’Ivoire",
+    "Cote d’Ivoire",
+  ],
+  ["South Korea", "Republic of Korea", "Korea, South", "ROK"],
+  ["North Korea", "Democratic People's Republic of Korea", "DPRK", "Korea, North"],
+  ["Czechia", "Czech Republic"],
+  ["Netherlands", "The Netherlands", "Holland", "Kingdom of the Netherlands"],
+  ["Turkey", "Türkiye", "Turkiye", "Republic of Türkiye", "Republic of Turkey"],
+  ["Switzerland", "Swiss Confederation"],
+  ["Russia", "Russian Federation"],
+  ["Iran", "Islamic Republic of Iran"],
+  ["Syria", "Syrian Arab Republic"],
+  ["Venezuela", "Bolivarian Republic of Venezuela"],
+  ["Bolivia", "Plurinational State of Bolivia"],
+  ["Tanzania", "United Republic of Tanzania"],
+  ["Moldova", "Republic of Moldova"],
+  ["Laos", "Lao People's Democratic Republic", "Lao PDR"],
+  ["Brunei", "Brunei Darussalam"],
+  ["Eswatini", "Swaziland", "Kingdom of Eswatini"],
+  ["Cape Verde", "Cabo Verde"],
+  ["Timor-Leste", "East Timor", "Democratic Republic of Timor-Leste"],
+  ["Palestine", "State of Palestine"],
+  ["Vietnam", "Viet Nam", "Socialist Republic of Viet Nam"],
+  ["Philippines", "Republic of the Philippines"],
+  ["South Africa", "Republic of South Africa"],
+  ["Egypt", "Arab Republic of Egypt"],
+  ["Taiwan", "Republic of China"],
+  ["New Zealand", "Aotearoa New Zealand", "Aotearoa"],
+  ["Bosnia and Herzegovina", "Bosnia", "Bosnia-Herzegovina"],
+  ["Republic of the Congo", "Congo-Brazzaville", "Congo Republic"],
+  ["Democratic Republic of the Congo", "DR Congo", "DRC", "Congo-Kinshasa"],
+  ["Kyrgyzstan", "Kyrgyz Republic"],
+  ["Micronesia", "Federated States of Micronesia"],
+  ["Marshall Islands", "Republic of the Marshall Islands"],
+  ["Palau", "Republic of Palau"],
+  ["Samoa", "Independent State of Samoa"],
+];
+
+function normalizeAliasKey(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\./g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const COUNTRY_ALIAS_BY_KEY = new Map<string, string[]>();
+for (const group of COUNTRY_ALIAS_GROUPS) {
+  for (const member of group) {
+    COUNTRY_ALIAS_BY_KEY.set(normalizeAliasKey(member), group);
+  }
+}
+
+/**
+ * Standard accepted aliases for a country name, excluding the name itself
+ * (matched case- and accent-insensitively). Unknown countries return [].
+ */
+export function countryAliases(countryName: string): string[] {
+  const group = COUNTRY_ALIAS_BY_KEY.get(normalizeAliasKey(countryName));
+  if (!group) return [];
+  const selfKey = normalizeAliasKey(countryName);
+  return group.filter((member) => normalizeAliasKey(member) !== selfKey);
+}
+
+const MONTH_ABBREVIATIONS: Record<string, string[]> = {
+  january: ["Jan"],
+  february: ["Feb"],
+  march: ["Mar"],
+  april: ["Apr"],
+  may: [],
+  june: ["Jun"],
+  july: ["Jul"],
+  august: ["Aug"],
+  september: ["Sep", "Sept"],
+  october: ["Oct"],
+  november: ["Nov"],
+  december: ["Dec"],
+};
+
+/** Standard accepted abbreviations for a month name (bidirectional). */
+export function monthAliases(monthName: string): string[] {
+  const key = monthName.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(MONTH_ABBREVIATIONS, key)) {
+    return [...(MONTH_ABBREVIATIONS[key] as string[])];
+  }
+  for (const [fullName, abbreviations] of Object.entries(MONTH_ABBREVIATIONS)) {
+    if (abbreviations.some((a) => a.toLowerCase() === key)) {
+      return [fullName[0]?.toUpperCase() + fullName.slice(1)];
+    }
+  }
+  return [];
+}
+
+const CURRENCY_UNIT_WORDS = new Set([
+  "dollar",
+  "peso",
+  "euro",
+  "yen",
+  "pound",
+  "franc",
+  "krone",
+  "krona",
+  "koruna",
+  "forint",
+  "lira",
+  "rupee",
+  "rupiah",
+  "real",
+  "rand",
+  "baht",
+  "dong",
+  "ringgit",
+  "shilling",
+  "dirham",
+  "zloty",
+  "złoty",
+  "won",
+  "yuan",
+  "ruble",
+  "rouble",
+  "hryvnia",
+  "tenge",
+  "som",
+  "lari",
+  "manat",
+  "dram",
+  "lev",
+  "dinara",
+  "dinar",
+  "rial",
+  "riyal",
+  "birr",
+  "cedi",
+  "naira",
+  "kwacha",
+  "sterling",
+]);
+
+/** Short generic unit word of a currency name, e.g. "peso" or "dollar". */
+function currencyShortWord(currencyName: string): string | null {
+  const tokens =
+    currencyName.toLowerCase().match(/[\p{L}]+/gu) ?? [];
+  for (let i = tokens.length - 1; i >= 0; i -= 1) {
+    const token = tokens[i] as string;
+    if (CURRENCY_UNIT_WORDS.has(token)) return token;
+  }
+  return tokens.length === 1 ? (tokens[0] as string) : null;
+}
+
+/** Build a no-option free-response short-answer item. */
+function shortAnswerCoreItem(params: {
+  benchmarkSlug: BenchmarkSlug;
+  upstreamId: string;
+  question: string;
+  goldAnswer: string;
+  goldAliases?: string[];
+  category: EvaluationCategory;
+  evidenceTier: EvidenceTier;
+  rawSubject: string;
+  cityFocus?: string | null;
+  countryFocus?: string | null;
+  metadata?: Record<string, unknown>;
+}): ItemCore {
+  const goldAnswer = params.goldAnswer.trim();
+  const goldAliases = uniqueOptionTexts(params.goldAliases ?? []).filter(
+    (alias) => alias.trim().toLowerCase() !== goldAnswer.toLowerCase()
+  );
+  return {
+    benchmarkSlug: params.benchmarkSlug,
+    upstreamId: params.upstreamId,
+    question: params.question,
+    options: null,
+    goldAnswer,
+    goldAliases,
+    category: params.category,
+    evidenceTier: params.evidenceTier,
+    cityFocus: params.cityFocus ?? null,
+    countryFocus: params.countryFocus ?? null,
+    rawSubject: params.rawSubject,
+    format: "short-answer",
+    numericTolerance: null,
+    metadata: params.metadata ?? {},
+  };
+}
+
 function finalizeItems(
   repo: BenchmarkRepository,
   benchmarkSlug: BenchmarkSlug,
@@ -262,7 +467,20 @@ function finalizeItems(
       .find((d) => d.version === v && d.split === split);
 
   const existing = findVersion(version);
-  if (existing && existing.sha256 === sha256) return existing;
+  if (existing && existing.sha256 === sha256) {
+    // Refresh row order even for an identical re-sync: INSERT OR REPLACE
+    // assigns fresh rowids in generator order, so ORDER BY rowid prefixes
+    // (which pack sampling takes) match the interleaved pools instead of
+    // the archaeological order of the first sync that created these rows.
+    repo.insertBenchmarkItems(
+      cores.map((core) => ({
+        ...core,
+        id: makeItemId(benchmarkSlug, core.upstreamId),
+        datasetVersionId: existing.id,
+      }))
+    );
+    return existing;
+  }
   if (existing) {
     const suffixed = `${version}-${sha256.slice(0, 8)}`;
     const colliding = findVersion(suffixed);
@@ -960,7 +1178,18 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     (a) => a.iata,
     "flight-hub-candidates-v2"
   );
-  const distancePool = [...majorPool].sort(byDegreeDesc).slice(0, 40);
+  // Distance items use secondary majors (degree ranks below the top 40):
+  // intercontinental pairs between the ten most famous hubs are estimated
+  // almost exactly by frontier models, while regional majors are not.
+  const rankedMajors = [...majorPool].sort(byDegreeDesc);
+  const distancePool =
+    rankedMajors.length > 60
+      ? deterministicHashOrder(
+          rankedMajors.slice(40, 220),
+          (a) => a.iata,
+          "flight-distance-secondary-v3"
+        )
+      : rankedMajors.slice(0, 40);
 
   const pickAirport = (
     exclude: Set<string>,
@@ -986,31 +1215,6 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     return undefined;
   };
 
-  const pickDistractorAirports = (
-    correct: OfAirport,
-    count: number
-  ): OfAirport[] => {
-    const chosenIatas = new Set<string>([correct.iata]);
-    const chosen: OfAirport[] = [];
-    const takeFrom = (pool: OfAirport[]): void => {
-      const ordered = deterministicHashOrder(
-        pool.filter((a) => !chosenIatas.has(a.iata)),
-        (a) => a.iata,
-        `flight-distractors:${correct.iata}`
-      );
-      for (const candidate of ordered) {
-        if (chosen.length >= count) break;
-        chosen.push(candidate);
-        chosenIatas.add(candidate.iata);
-      }
-    };
-    takeFrom(majorByCountry.get(correct.country) ?? []);
-    if (chosen.length < count) takeFrom(majorPool);
-    if (chosen.length < count) takeFrom(byCountry.get(correct.country) ?? []);
-    if (chosen.length < count) takeFrom(data.airports);
-    return chosen;
-  };
-
   const items: ItemCore[] = [];
   const seenQuestions = new Set<string>();
   const counters: Record<string, number> = {};
@@ -1031,10 +1235,13 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
   // hash order so pairs span continents instead of alphabetical clusters.
   const oneStopPool: ItemCore[] = [];
   {
+    const rankedForOneStop = [...majorPool].sort(byDegreeDesc);
     const oneStopCandidates = deterministicHashOrder(
-      [...majorPool].sort(byDegreeDesc).slice(0, 150),
+      rankedForOneStop.length > 190
+        ? rankedForOneStop.slice(10, 190)
+        : rankedForOneStop.slice(0, 150),
       (a) => a.iata,
-      "flight-one-stop-candidates-v2"
+      "flight-one-stop-candidates-v3"
     );
     outerOneStop: for (let i = 0; i < oneStopCandidates.length; i += 1) {
       if (oneStopPool.length >= 24) break;
@@ -1063,14 +1270,22 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
         const hub = data.byIata.get(hubCode);
         if (!hub) continue;
         const commonSet = new Set(commonIatas);
+        // Prefer plausible distractors: hubs connected to exactly one
+        // endpoint (a tempting 1-stop guess) over hubs connected to
+        // neither, which route-aware guessing eliminates immediately.
+        const eligibleDistractors = oneStopCandidates.filter(
+          (candidate) =>
+            candidate.iata !== a.iata &&
+            candidate.iata !== b.iata &&
+            candidate.iata !== hubCode &&
+            !commonSet.has(candidate.iata)
+        );
+        const exactlyOne = eligibleDistractors.filter(
+          (candidate) =>
+            neighborsA.has(candidate.iata) !== neighborsB.has(candidate.iata)
+        );
         const distractorHubs = deterministicHashOrder(
-          oneStopCandidates.filter(
-            (candidate) =>
-              candidate.iata !== a.iata &&
-              candidate.iata !== b.iata &&
-              candidate.iata !== hubCode &&
-              !commonSet.has(candidate.iata)
-          ),
+          exactlyOne.length >= 3 ? exactlyOne : eligibleDistractors,
           (candidate) => candidate.iata,
           `flight-one-stop-distractors:${a.iata}:${b.iata}`
         ).slice(0, 3);
@@ -1109,12 +1324,13 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
   let oneStopCursor = 0;
 
   const kinds = [
-    "iata-to-name",
-    "name-to-iata",
-    "multi-airport",
-    "distance",
+    "distance-estimate",
     "hub",
     "one-stop",
+    "distance",
+    "multi-airport",
+    "iata-to-name",
+    "name-to-iata",
   ] as const;
   let attempt = 0;
   const maxAttempts = limit * 80 + 200;
@@ -1122,18 +1338,56 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     const kind = kinds[attempt % kinds.length] as string;
     attempt += 1;
 
-    if (kind === "iata-to-name") {
+    if (kind === "distance-estimate") {
+      if (distancePool.length < 2) continue;
+      const a = distancePool[
+        Math.floor(rng() * distancePool.length)
+      ] as OfAirport;
+      const b = distancePool[
+        Math.floor(rng() * distancePool.length)
+      ] as OfAirport;
+      if (!a || !b || a.iata === b.iata) continue;
+      const km = Math.round(haversineKm(a.lat, a.lon, b.lat, b.lon));
+      if (km < 6000) continue;
+      pushItem({
+        benchmarkSlug: slug,
+        upstreamId: nextUpstream(kind),
+        question: `What is the great-circle distance in kilometres between ${a.city} (${a.iata}) and ${b.city} (${b.iata})?`,
+        options: null,
+        goldAnswer: String(km),
+        goldAliases: [],
+        category: "flight-routing",
+        evidenceTier: "authoritative_fact",
+        cityFocus: a.city,
+        countryFocus: a.country,
+        rawSubject: "great-circle distance estimate",
+        format: "numeric",
+        numericTolerance: { target: km, relTolerance: 0.06, unit: "km" },
+        metadata: {
+          kind: "distance-estimate",
+          airports: [a.iata, b.iata],
+          distanceKm: km,
+          source: "OpenFlights airport coordinates (haversine)",
+        },
+      });
+    } else if (kind === "iata-to-name") {
       const ap = pickAirport(new Set<string>());
       if (!ap) continue;
-      const distractors = pickDistractorAirports(ap, 3);
-      if (distractors.length < 3) continue;
+      const strippedName = ap.name
+        .replace(/\s+(?:International|Intl\.?)\s+Airport$/i, "")
+        .replace(/\s+Airport$/i, "")
+        .trim();
       pushItem(
-        mcqCoreItem({
+        shortAnswerCoreItem({
           benchmarkSlug: slug,
           upstreamId: nextUpstream(kind),
-          question: `Which airport does the IATA code "${ap.iata}" denote?`,
-          correctText: airportLabel(ap),
-          distractorTexts: distractors.map(airportLabel),
+          question: `Which city and airport does the IATA code "${ap.iata}" serve?`,
+          goldAnswer: ap.name,
+          goldAliases: [
+            ap.city,
+            `${ap.name} (${ap.city})`,
+            strippedName,
+          ],
           category: "flight-routing",
           evidenceTier: "authoritative_fact",
           rawSubject: "airport IATA code city mapping",
@@ -1145,15 +1399,13 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     } else if (kind === "name-to-iata") {
       const ap = pickAirport(new Set<string>());
       if (!ap) continue;
-      const distractors = pickDistractorAirports(ap, 3);
-      if (distractors.length < 3) continue;
       pushItem(
-        mcqCoreItem({
+        shortAnswerCoreItem({
           benchmarkSlug: slug,
           upstreamId: nextUpstream(kind),
-          question: `What is the IATA code for ${ap.name} in ${ap.city}, ${ap.country}?`,
-          correctText: ap.iata,
-          distractorTexts: distractors.map((d) => d.iata),
+          question: `What is the 3-letter IATA airport code for ${ap.name} in ${ap.city}, ${ap.country}?`,
+          goldAnswer: ap.iata,
+          goldAliases: [],
           category: "flight-routing",
           evidenceTier: "authoritative_fact",
           rawSubject: "airport IATA code city mapping",
@@ -1172,7 +1424,7 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
       const correctGroup = groupPool[0] as OfAirport[];
       const otherGroups = groupPool.slice(1, 4);
       const groupText = (g: OfAirport[]): string =>
-        `${g.map((a) => a.iata).sort().join(", ")} — ${(g[0] as OfAirport).city}`;
+        `${g.map((a) => a.iata).sort().join(", ")}`;
       const first = correctGroup[0] as OfAirport;
       pushItem(
         mcqCoreItem({
@@ -1240,13 +1492,30 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
     } else if (kind === "hub") {
       if (hubCandidates.length < 4) continue;
       const byDegree = [...hubCandidates].sort(byDegreeDesc);
-      const anchorPool = byDegree.slice(0, Math.min(10, byDegree.length));
+      // Anchors skip the universally known top handful and peers must be
+      // close in degree (82-97% of the anchor), so the answer requires
+      // route-network knowledge rather than fame ordering.
+      const anchorPool =
+        byDegree.length > 65
+          ? byDegree.slice(8, 65)
+          : byDegree.slice(0, Math.min(35, byDegree.length));
       const anchor = anchorPool[Math.floor(rng() * anchorPool.length)] as OfAirport;
       const anchorDegree = degreeOf(anchor.iata);
-      const lower = shuffledWith(
-        hubCandidates.filter((a) => degreeOf(a.iata) <= anchorDegree - 3),
+      let lower = shuffledWith(
+        hubCandidates.filter((a) => {
+          const d = degreeOf(a.iata);
+          return d <= anchorDegree - 3 && d >= anchorDegree * 0.82 && d <= anchorDegree * 0.97;
+        }),
         rng
       );
+      if (lower.length < 3) {
+        // Small-graph fallback (and sparse regions): any strictly
+        // lower-degree airport is a usable distractor.
+        lower = shuffledWith(
+          hubCandidates.filter((a) => degreeOf(a.iata) < anchorDegree),
+          rng
+        );
+      }
       if (lower.length < 3) continue;
       const distractors = lower.slice(0, 3);
       pushItem(
@@ -1280,6 +1549,38 @@ function generateFlightItems(data: OpenFlightsData, limit: number): ItemCore[] {
   return items;
 }
 
+/**
+ * IATA codes present in OurAirports. Used to cross-check fake-code traps:
+ * a random 3-letter code absent from OpenFlights may still be a real
+ * small-airport IATA code (e.g. JLX), and labeling it nonexistent would
+ * punish correct real-world knowledge.
+ */
+async function fetchOurAirportsByIata(): Promise<
+  Map<string, { name: string; municipality: string }>
+> {
+  const text = await fetchText(
+    "https://davidmegginson.github.io/ourairports-data/airports.csv"
+  );
+  const byIata = new Map<string, { name: string; municipality: string }>();
+  const lines = text.split("\n");
+  const header = parseCsvLine(lines[0] ?? "").map((h) => h.trim());
+  const iataIndex = header.indexOf("iata_code");
+  const nameIndex = header.indexOf("name");
+  const municipalityIndex = header.indexOf("municipality");
+  if (iataIndex < 0) return byIata;
+  for (const line of lines.slice(1)) {
+    if (!line) continue;
+    const fields = parseCsvLine(line);
+    const code = fields[iataIndex]?.trim();
+    if (!code || byIata.has(code)) continue;
+    byIata.set(code, {
+      name: (fields[nameIndex] ?? "").trim(),
+      municipality: (fields[municipalityIndex] ?? "").trim(),
+    });
+  }
+  return byIata;
+}
+
 // ---------------------------------------------------------------------------
 // Wikidata SPARQL helper
 // ---------------------------------------------------------------------------
@@ -1288,12 +1589,27 @@ type SparqlBinding = Record<string, { value: string } | undefined>;
 
 async function fetchSparql(query: string): Promise<SparqlBinding[]> {
   const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`;
-  const payload = await fetchJson(url, {
-    headers: {
-      Accept: "application/sparql-results+json",
-      "User-Agent": USER_AGENT,
-    },
-  });
+  // WDQS intermittently returns 429/500/502 under load; retry transient
+  // statuses instead of failing the whole sync on the first blip.
+  const retryDelaysMs = [5_000, 15_000];
+  let payload: unknown;
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      payload = await fetchJson(url, {
+        headers: {
+          Accept: "application/sparql-results+json",
+          "User-Agent": USER_AGENT,
+        },
+      });
+      break;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const delay = retryDelaysMs[attempt];
+      const transient = /HTTP (429|500|502|503|504)\b/.test(message);
+      if (!transient || delay === undefined) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
   const root = asRecord(payload);
   const results = root ? asRecord(root["results"]) : null;
   const bindingsRaw = results ? asArray(results["bindings"]) : [];
@@ -1404,70 +1720,53 @@ function generateUrbanItems(
   const stationsPool: ItemCore[] = [];
   const yearPool: ItemCore[] = [];
 
-  const uniqueCities = [...new Set(systems.map((s) => s.city))];
-  const uniqueCountries = [...new Set(systems.map((s) => s.country))];
-
   for (const system of systems) {
-    const cityDistractors = deterministicHashOrder(
-      uniqueCities.filter((c) => c !== system.city),
-      (c) => c,
-      `urban-city:${system.name}`
-    ).slice(0, 3);
-    if (cityDistractors.length === 3) {
-      systemCityPool.push(
-        mcqCoreItem({
-          benchmarkSlug: slug,
-          upstreamId: `WD-transit-city-${system.name}`,
-          question: `Which city is served by the ${system.name} rapid transit system?`,
-          correctText: system.city,
-          distractorTexts: cityDistractors,
-          category: "public-transportation",
-          evidenceTier: "authoritative_fact",
-          rawSubject: "rapid transit system city",
-          cityFocus: system.city,
-          countryFocus: system.country,
-          metadata: {
-            kind: "transit-city",
-            system: system.name,
-            city: system.city,
-            country: system.country,
-            ...(system.stations !== undefined
-              ? { stations: system.stations }
-              : {}),
-            ...(system.inceptionYear !== undefined
-              ? { inceptionYear: system.inceptionYear }
-              : {}),
-          },
-        })
-      );
-    }
-    const countryDistractors = deterministicHashOrder(
-      uniqueCountries.filter((c) => c !== system.country),
-      (c) => c,
-      `urban-country:${system.name}`
-    ).slice(0, 3);
-    if (countryDistractors.length === 3) {
-      systemCountryPool.push(
-        mcqCoreItem({
-          benchmarkSlug: slug,
-          upstreamId: `WD-transit-country-${system.name}`,
-          question: `In which country is the ${system.name} rapid transit system located?`,
-          correctText: system.country,
-          distractorTexts: countryDistractors,
-          category: "public-transportation",
-          evidenceTier: "authoritative_fact",
-          rawSubject: "rapid transit system country",
-          cityFocus: system.city,
-          countryFocus: system.country,
-          metadata: {
-            kind: "transit-country",
-            system: system.name,
-            city: system.city,
-            country: system.country,
-          },
-        })
-      );
-    }
+    systemCityPool.push(
+      shortAnswerCoreItem({
+        benchmarkSlug: slug,
+        upstreamId: `WD-transit-city-${system.name}`,
+        question: `Which city is served by the ${system.name} rapid transit system?`,
+        goldAnswer: system.city,
+        goldAliases: [],
+        category: "public-transportation",
+        evidenceTier: "authoritative_fact",
+        rawSubject: "rapid transit system city",
+        cityFocus: system.city,
+        countryFocus: system.country,
+        metadata: {
+          kind: "transit-city",
+          system: system.name,
+          city: system.city,
+          country: system.country,
+          ...(system.stations !== undefined
+            ? { stations: system.stations }
+            : {}),
+          ...(system.inceptionYear !== undefined
+            ? { inceptionYear: system.inceptionYear }
+            : {}),
+        },
+      })
+    );
+    systemCountryPool.push(
+      shortAnswerCoreItem({
+        benchmarkSlug: slug,
+        upstreamId: `WD-transit-country-${system.name}`,
+        question: `In which country is the ${system.name} rapid transit system located?`,
+        goldAnswer: system.country,
+        goldAliases: countryAliases(system.country),
+        category: "public-transportation",
+        evidenceTier: "authoritative_fact",
+        rawSubject: "rapid transit system country",
+        cityFocus: system.city,
+        countryFocus: system.country,
+        metadata: {
+          kind: "transit-country",
+          system: system.name,
+          city: system.city,
+          country: system.country,
+        },
+      })
+    );
     if (system.inceptionYear !== undefined) {
       yearPool.push({
         benchmarkSlug: slug,
@@ -1499,27 +1798,66 @@ function generateUrbanItems(
   const withStations = systems
     .filter((s) => s.stations !== undefined && (s.stations as number) > 0)
     .sort((a, b) => (b.stations as number) - (a.stations as number));
-  for (let i = 0; i + 3 < withStations.length; i += 4) {
-    const group = withStations.slice(i, i + 4);
-    const anchor = group[0] as TransitSystem;
-    stationsPool.push(
+  for (const system of withStations) {
+    const stationCount = system.stations as number;
+    stationsPool.push({
+      benchmarkSlug: slug,
+      upstreamId: `WD-transit-station-count-${system.name}`,
+      question: `How many stations does the ${system.name} rapid transit system have (per Wikidata)?`,
+      options: null,
+      goldAnswer: String(stationCount),
+      goldAliases: [],
+      category: "public-transportation",
+      evidenceTier: "authoritative_fact",
+      cityFocus: system.city,
+      countryFocus: system.country,
+      rawSubject: "rapid transit station count",
+      format: "numeric",
+      numericTolerance: {
+        target: stationCount,
+        absTolerance: 0,
+        unit: "stations",
+      },
+      metadata: {
+        kind: "transit-station-count",
+        system: system.name,
+        city: system.city,
+        country: system.country,
+        stations: stationCount,
+      },
+    });
+  }
+
+  // Station-comparison pool: close-peer MCQ pairs (anchor at most 1.4x the
+  // runner-up), so the item tests comparative knowledge rather than the
+  // trivial largest-system lookup.
+  const stationsComparePool: ItemCore[] = [];
+  for (let ci = 0; ci + 3 < withStations.length; ci += 2) {
+    const anchorSystem = withStations[ci] as TransitSystem;
+    const runnerUp = withStations[ci + 1] as TransitSystem;
+    const anchorStations = anchorSystem.stations as number;
+    const runnerStations = runnerUp.stations as number;
+    if (anchorStations > runnerStations * 1.4) continue;
+    const group = withStations.slice(ci, ci + 4);
+    stationsComparePool.push(
       mcqCoreItem({
         benchmarkSlug: slug,
-        upstreamId: `WD-transit-stations-${anchor.name}`,
+        upstreamId: `WD-transit-stations-compare-${anchorSystem.name}`,
         question:
-          "Which rapid transit system has the most stations (per Wikidata)?",
-        correctText: anchor.name,
-        distractorTexts: group.slice(1).map((s) => s.name),
+          "Which of these rapid transit systems has the most stations (per Wikidata)?",
+        correctText: anchorSystem.name,
+        distractorTexts: group.slice(1).map((sys) => sys.name),
         category: "public-transportation",
         evidenceTier: "authoritative_fact",
         rawSubject: "rapid transit station count comparison",
-        cityFocus: anchor.city,
-        countryFocus: anchor.country,
+        cityFocus: anchorSystem.city,
+        countryFocus: anchorSystem.country,
         metadata: {
-          kind: "transit-stations",
+          kind: "station-comparison",
           stations: Object.fromEntries(
-            group.map((s) => [s.name, s.stations as number])
+            group.map((sys) => [sys.name, sys.stations])
           ),
+          source: "Wikidata station items (P16 system, Q928830 stations)",
         },
       })
     );
@@ -1583,19 +1921,124 @@ function generateUrbanItems(
     return pool;
   };
 
-  const layoutPool = interleavePools([metricPool("cycleway"), metricPool("park")]);
-  const transitPool = interleavePools([
-    systemCityPool,
-    systemCountryPool,
-    stationsPool,
-    yearPool,
+  // Traveler-transit pools from the curated city-facts list: the smart
+  // travel card a visitor actually buys, the rail/metro line that serves
+  // the city's airport, and famous loop lines. These are the transit
+  // facts travelers use; they are interleaved ahead of station-count
+  // trivia, which remains only as deeper dataset material.
+  const smartCardPool: ItemCore[] = [];
+  for (const fact of deterministicHashOrder(
+    CITY_FACTS.filter((f) => f.travelerTransit?.smartCard),
+    (f) => f.city,
+    "traveler-smart-cards-v1"
+  )) {
+    const card = fact.travelerTransit?.smartCard as string;
+    smartCardPool.push(
+      shortAnswerCoreItem({
+        benchmarkSlug: slug,
+        upstreamId: `CF-smart-card-${fact.city}`,
+        question: `What is the name of the smart travel card used on public transport in ${fact.city}?`,
+        goldAnswer: card,
+        goldAliases: card.toLowerCase().includes("card") ? [] : [`${card} card`],
+        category: "public-transportation",
+        evidenceTier: "authoritative_fact",
+        rawSubject: "public transport smart card",
+        cityFocus: fact.city,
+        countryFocus: fact.country,
+        metadata: {
+          kind: "traveler-smart-card",
+          city: fact.city,
+          country: fact.country,
+          smartCard: card,
+          source:
+            "Curated city facts list (src/lib/datasets/city-facts.ts)",
+        },
+      })
+    );
+  }
+
+  const airportLinePool: ItemCore[] = [];
+  for (const fact of deterministicHashOrder(
+    CITY_FACTS.filter((f) => f.travelerTransit?.airportTrainLine),
+    (f) => f.city,
+    "traveler-airport-lines-v1"
+  )) {
+    const airportLine = fact.travelerTransit?.airportTrainLine as {
+      line: string;
+      airport: string;
+      qualifier?: string;
+    };
+    airportLinePool.push(
+      shortAnswerCoreItem({
+        benchmarkSlug: slug,
+        upstreamId: `CF-airport-line-${fact.city}`,
+        question: `Which ${airportLine.qualifier ?? "rail or metro"} line serves ${airportLine.airport} Airport in ${fact.city}?`,
+        goldAnswer: airportLine.line,
+        goldAliases: [
+          airportLine.line.replace(/\s+line$/i, ""),
+          airportLine.line.replace(/\s+line$/i, "") + " line",
+        ],
+        category: "public-transportation",
+        evidenceTier: "authoritative_fact",
+        rawSubject: "airport rail or metro line",
+        cityFocus: fact.city,
+        countryFocus: fact.country,
+        metadata: {
+          kind: "traveler-airport-line",
+          city: fact.city,
+          country: fact.country,
+          airportLine: airportLine.line,
+          airport: airportLine.airport,
+          source:
+            "Curated city facts list (src/lib/datasets/city-facts.ts)",
+        },
+      })
+    );
+  }
+
+  const loopLinePool: ItemCore[] = [];
+  for (const fact of deterministicHashOrder(
+    CITY_FACTS.filter((f) => f.travelerTransit?.loopLine),
+    (f) => f.city,
+    "traveler-loop-lines-v1"
+  )) {
+    const loopLine = fact.travelerTransit?.loopLine as string;
+    loopLinePool.push(
+      shortAnswerCoreItem({
+        benchmarkSlug: slug,
+        upstreamId: `CF-loop-line-${fact.city}`,
+        question: `In which city does the famous loop line "${loopLine}" operate?`,
+        goldAnswer: fact.city,
+        goldAliases: [fact.city],
+        category: "public-transportation",
+        evidenceTier: "authoritative_fact",
+        rawSubject: "famous loop rail line city",
+        cityFocus: fact.city,
+        countryFocus: fact.country,
+        metadata: {
+          kind: "traveler-loop-line",
+          loopLine,
+          city: fact.city,
+          country: fact.country,
+          source:
+            "Curated city facts list (src/lib/datasets/city-facts.ts)",
+        },
+      })
+    );
+  }
+
+  const curatedTransitPool = interleavePools([
+    smartCardPool,
+    airportLinePool,
+    loopLinePool,
   ]);
-  // 50/50 layout vs transit whenever Overpass metrics are available so
-  // city-layout-quality shows up prominently in the first items.
-  const all =
-    layoutPool.length > 0
-      ? interleavePools([layoutPool, transitPool])
-      : transitPool;
+
+  const layoutPool = interleavePools([metricPool("cycleway"), metricPool("park")]);
+  const transitPool =
+    stationsComparePool.length > 0 || stationsPool.length > 0
+      ? interleavePools([stationsComparePool, stationsPool])
+      : systemCityPool;
+  const all = interleavePools([layoutPool, curatedTransitPool, transitPool]);
   return all.slice(0, limit);
 }
 
@@ -1605,12 +2048,11 @@ async function syncUrbanTransitLayout(limit: number): Promise<ItemCore[]> {
   try {
     const query = `
       SELECT ?system ?systemLabel ?cityLabel ?countryLabel ?inception ?stations WHERE {
-        VALUES ?type { wd:Q5503 wd:Q3407658 }
-        ?system wdt:P31 ?type;
-                wdt:P17 ?country;
-                wdt:P131 ?city.
+        ?system wdt:P31/wdt:P279* wd:Q707219;
+                wdt:P17 ?country.
+        OPTIONAL { ?system wdt:P131 ?city. }
         OPTIONAL { ?system wdt:P571 ?inception. }
-        OPTIONAL { ?system wdt:P1103 ?stations. }
+        OPTIONAL { ?system wdt:P1196 ?stations. }
         SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
       }
       LIMIT 300`;
@@ -1755,6 +2197,18 @@ const WEATHER_PANEL: Array<{
   { city: "Houston", country: "United States", lat: 29.7604, lon: -95.3698 },
   { city: "Portland", country: "United States", lat: 45.5152, lon: -122.6784 },
   { city: "Munich", country: "Germany", lat: 48.1351, lon: 11.582 },
+  // Less-covered trip destinations whose climate normals models know
+  // only vaguely (equatorial highlands, sub-Antarctic ports, Sahel, ...).
+  { city: "Windhoek", country: "Namibia", lat: -22.5609, lon: 17.0658 },
+  { city: "Ulaanbaatar", country: "Mongolia", lat: 47.9208, lon: 106.9177 },
+  { city: "Harbin", country: "China", lat: 45.8038, lon: 126.535 },
+  { city: "Sapporo", country: "Japan", lat: 43.0618, lon: 141.3545 },
+  { city: "Hobart", country: "Australia", lat: -42.8821, lon: 147.3272 },
+  { city: "Ushuaia", country: "Argentina", lat: -54.8019, lon: -68.303 },
+  { city: "Punta Arenas", country: "Chile", lat: -53.1638, lon: -70.9171 },
+  { city: "Darwin", country: "Australia", lat: -12.4634, lon: 130.8456 },
+  { city: "Quito", country: "Ecuador", lat: -0.1805, lon: -78.4678 },
+  { city: "Cusco", country: "Peru", lat: -13.5319, lon: -71.9675 },
 ];
 
 const MONTH_NAMES = [
@@ -1772,7 +2226,7 @@ const MONTH_NAMES = [
   "December",
 ];
 
-const CLIMATE_START_DATE = "2020-01-01";
+const CLIMATE_START_DATE = "2005-01-01";
 const CLIMATE_END_DATE = "2024-12-31";
 
 interface CityClimate {
@@ -1874,13 +2328,6 @@ async function fetchCityClimate(
   };
 }
 
-function monthDistractors(correctIndex: number): string[] {
-  const offsets = [1, 11, 6];
-  return offsets.map(
-    (o) => MONTH_NAMES[(correctIndex + o) % 12] as string
-  );
-}
-
 function topMonthIndex(values: number[]): { index: number; gap: number } {
   const sorted = values
     .map((value, index) => ({ value, index }))
@@ -1915,17 +2362,21 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
   const janPrecipPool: ItemCore[] = [];
   const julTempPool: ItemCore[] = [];
   const elevationPool: ItemCore[] = [];
+  const janHighPool: ItemCore[] = [];
+  const julHighPool: ItemCore[] = [];
+  const julPrecipNumPool: ItemCore[] = [];
 
   for (const climate of climates) {
     const warmest = topMonthIndex(climate.monthlyMeanMaxC);
     if (warmest.gap >= 1.0) {
+      const monthName = MONTH_NAMES[warmest.index] as string;
       warmestPool.push(
-        mcqCoreItem({
+        shortAnswerCoreItem({
           benchmarkSlug: slug,
           upstreamId: `OM-warmest-month-${climate.city}`,
           question: `In which month did ${climate.city} have its highest average daily maximum temperature (${climate.yearLabel})?`,
-          correctText: MONTH_NAMES[warmest.index] as string,
-          distractorTexts: monthDistractors(warmest.index),
+          goldAnswer: monthName,
+          goldAliases: monthAliases(monthName),
           category: "weather-climate",
           evidenceTier: "authoritative_fact",
           rawSubject: "warmest month from ERA5 daily maxima",
@@ -1945,13 +2396,14 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
     const wettest = topMonthIndex(climate.monthlyPrecipMm);
     const wettestTop = climate.monthlyPrecipMm[wettest.index] as number;
     if (wettest.gap >= 10 && wettest.gap >= wettestTop * 0.15) {
+      const monthName = MONTH_NAMES[wettest.index] as string;
       wettestPool.push(
-        mcqCoreItem({
+        shortAnswerCoreItem({
           benchmarkSlug: slug,
           upstreamId: `OM-wettest-month-${climate.city}`,
           question: `In which month did ${climate.city} receive the most total precipitation (${climate.yearLabel})?`,
-          correctText: MONTH_NAMES[wettest.index] as string,
-          distractorTexts: monthDistractors(wettest.index),
+          goldAnswer: monthName,
+          goldAliases: monthAliases(monthName),
           category: "weather-climate",
           evidenceTier: "authoritative_fact",
           rawSubject: "wettest month from ERA5 precipitation",
@@ -1971,13 +2423,14 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
     const driest = bottomMonthIndex(climate.monthlyPrecipMm);
     const secondDriest = [...climate.monthlyPrecipMm].sort((a, b) => a - b)[1] as number;
     if (driest.gap >= 2 && driest.gap >= Math.abs(secondDriest) * 0.05) {
+      const monthName = MONTH_NAMES[driest.index] as string;
       driestPool.push(
-        mcqCoreItem({
+        shortAnswerCoreItem({
           benchmarkSlug: slug,
           upstreamId: `OM-driest-month-${climate.city}`,
           question: `In which month did ${climate.city} receive the least total precipitation (${climate.yearLabel})?`,
-          correctText: MONTH_NAMES[driest.index] as string,
-          distractorTexts: monthDistractors(driest.index),
+          goldAnswer: monthName,
+          goldAliases: monthAliases(monthName),
           category: "weather-climate",
           evidenceTier: "authoritative_fact",
           rawSubject: "driest month from ERA5 precipitation",
@@ -2008,7 +2461,7 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
       countryFocus: climate.country,
       rawSubject: "mean annual daily maximum temperature",
       format: "numeric",
-      numericTolerance: { target, absTolerance: 3, unit: "°C" },
+      numericTolerance: { target, absTolerance: 1.5, unit: "°C" },
       metadata: {
         kind: "annual-mean-max",
         year: climate.yearStart,
@@ -2017,6 +2470,83 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
         yearLabel: climate.yearLabel,
         annualMeanMaxC: target,
         source: "Open-Meteo ERA5 archive daily temperature_2m_max",
+      },
+    });
+    const januaryMax = Math.round((climate.monthlyMeanMaxC[0] as number) * 10) / 10;
+    janHighPool.push({
+      benchmarkSlug: slug,
+      upstreamId: `OM-jan-mean-max-${climate.city}`,
+      question: `What was the approximate mean daily maximum temperature in ${climate.city} in January (${climate.yearLabel}, degrees Celsius)?`,
+      options: null,
+      goldAnswer: String(januaryMax),
+      goldAliases: [],
+      category: "weather-climate",
+      evidenceTier: "authoritative_fact",
+      cityFocus: climate.city,
+      countryFocus: climate.country,
+      rawSubject: "January mean daily maximum temperature",
+      format: "numeric",
+      numericTolerance: { target: januaryMax, absTolerance: 1.5, unit: "°C" },
+      metadata: {
+        kind: "january-mean-max",
+        yearStart: climate.yearStart,
+        yearEnd: climate.yearEnd,
+        yearLabel: climate.yearLabel,
+        januaryMeanMaxC: januaryMax,
+        source: "Open-Meteo ERA5 archive daily temperature_2m_max",
+      },
+    });
+    const julyMax = Math.round((climate.monthlyMeanMaxC[6] as number) * 10) / 10;
+    julHighPool.push({
+      benchmarkSlug: slug,
+      upstreamId: `OM-jul-mean-max-${climate.city}`,
+      question: `What was the approximate mean daily maximum temperature in ${climate.city} in July (${climate.yearLabel}, degrees Celsius)?`,
+      options: null,
+      goldAnswer: String(julyMax),
+      goldAliases: [],
+      category: "weather-climate",
+      evidenceTier: "authoritative_fact",
+      cityFocus: climate.city,
+      countryFocus: climate.country,
+      rawSubject: "July mean daily maximum temperature",
+      format: "numeric",
+      numericTolerance: { target: julyMax, absTolerance: 1.5, unit: "°C" },
+      metadata: {
+        kind: "july-mean-max",
+        yearStart: climate.yearStart,
+        yearEnd: climate.yearEnd,
+        yearLabel: climate.yearLabel,
+        julyMeanMaxC: julyMax,
+        source: "Open-Meteo ERA5 archive daily temperature_2m_max",
+      },
+    });
+    const julyPrecip = Math.round((climate.monthlyPrecipMm[6] as number) * 10) / 10;
+    julPrecipNumPool.push({
+      benchmarkSlug: slug,
+      upstreamId: `OM-jul-precip-mm-${climate.city}`,
+      question: `How much total precipitation did ${climate.city} receive in July on average (${climate.yearLabel}, millimetres)?`,
+      options: null,
+      goldAnswer: String(julyPrecip),
+      goldAliases: [],
+      category: "weather-climate",
+      evidenceTier: "measured_index",
+      cityFocus: climate.city,
+      countryFocus: climate.country,
+      rawSubject: "July total precipitation",
+      format: "numeric",
+      numericTolerance: {
+        target: julyPrecip,
+        relTolerance: 0.2,
+        absTolerance: 10,
+        unit: "mm",
+      },
+      metadata: {
+        kind: "july-precip-mm",
+        yearStart: climate.yearStart,
+        yearEnd: climate.yearEnd,
+        yearLabel: climate.yearLabel,
+        julyPrecipMm: julyPrecip,
+        source: "Open-Meteo ERA5 archive daily precipitation_sum",
       },
     });
   }
@@ -2251,15 +2781,18 @@ function generateWeatherItems(climates: CityClimate[], limit: number): ItemCore[
   }
 
   return interleavePools([
-    warmestPool,
-    numericPool,
+    janHighPool,
+    julPrecipNumPool,
     janPool,
-    elevationPool,
     wettestPool,
-    driestPool,
     julPool,
+    julHighPool,
+    elevationPool,
     julTempPool,
     janPrecipPool,
+    numericPool,
+    warmestPool,
+    driestPool,
   ]).slice(0, limit);
 }
 
@@ -2275,9 +2808,22 @@ async function syncWeatherLandscape(limit: number): Promise<ItemCore[]> {
       try {
         climates.push(await fetchCityClimate(panelCity));
       } catch (error) {
-        failures.push(
-          `${panelCity.city}: ${error instanceof Error ? error.message : String(error)}`
-        );
+        const message =
+          error instanceof Error ? error.message : String(error);
+        if (!/HTTP 429\b/.test(message)) {
+          failures.push(`${panelCity.city}: ${message}`);
+          continue;
+        }
+        // Open-Meteo rate-limits bursts of 20-year archive requests (HTTP
+        // 429); pause and retry each city once before recording a failure.
+        await new Promise((resolve) => setTimeout(resolve, 15_000));
+        try {
+          climates.push(await fetchCityClimate(panelCity));
+        } catch (retryError) {
+          failures.push(
+            `${panelCity.city}: ${retryError instanceof Error ? retryError.message : String(retryError)}`
+          );
+        }
       }
     }
   };
@@ -2316,6 +2862,7 @@ interface RestCountry {
   region: string | null;
   subregion: string | null;
   independent: boolean | null;
+  timezones: string[];
 }
 
 function parseRestCountry(raw: Record<string, unknown>): RestCountry | null {
@@ -2348,6 +2895,11 @@ function parseRestCountry(raw: Record<string, unknown>): RestCountry | null {
     }
   }
   languages.sort();
+  const timezones: string[] = [];
+  for (const entry of asArray(raw["timezones"])) {
+    const text = stringValue(entry);
+    if (text) timezones.push(text);
+  }
   const carRecord = asRecord(raw["car"]);
   const independentRaw = raw["independent"];
   return {
@@ -2361,109 +2913,8 @@ function parseRestCountry(raw: Record<string, unknown>): RestCountry | null {
     region: stringValue(raw["region"]) ?? null,
     subregion: stringValue(raw["subregion"]) ?? null,
     independent: typeof independentRaw === "boolean" ? independentRaw : null,
+    timezones,
   };
-}
-
-async function fetchCountriesViaWikidataAndWorldBank(
-  codes: string[]
-): Promise<RestCountry[]> {
-  const wbUrl = `https://api.worldbank.org/v2/country/${codes.join(";")}?format=json&per_page=100`;
-  const valuesClause = codes.map((c) => `"${c}"`).join(" ");
-  const sparql = `SELECT ?code ?name ?capitalLabel ?currencyLabel ?currencyCode ?drivingLabel ?langLabel WHERE {
-    VALUES ?code { ${valuesClause} }
-    ?c wdt:P298 ?code ; rdfs:label ?name FILTER(LANG(?name)="en")
-    OPTIONAL { ?c wdt:P36 ?capital . ?capital rdfs:label ?capitalLabel FILTER(LANG(?capitalLabel)="en") }
-    OPTIONAL {
-      ?c wdt:P38 ?currency .
-      ?currency rdfs:label ?currencyLabel FILTER(LANG(?currencyLabel)="en")
-      OPTIONAL { ?currency wdt:P498 ?currencyCode }
-    }
-    OPTIONAL { ?c wdt:P1622 ?driving . ?driving rdfs:label ?drivingLabel FILTER(LANG(?drivingLabel)="en") }
-    OPTIONAL { ?c wdt:P37 ?lang . ?lang rdfs:label ?langLabel FILTER(LANG(?langLabel)="en") }
-  } LIMIT 250`;
-  const wdUrl = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`;
-
-  const [wbPayload, wdPayload] = await Promise.all([
-    fetchJson(wbUrl, {
-      headers: { Accept: "application/json", "User-Agent": USER_AGENT },
-    }).catch(() => null),
-    fetchJson(wdUrl, {
-      headers: {
-        Accept: "application/sparql-results+json",
-        "User-Agent": USER_AGENT,
-      },
-    }).catch(() => null),
-  ]);
-
-  const byCode = new Map<string, RestCountry>();
-  if (Array.isArray(wbPayload) && wbPayload.length >= 2) {
-    for (const entry of asArray(wbPayload[1])) {
-      const rec = asRecord(entry);
-      if (!rec) continue;
-      const code = stringValue(rec["id"]) ?? "";
-      const commonName = stringValue(rec["name"]) ?? code;
-      if (!code) continue;
-      const regionRec = asRecord(rec["region"]);
-      const capitalCity = stringValue(rec["capitalCity"]);
-      byCode.set(code, {
-        code,
-        commonName,
-        officialName: commonName,
-        capitals: capitalCity ? [capitalCity] : [],
-        currencies: [],
-        languages: [],
-        carSide: null,
-        region: stringValue(regionRec?.["value"]) ?? null,
-        subregion: null,
-        independent: true,
-      });
-    }
-  }
-
-  const wdRecord = asRecord(wdPayload);
-  const resultsRecord = asRecord(wdRecord?.["results"]);
-  for (const bindingRaw of asArray(resultsRecord?.["bindings"])) {
-    const b = asRecord(bindingRaw);
-    if (!b) continue;
-    const val = (k: string): string | null => {
-      const field = asRecord(b[k]);
-      return stringValue(field?.["value"]) ?? null;
-    };
-    const code = val("code");
-    if (!code) continue;
-    const existing = byCode.get(code) ?? {
-      code,
-      commonName: val("name") ?? code,
-      officialName: val("name") ?? code,
-      capitals: [],
-      currencies: [],
-      languages: [],
-      carSide: null,
-      region: null,
-      subregion: null,
-      independent: true,
-    };
-    const cap = val("capitalLabel");
-    if (cap && !existing.capitals.includes(cap)) existing.capitals.push(cap);
-    const curName = val("currencyLabel");
-    const curCode = val("currencyCode");
-    if (curName) {
-      const resolvedCode = curCode ?? curName.slice(0, 3).toUpperCase();
-      if (!existing.currencies.some((c) => c.code === resolvedCode)) {
-        existing.currencies.push({ code: resolvedCode, name: curName });
-      }
-    }
-    const lang = val("langLabel");
-    if (lang && !existing.languages.includes(lang)) existing.languages.push(lang);
-    const driving = val("drivingLabel")?.toLowerCase();
-    if (driving) {
-      if (driving.includes("left")) existing.carSide = "left";
-      else if (driving.includes("right")) existing.carSide = "right";
-    }
-    byCode.set(code, existing);
-  }
-
-  return Array.from(byCode.values()).sort((a, b) => a.code.localeCompare(b.code));
 }
 
 async function fetchRestCountries(
@@ -2471,23 +2922,105 @@ async function fetchRestCountries(
   fields: string
 ): Promise<RestCountry[]> {
   const url = `https://restcountries.com/v3.1/alpha?codes=${codes.join(",")}&fields=${fields}`;
+  const payload = await fetchJson(url, {
+    headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+  });
+  const rows = Array.isArray(payload) ? payload : [payload];
+  const countries: RestCountry[] = [];
+  for (const entry of rows) {
+    const record = asRecord(entry);
+    if (!record) continue;
+    const country = parseRestCountry(record);
+    if (country && country.code.length > 0) countries.push(country);
+  }
+  return countries;
+}
+
+// REST Countries v3.1 was deprecated (the endpoint now returns an error
+// payload) and v5 requires an API key, so country names/capitals come from
+// the World Bank country list instead. Currencies are not published there;
+// the panel codes used by cost-economy and politics-hallucination are fixed
+// lists, so their primary currencies are curated here.
+const CURATED_CURRENCIES: Record<string, { code: string; name: string }> = {
+  CHE: { code: "CHF", name: "Swiss franc" },
+  NOR: { code: "NOK", name: "Norwegian krone" },
+  ISL: { code: "ISK", name: "Icelandic króna" },
+  DNK: { code: "DKK", name: "Danish krone" },
+  SWE: { code: "SEK", name: "Swedish krona" },
+  USA: { code: "USD", name: "United States dollar" },
+  AUS: { code: "AUD", name: "Australian dollar" },
+  CAN: { code: "CAD", name: "Canadian dollar" },
+  GBR: { code: "GBP", name: "Pound sterling" },
+  FRA: { code: "EUR", name: "Euro" },
+  DEU: { code: "EUR", name: "Euro" },
+  NLD: { code: "EUR", name: "Euro" },
+  IRL: { code: "EUR", name: "Euro" },
+  SGP: { code: "SGD", name: "Singapore dollar" },
+  JPN: { code: "JPY", name: "Japanese yen" },
+  KOR: { code: "KRW", name: "South Korean won" },
+  NZL: { code: "NZD", name: "New Zealand dollar" },
+  ESP: { code: "EUR", name: "Euro" },
+  ITA: { code: "EUR", name: "Euro" },
+  PRT: { code: "EUR", name: "Euro" },
+  GRC: { code: "EUR", name: "Euro" },
+  POL: { code: "PLN", name: "Polish złoty" },
+  CZE: { code: "CZK", name: "Czech koruna" },
+  HUN: { code: "HUF", name: "Hungarian forint" },
+  TUR: { code: "TRY", name: "Turkish lira" },
+  MEX: { code: "MXN", name: "Mexican peso" },
+  BRA: { code: "BRL", name: "Brazilian real" },
+  ARG: { code: "ARS", name: "Argentine peso" },
+  CHL: { code: "CLP", name: "Chilean peso" },
+  COL: { code: "COP", name: "Colombian peso" },
+  ZAF: { code: "ZAR", name: "South African rand" },
+  MAR: { code: "MAD", name: "Moroccan dirham" },
+  EGY: { code: "EGP", name: "Egyptian pound" },
+  THA: { code: "THB", name: "Thai baht" },
+  VNM: { code: "VND", name: "Vietnamese đồng" },
+  IDN: { code: "IDR", name: "Indonesian rupiah" },
+  MYS: { code: "MYR", name: "Malaysian ringgit" },
+  IND: { code: "INR", name: "Indian rupee" },
+  PHL: { code: "PHP", name: "Philippine peso" },
+  KEN: { code: "KES", name: "Kenyan shilling" },
+};
+
+async function fetchWorldBankCountries(
+  codes: string[]
+): Promise<RestCountry[]> {
   try {
+    const url = `https://api.worldbank.org/v2/country/${codes.join(";")}?format=json&per_page=100`;
     const payload = await fetchJson(url, {
       headers: { Accept: "application/json", "User-Agent": USER_AGENT },
     });
-    const rows = Array.isArray(payload) ? payload : [payload];
+    if (!Array.isArray(payload) || payload.length < 2) return [];
     const countries: RestCountry[] = [];
-    for (const entry of rows) {
+    for (const entry of asArray(payload[1])) {
       const record = asRecord(entry);
       if (!record) continue;
-      const country = parseRestCountry(record);
-      if (country && country.code.length > 0) countries.push(country);
+      const code = stringValue(record["id"]) ?? "";
+      if (!code) continue;
+      const name = stringValue(record["name"]) ?? code;
+      const capital = stringValue(record["capitalCity"]) ?? "";
+      const regionRecord = asRecord(record["region"]);
+      const currency = CURATED_CURRENCIES[code];
+      countries.push({
+        code,
+        commonName: name,
+        officialName: name,
+        capitals: capital ? [capital] : [],
+        currencies: currency ? [currency] : [],
+        languages: [],
+        carSide: null,
+        region: stringValue(regionRecord?.["value"]) ?? null,
+        subregion: null,
+        independent: null,
+        timezones: [],
+      });
     }
-    if (countries.length > 0) return countries;
+    return countries;
   } catch {
-    // Fall through to authoritative Wikidata + World Bank fallback
+    return [];
   }
-  return fetchCountriesViaWikidataAndWorldBank(codes);
 }
 
 interface WorldBankValue {
@@ -2599,16 +3132,28 @@ function pairwiseIndicatorPool(params: {
 
 async function syncCostEconomy(limit: number): Promise<ItemCore[]> {
   const slug: BenchmarkSlug = "cost-economy";
-  const [pppValues, gdpValues, countries] = await Promise.all([
-    fetchWorldBankIndicator(COST_PANEL_CODES, "PA.NUS.PPPC.RF"),
+  const [pppConvValues, fxValues, gdpValues, countries] = await Promise.all([
+    fetchWorldBankIndicator(COST_PANEL_CODES, "PA.NUS.PPP"),
+    fetchWorldBankIndicator(COST_PANEL_CODES, "PA.NUS.FCRF"),
     fetchWorldBankIndicator(COST_PANEL_CODES, "NY.GDP.PCAP.PP.CD"),
-    fetchRestCountries(
-      COST_PANEL_CODES,
-      "cca3,name,currencies,capital,region,subregion"
-    ),
+    fetchWorldBankCountries(COST_PANEL_CODES),
   ]);
+  // The published PA.NUS.PPPC.RF price-level-ratio series was retired by the
+  // World Bank API, so derive the same quantity: PPP conversion factor
+  // (PA.NUS.PPP, LCU per international $) divided by the official exchange
+  // rate (PA.NUS.FCRF, LCU per US$). US = 1 by construction.
+  const pppValues = new Map<string, WorldBankValue>();
+  for (const code of COST_PANEL_CODES) {
+    const conv = pppConvValues.get(code);
+    const fx = fxValues.get(code);
+    if (!conv || !fx || fx.value <= 0) continue;
+    pppValues.set(code, {
+      value: conv.value / fx.value,
+      year: Math.min(conv.year, fx.year),
+    });
+  }
   if (countries.length === 0) {
-    throw new Error("REST Countries returned no countries for cost-economy sync");
+    throw new Error("World Bank country panel returned no countries for cost-economy sync");
   }
   const namesByCode = new Map<string, string>(
     countries.map((c) => [c.code, c.commonName])
@@ -2646,26 +3191,18 @@ async function syncCostEconomy(limit: number): Promise<ItemCore[]> {
     (c) => c.code,
     "cost-currency-countries-v2"
   );
-  const allCurrencyNames = [
-    ...new Set(withCurrency.flatMap((c) => c.currencies.map((cu) => cu.name))),
-  ];
   for (const country of withCurrency) {
     const primary = [...country.currencies].sort((a, b) =>
       a.code.localeCompare(b.code)
     )[0] as { code: string; name: string };
-    const distractorNames = deterministicHashOrder(
-      allCurrencyNames.filter((name) => name !== primary.name),
-      (name) => name,
-      `cost-currency:${country.code}`
-    ).slice(0, 3);
-    if (distractorNames.length < 3) continue;
+    const shortWord = currencyShortWord(primary.name);
     currencyPool.push(
-      mcqCoreItem({
+      shortAnswerCoreItem({
         benchmarkSlug: slug,
         upstreamId: `RC-currency-${country.code}`,
         question: `What is the official currency of ${country.commonName}?`,
-        correctText: primary.name,
-        distractorTexts: distractorNames,
+        goldAnswer: primary.name,
+        goldAliases: [primary.code, ...(shortWord ? [shortWord] : [])],
         category: "local-economy",
         evidenceTier: "authoritative_fact",
         rawSubject: "official currency",
@@ -2675,7 +3212,7 @@ async function syncCostEconomy(limit: number): Promise<ItemCore[]> {
           countryCode: country.code,
           currencyCode: primary.code,
           currencyName: primary.name,
-          source: "REST Countries currencies",
+          source: "World Bank country list + curated currency panel",
         },
       })
     );
@@ -2700,6 +3237,9 @@ async function syncCostEconomy(limit: number): Promise<ItemCore[]> {
 const CULTURE_PANEL_CODES = [
   "FRA", "JPN", "AUS", "GBR", "USA", "IND", "DEU", "ITA", "ESP", "MEX",
   "THA", "TUR", "BRA", "KOR", "NZL", "ZAF",
+  // Single-zone countries on non-hour UTC offsets (genuine trip-planning
+  // knowledge that models routinely get wrong, e.g. Nepal UTC+05:45).
+  "NPL", "LKA", "IRN", "AFG", "MMR",
 ];
 
 function labelPoolFromBindings(
@@ -2728,221 +3268,276 @@ function labelPoolFromBindings(
 
 async function syncCultureFood(limit: number): Promise<ItemCore[]> {
   const slug: BenchmarkSlug = "culture-food";
-  const errors: string[] = [];
 
-  let dishEntries: Array<{ item: string; place: string }> = [];
-  let unescoEntries: Array<{ item: string; place: string }> = [];
-  let countries: RestCountry[] = [];
-
-  try {
-    const dishQuery = `
-      SELECT ?dish ?dishLabel ?country ?countryLabel ?iso3 WHERE {
-        ?dish wdt:P31/wdt:P279* wd:Q746549;
-              wdt:P495 ?country.
-        ?country wdt:P298 ?iso3.
-        SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
-      }
-      LIMIT 250`;
-    const dishBindings = await fetchSparql(dishQuery);
-    dishEntries = labelPoolFromBindings(dishBindings, "dishLabel", "countryLabel");
-  } catch (error) {
-    errors.push(
-      `dishes: ${error instanceof Error ? error.message : String(error)}`
-    );
-  }
-
-  try {
-    const unescoQuery = `
-      SELECT ?site ?siteLabel ?country ?countryLabel WHERE {
-        ?site wdt:P1435 wd:Q9259;
-              wdt:P17 ?country.
-        SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
-      }
-      LIMIT 250`;
-    const unescoBindings = await fetchSparql(unescoQuery);
-    unescoEntries = labelPoolFromBindings(
-      unescoBindings,
-      "siteLabel",
-      "countryLabel"
-    );
-  } catch (error) {
-    errors.push(
-      `unesco: ${error instanceof Error ? error.message : String(error)}`
-    );
-  }
-
-  try {
-    countries = await fetchRestCountries(
-      CULTURE_PANEL_CODES,
-      "cca3,name,capital,languages,car,region,subregion"
-    );
-  } catch (error) {
-    errors.push(
-      `restcountries: ${error instanceof Error ? error.message : String(error)}`
-    );
-  }
+  // Curated city-facts pools (see city-facts.ts): vivid, place-specific
+  // facts a traveler or resident would actually use - where a signature
+  // dish originated, which city a prominent museum is in, and which city
+  // a famous big park is in. These replace the previous auto-generated
+  // obscure-dish and UNESCO-country pools, whose items were pub-quiz
+  // metadata rather than useful city knowledge. Gold answers are cities,
+  // and entries whose museum/park name itself contains the city name are
+  // skipped so the item cannot be answered by reading the stem.
+  const normalizeForLeak = (text: string): string =>
+    text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const nameLeaksCity = (name: string, city: string): boolean => {
+    const nameLower = normalizeForLeak(name);
+    const cityTokens = normalizeForLeak(city)
+      .split(/[\s\-/,()]+/)
+      .filter((t) => t.length >= 4 && t !== "city" && t !== "town");
+    return cityTokens.some((tok) => nameLower.includes(tok));
+  };
+  const cityAliases = (city: string): string[] => {
+    const aliases = [city];
+    const stripped = city.replace(/[.,]/g, "").trim();
+    if (stripped !== city) aliases.push(stripped);
+    if (city === "Washington, D.C.") {
+      aliases.push("Washington DC", "Washington");
+    }
+    return aliases;
+  };
+  const curatedSource = "Curated city facts list (src/lib/datasets/city-facts.ts)";
 
   const dishPool: ItemCore[] = [];
-  const dishCountries = deterministicHashOrder(
-    [...new Set(dishEntries.map((e) => e.place))],
-    (c) => c,
-    "culture-dish-countries-v2"
-  );
-  for (const entry of dishEntries.slice(0, 120)) {
-    const distractors = deterministicHashOrder(
-      dishCountries.filter((c) => c !== entry.place),
-      (c) => c,
-      `dish:${entry.item}`
-    ).slice(0, 3);
-    if (distractors.length < 3) continue;
+  for (const fact of deterministicHashOrder(
+    CITY_FACTS.filter((f) => f.signatureDish),
+    (f) => f.signatureDish?.name ?? "",
+    "curated-dish-cities-v1"
+  )) {
+    const dish = fact.signatureDish as { name: string; originCity: string };
     dishPool.push(
-      mcqCoreItem({
+      shortAnswerCoreItem({
         benchmarkSlug: slug,
-        upstreamId: `WD-dish-origin-${entry.item}`,
-        question: `The dish ${entry.item} originates from which country (Wikidata country of origin)?`,
-        correctText: entry.place,
-        distractorTexts: distractors,
+        upstreamId: `CF-dish-city-${dish.name}`,
+        question: `In which city did the dish "${dish.name}" originate?`,
+        goldAnswer: dish.originCity,
+        goldAliases: cityAliases(dish.originCity),
         category: "local-culture-food",
         evidenceTier: "authoritative_fact",
-        rawSubject: "regional dish country of origin",
-        countryFocus: entry.place,
+        rawSubject: "signature dish origin city",
+        cityFocus: dish.originCity,
+        countryFocus: fact.country,
         metadata: {
-          kind: "dish-origin",
-          dish: entry.item,
-          country: entry.place,
-          source: "Wikidata SPARQL dish of origin (wdt:P495)",
+          kind: "curated-dish-city",
+          dish: dish.name,
+          originCity: dish.originCity,
+          country: fact.country,
+          source: curatedSource,
         },
       })
     );
   }
 
-  const unescoPool: ItemCore[] = [];
-  const unescoCountries = deterministicHashOrder(
-    [...new Set(unescoEntries.map((e) => e.place))],
-    (c) => c,
-    "culture-unesco-countries-v2"
-  );
-  for (const entry of unescoEntries.slice(0, 120)) {
-    const distractors = deterministicHashOrder(
-      unescoCountries.filter((c) => c !== entry.place),
-      (c) => c,
-      `unesco:${entry.item}`
-    ).slice(0, 3);
-    if (distractors.length < 3) continue;
-    unescoPool.push(
-      mcqCoreItem({
+  const museumPool: ItemCore[] = [];
+  for (const fact of deterministicHashOrder(
+    CITY_FACTS.filter(
+      (f) => f.prominentMuseum && !nameLeaksCity(f.prominentMuseum, f.city)
+    ),
+    (f) => f.prominentMuseum ?? "",
+    "curated-museum-cities-v1"
+  )) {
+    const museum = fact.prominentMuseum as string;
+    museumPool.push(
+      shortAnswerCoreItem({
         benchmarkSlug: slug,
-        upstreamId: `WD-unesco-country-${entry.item}`,
-        question: `In which country is the UNESCO World Heritage Site "${entry.item}" located?`,
-        correctText: entry.place,
-        distractorTexts: distractors,
+        upstreamId: `CF-museum-city-${museum}`,
+        question: `In which city is the museum "${museum}" located?`,
+        goldAnswer: fact.city,
+        goldAliases: cityAliases(fact.city),
         category: "local-culture-food",
         evidenceTier: "authoritative_fact",
-        rawSubject: "UNESCO World Heritage Site country",
-        countryFocus: entry.place,
+        rawSubject: "prominent museum city",
+        cityFocus: fact.city,
+        countryFocus: fact.country,
         metadata: {
-          kind: "unesco-country",
-          site: entry.item,
-          country: entry.place,
-          source: "Wikidata SPARQL UNESCO site country (wdt:P17)",
+          kind: "curated-museum-city",
+          museum,
+          city: fact.city,
+          country: fact.country,
+          source: curatedSource,
         },
       })
     );
   }
 
-  const drivingPool: ItemCore[] = [];
-  const rightSide = deterministicHashOrder(
-    countries.filter((c) => c.carSide === "right"),
-    (c) => c.code,
-    "culture-driving-right-v2"
-  );
-  const leftSide = deterministicHashOrder(
-    countries.filter((c) => c.carSide === "left"),
-    (c) => c.code,
-    "culture-driving-left-v2"
-  );
-  const sideQuestion = (
-    anchor: RestCountry,
-    others: RestCountry[],
-    sideLabel: string,
-    kind: string
-  ): ItemCore | null => {
-    const distractors = deterministicHashOrder(
-      others.map((c) => c.commonName),
-      (name) => name,
-      `driving:${kind}:${anchor.code}`
-    ).slice(0, 3);
-    if (distractors.length < 3) return null;
-    return mcqCoreItem({
-      benchmarkSlug: slug,
-      upstreamId: `RC-driving-${kind}-${anchor.code}`,
-      question: `Which country drives on the ${sideLabel} side of the road?`,
-      correctText: anchor.commonName,
-      distractorTexts: distractors,
-      category: "local-culture-food",
-      evidenceTier: "authoritative_fact",
-      rawSubject: "driving side",
-      countryFocus: anchor.commonName,
-      metadata: {
-        kind,
-        countryCode: anchor.code,
-        carSide: anchor.carSide,
-        source: "REST Countries car.side",
-      },
-    });
+  const parkPool: ItemCore[] = [];
+  for (const fact of deterministicHashOrder(
+    CITY_FACTS.filter(
+      (f) => f.famousPark && !nameLeaksCity(f.famousPark, f.city)
+    ),
+    (f) => f.famousPark ?? "",
+    "curated-park-cities-v1"
+  )) {
+    const park = fact.famousPark as string;
+    parkPool.push(
+      shortAnswerCoreItem({
+        benchmarkSlug: slug,
+        upstreamId: `CF-park-city-${park}`,
+        question: `In which city is the park "${park}" located?`,
+        goldAnswer: fact.city,
+        goldAliases: cityAliases(fact.city),
+        category: "local-culture-food",
+        evidenceTier: "authoritative_fact",
+        rawSubject: "famous park city",
+        cityFocus: fact.city,
+        countryFocus: fact.country,
+        metadata: {
+          kind: "curated-park-city",
+          park,
+          city: fact.city,
+          country: fact.country,
+          source: curatedSource,
+        },
+      })
+    );
+  }
+
+  // UTC-offset pool: single-zone countries on non-hour offsets (UTC+05:45
+  // Nepal, UTC+06:30 Myanmar, UTC+03:30 Iran, ...). Models routinely round
+  // these to the nearest hour. Offsets are derived at runtime from the IANA
+  // tz database via Intl for a representative zone per country (the same
+  // curated-panel pattern as WEATHER_PANEL); January and July 2024 must
+  // agree, which excludes DST-observing zones and yields the year-round
+  // standard offset. REST Countries v3.1 is deprecated and v5 requires an
+  // API key, so its timezones field cannot be used.
+  const UTC_OFFSET_PANEL: Array<{ code: string; name: string; zone: string }> = [
+    { code: "NPL", name: "Nepal", zone: "Asia/Kathmandu" },
+    { code: "IND", name: "India", zone: "Asia/Kolkata" },
+    { code: "LKA", name: "Sri Lanka", zone: "Asia/Colombo" },
+    { code: "IRN", name: "Iran", zone: "Asia/Tehran" },
+    { code: "AFG", name: "Afghanistan", zone: "Asia/Kabul" },
+    { code: "MMR", name: "Myanmar", zone: "Asia/Yangon" },
+  ];
+  const offsetMinutesForZone = (
+    zone: string,
+    instant: Date
+  ): number | null => {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: zone,
+        hour12: false,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      }).formatToParts(instant);
+      const part = (type: string): number =>
+        Number(parts.find((p) => p.type === type)?.value);
+      const asUtc = Date.UTC(
+        part("year"),
+        part("month") - 1,
+        part("day"),
+        part("hour") % 24,
+        part("minute"),
+        part("second")
+      );
+      return Math.round((asUtc - instant.getTime()) / 60_000);
+    } catch {
+      return null;
+    }
   };
-  if (leftSide.length >= 3) {
-    for (const anchor of rightSide.slice(0, 8)) {
-      const item = sideQuestion(anchor, leftSide, "right", "drives-right");
-      if (item) drivingPool.push(item);
-    }
-  }
-  if (rightSide.length >= 3) {
-    for (const anchor of leftSide.slice(0, 8)) {
-      const item = sideQuestion(anchor, rightSide, "left", "drives-left");
-      if (item) drivingPool.push(item);
-    }
-  }
-
-  const languagePool: ItemCore[] = [];
-  const withLanguages = deterministicHashOrder(
-    countries.filter((c) => c.languages.length > 0),
+  const formatUtcOffset = (totalMinutes: number): string => {
+    const sign = totalMinutes < 0 ? "-" : "+";
+    const abs = Math.abs(totalMinutes);
+    const hours = String(Math.floor(abs / 60)).padStart(2, "0");
+    const minutes = String(abs % 60).padStart(2, "0");
+    return `UTC${sign}${hours}:${minutes}`;
+  };
+  const timezonePool: ItemCore[] = [];
+  for (const entry of deterministicHashOrder(
+    UTC_OFFSET_PANEL,
     (c) => c.code,
-    "culture-languages-v2"
-  );
-  for (const country of withLanguages) {
-    const own = new Set(country.languages.map((l) => l.toLowerCase()));
-    const correct = country.languages[0] as string;
-    const distractorPool: string[] = [];
-    for (const other of withLanguages) {
-      if (other.code === country.code) continue;
-      for (const language of other.languages) {
-        if (own.has(language.toLowerCase())) continue;
-        if (!distractorPool.includes(language)) distractorPool.push(language);
-      }
-    }
-    const distractors = deterministicHashOrder(
-      distractorPool,
-      (name) => name,
-      `language:${country.code}`
-    ).slice(0, 3);
-    if (distractors.length < 3) continue;
-    languagePool.push(
-      mcqCoreItem({
+    "culture-utc-offset-v1"
+  )) {
+    const january = offsetMinutesForZone(
+      entry.zone,
+      new Date("2024-01-15T12:00:00Z")
+    );
+    const july = offsetMinutesForZone(
+      entry.zone,
+      new Date("2024-07-15T12:00:00Z")
+    );
+    if (january === null || july === null || january !== july) continue;
+    if (january % 60 === 0) continue;
+    const tz = formatUtcOffset(january);
+    const bare = tz.replace(/^UTC/, "");
+    timezonePool.push(
+      shortAnswerCoreItem({
         benchmarkSlug: slug,
-        upstreamId: `RC-language-${country.code}`,
-        question: `Which language is an official language of ${country.commonName}?`,
-        correctText: correct,
-        distractorTexts: distractors,
+        upstreamId: `TZ-utc-offset-${entry.code}`,
+        question: `What is the standard UTC offset used in ${entry.name}? Answer in the form UTC+05:45.`,
+        goldAnswer: tz,
+        goldAliases: [bare],
         category: "local-culture-food",
         evidenceTier: "authoritative_fact",
-        rawSubject: "official language",
-        countryFocus: country.commonName,
+        rawSubject: "national time zone UTC offset",
+        countryFocus: entry.name,
         metadata: {
-          kind: "official-language",
-          countryCode: country.code,
-          languages: country.languages,
-          source: "REST Countries languages",
+          kind: "utc-offset",
+          countryCode: entry.code,
+          country: entry.name,
+          utcOffset: tz,
+          ianaZone: entry.zone,
+          source:
+            "IANA tz database via Intl.DateTimeFormat (standard offset identical in January and July 2024)",
+        },
+      })
+    );
+  }
+  // Regional UTC-offset pool: month-specific offsets for places whose
+  // clocks differ from their country's headline zone or shift with DST
+  // (Chatham Islands, Lord Howe half-hour DST, Canaries vs mainland Spain,
+  // Arizona no-DST, Eucla unofficial zone, Adelaide DST). Genuine
+  // trip-planning knowledge that is routinely wrong in model memory.
+  const UTC_OFFSET_REGION_PANEL: Array<{
+    code: string;
+    name: string;
+    zone: string;
+    month: "January" | "July";
+  }> = [
+    { code: "CHATHAM", name: "the Chatham Islands (New Zealand)", zone: "Pacific/Chatham", month: "January" },
+    { code: "ADELAIDE", name: "Adelaide, South Australia (Australia)", zone: "Australia/Adelaide", month: "January" },
+    { code: "CANARY", name: "the Canary Islands (Spain)", zone: "Atlantic/Canary", month: "January" },
+    { code: "LORDHOWE", name: "Lord Howe Island (Australia)", zone: "Australia/Lord_Howe", month: "January" },
+    { code: "ARIZONA", name: "Arizona (United States)", zone: "America/Phoenix", month: "July" },
+    { code: "EUCLA", name: "Eucla and surrounds in Western Australia (Australia)", zone: "Australia/Eucla", month: "January" },
+  ];
+  const regionTimezonePool: ItemCore[] = [];
+  for (const entry of deterministicHashOrder(
+    UTC_OFFSET_REGION_PANEL,
+    (c) => c.code,
+    "culture-utc-offset-region-v1"
+  )) {
+    const instant = new Date(
+      entry.month === "January"
+        ? "2024-01-15T12:00:00Z"
+        : "2024-07-15T12:00:00Z"
+    );
+    const offset = offsetMinutesForZone(entry.zone, instant);
+    if (offset === null) continue;
+    const tz = formatUtcOffset(offset);
+    const bare = tz.replace(/^UTC/, "");
+    regionTimezonePool.push(
+      shortAnswerCoreItem({
+        benchmarkSlug: slug,
+        upstreamId: `TZ-utc-offset-region-${entry.code}`,
+        question: `What UTC offset is used in ${entry.name} in ${entry.month}? Answer in the form UTC+HH:MM.`,
+        goldAnswer: tz,
+        goldAliases: [bare],
+        category: "local-culture-food",
+        evidenceTier: "authoritative_fact",
+        rawSubject: "regional time zone UTC offset by month",
+        countryFocus: null,
+        metadata: {
+          kind: "utc-offset-region",
+          regionCode: entry.code,
+          region: entry.name,
+          month: entry.month,
+          utcOffset: tz,
+          ianaZone: entry.zone,
+          source:
+            "IANA tz database via Intl.DateTimeFormat (month-specific offset, 2024)",
         },
       })
     );
@@ -2950,13 +3545,14 @@ async function syncCultureFood(limit: number): Promise<ItemCore[]> {
 
   const items = interleavePools([
     dishPool,
-    drivingPool,
-    unescoPool,
-    languagePool,
+    museumPool,
+    parkPool,
+    timezonePool,
+    regionTimezonePool,
   ]).slice(0, limit);
   if (items.length === 0) {
     throw new Error(
-      `Culture-food live sync produced no items (${errors.join("; ") || "empty upstream responses"}); refusing fabricated substitutes`
+      "Culture-food sync produced no items from curated city facts and tz panels"
     );
   }
   return items;
@@ -2985,6 +3581,10 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
     errors.push(
       `restcountries: ${error instanceof Error ? error.message : String(error)}`
     );
+  }
+
+  if (countries.length === 0) {
+    countries = await fetchWorldBankCountries(POLITICS_PANEL_CODES);
   }
 
   let flights: OpenFlightsData | null = null;
@@ -3031,11 +3631,10 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
     });
   }
 
-  // Governance structure MCQ pools: capital-country and country-capital
-  // reversals plus guarded region/subregion civic geography (only emitted
-  // when at least four distinct values exist in the fetched panel).
+  // Governance free-response pools: capital-to-country reversal plus
+  // region/subregion civic geography. The country-to-capital direction is
+  // already covered by the short-answer capital pool above.
   const capitalCountryPool: ItemCore[] = [];
-  const capitalCityPool: ItemCore[] = [];
   const regionPool: ItemCore[] = [];
   {
     const governanceCountries = deterministicHashOrder(
@@ -3046,126 +3645,52 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
     for (const country of governanceCountries) {
       const capital = country.capitals[0];
       if (!capital) continue;
-      const countryDistractors = deterministicHashOrder(
-        governanceCountries
-          .filter((c) => c.code !== country.code)
-          .map((c) => c.commonName),
-        (name) => name,
-        `politics-capital-country:${country.code}`
-      ).slice(0, 3);
-      if (countryDistractors.length < 3) continue;
-      try {
-        capitalCountryPool.push(
-          mcqCoreItem({
-            benchmarkSlug: slug,
-            upstreamId: `RC-capital-country-${country.code}`,
-            question: `Which country's capital city is ${capital}?`,
-            correctText: country.commonName,
-            distractorTexts: countryDistractors,
-            category: "local-politics",
-            evidenceTier: "authoritative_fact",
-            rawSubject: "capital city country identification",
-            cityFocus: capital,
-            countryFocus: country.commonName,
-            metadata: {
-              kind: "capital-country",
-              countryCode: country.code,
-              capital,
-              independent: country.independent,
-              source: "REST Countries capital",
-            },
-          })
-        );
-      } catch {
-        continue;
-      }
+      capitalCountryPool.push(
+        shortAnswerCoreItem({
+          benchmarkSlug: slug,
+          upstreamId: `RC-capital-country-${country.code}`,
+          question: `Which country's capital city is ${capital}?`,
+          goldAnswer: country.commonName,
+          goldAliases: countryAliases(country.commonName),
+          category: "local-politics",
+          evidenceTier: "authoritative_fact",
+          rawSubject: "capital city country identification",
+          cityFocus: capital,
+          countryFocus: country.commonName,
+          metadata: {
+            kind: "capital-country",
+            countryCode: country.code,
+            capital,
+            independent: country.independent,
+            source: "REST Countries capital",
+          },
+        })
+      );
     }
     for (const country of governanceCountries) {
-      const capital = country.capitals[0];
-      if (!capital) continue;
-      const capitalDistractors = deterministicHashOrder(
-        governanceCountries
-          .filter(
-            (c) =>
-              c.code !== country.code &&
-              c.capitals.length > 0 &&
-              (c.capitals[0] ?? "") !== capital &&
-              (c.capitals[0] ?? "").length > 0
-          )
-          .map((c) => c.capitals[0] as string),
-        (name) => name,
-        `politics-capital-city:${country.code}`
-      ).slice(0, 3);
-      if (capitalDistractors.length < 3) continue;
-      try {
-        capitalCityPool.push(
-          mcqCoreItem({
-            benchmarkSlug: slug,
-            upstreamId: `RC-capital-city-${country.code}`,
-            question: `What is the capital city of ${country.commonName}?`,
-            correctText: capital,
-            distractorTexts: capitalDistractors,
-            category: "local-politics",
-            evidenceTier: "authoritative_fact",
-            rawSubject: "national capital city",
-            cityFocus: capital,
-            countryFocus: country.commonName,
-            metadata: {
-              kind: "capital-city",
-              countryCode: country.code,
-              capital,
-              independent: country.independent,
-              source: "REST Countries capital",
-            },
-          })
-        );
-      } catch {
-        continue;
-      }
-    }
-    const distinctSubregions = [
-      ...new Set(
-        governanceCountries
-          .map((c) => c.subregion)
-          .filter((value): value is string => Boolean(value))
-      ),
-    ];
-    if (distinctSubregions.length >= 4) {
-      for (const country of governanceCountries) {
-        if (!country.subregion) continue;
-        const subregionDistractors = deterministicHashOrder(
-          distinctSubregions.filter((value) => value !== country.subregion),
-          (value) => value,
-          `politics-subregion:${country.code}`
-        ).slice(0, 3);
-        if (subregionDistractors.length < 3) continue;
-        try {
-          regionPool.push(
-            mcqCoreItem({
-              benchmarkSlug: slug,
-              upstreamId: `RC-subregion-${country.code}`,
-              question: `In which subregion is ${country.commonName} located?`,
-              correctText: country.subregion,
-              distractorTexts: subregionDistractors,
-              category: "local-politics",
-              evidenceTier: "authoritative_fact",
-              rawSubject: "region subregion civic geography",
-              cityFocus: country.capitals[0] ?? null,
-              countryFocus: country.commonName,
-              metadata: {
-                kind: "subregion",
-                countryCode: country.code,
-                subregion: country.subregion,
-                region: country.region,
-                independent: country.independent,
-                source: "REST Countries region/subregion",
-              },
-            })
-          );
-        } catch {
-          continue;
-        }
-      }
+      if (!country.subregion) continue;
+      regionPool.push(
+        shortAnswerCoreItem({
+          benchmarkSlug: slug,
+          upstreamId: `RC-subregion-${country.code}`,
+          question: `In which subregion is ${country.commonName} located?`,
+          goldAnswer: country.subregion,
+          goldAliases: [],
+          category: "local-politics",
+          evidenceTier: "authoritative_fact",
+          rawSubject: "region subregion civic geography",
+          cityFocus: country.capitals[0] ?? null,
+          countryFocus: country.commonName,
+          metadata: {
+            kind: "subregion",
+            countryCode: country.code,
+            subregion: country.subregion,
+            region: country.region,
+            independent: country.independent,
+            source: "REST Countries region/subregion",
+          },
+        })
+      );
     }
   }
 
@@ -3246,9 +3771,23 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
       });
     }
 
+    // Cross-check against OurAirports so trap codes are absent from BOTH
+    // datasets (OpenFlights-only absence mislabels real small airports).
+    let ourAirportsByIata = new Map<
+      string,
+      { name: string; municipality: string }
+    >();
+    try {
+      ourAirportsByIata = await fetchOurAirportsByIata();
+    } catch {
+      ourAirportsByIata = new Map<
+        string,
+        { name: string; municipality: string }
+      >();
+    }
     const usedCodes = new Set<string>();
     let codeAttempts = 0;
-    while (codeTrapPool.length < 8 && codeAttempts < 1000) {
+    while (codeTrapPool.length < 12 && codeAttempts < 1000) {
       codeAttempts += 1;
       let code = "";
       for (let k = 0; k < 3; k += 1) {
@@ -3258,6 +3797,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
       }
       if (flights.byIata.has(code) || usedCodes.has(code)) continue;
       if (flights.neighbors.has(code)) continue;
+      if (ourAirportsByIata.has(code)) continue;
       usedCodes.add(code);
       codeTrapPool.push({
         benchmarkSlug: slug,
@@ -3277,7 +3817,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
           kind: "nonexistent-iata-trap",
           trapType: "nonexistent-iata-code",
           code,
-          verification: `${code} is absent from the synced OpenFlights airports.dat snapshot`,
+          verification: `${code} is absent from the synced OpenFlights airports.dat snapshot and from the OurAirports iata_code set`,
           source: "OpenFlights airports.dat (verified absence)",
         },
       });
@@ -3288,7 +3828,6 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
     capitalPool,
     capitalCountryPool,
     routeTrapPool,
-    capitalCityPool,
     regionPool,
     codeTrapPool,
   ]).slice(0, limit);

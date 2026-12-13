@@ -8,11 +8,14 @@ import {
   type UpsertResultInput,
 } from "../src/lib/db/repository";
 import {
+  countryAliases,
   deterministicHashOrder,
   importBenchmarkFromJsonl,
+  monthAliases,
   syncBenchmarkFromLiveSource,
 } from "../src/lib/datasets/importer";
 import type { BenchmarkItem } from "../src/lib/domain/types";
+import { CITY_FACTS } from "../src/lib/datasets/city-facts";
 
 const openRepos: BenchmarkRepository[] = [];
 
@@ -553,6 +556,41 @@ describe("importBenchmarkFromJsonl", () => {
   });
 });
 
+describe("countryAliases and monthAliases", () => {
+  it("returns standard bidirectional country aliases", () => {
+    expect(countryAliases("United States")).toEqual(
+      expect.arrayContaining(["USA", "US", "United States of America"])
+    );
+    expect(countryAliases("USA")).toContain("United States");
+    expect(countryAliases("United Kingdom")).toEqual(
+      expect.arrayContaining(["UK", "Great Britain", "Britain"])
+    );
+    expect(countryAliases("United Arab Emirates")).toContain("UAE");
+    expect(countryAliases("Ivory Coast")).toEqual(
+      expect.arrayContaining(["Côte d'Ivoire", "Cote d'Ivoire"])
+    );
+    expect(countryAliases("South Korea")).toContain("Republic of Korea");
+    expect(countryAliases("Czechia")).toContain("Czech Republic");
+    expect(countryAliases("Netherlands")).toEqual(
+      expect.arrayContaining(["The Netherlands", "Holland"])
+    );
+    expect(countryAliases("Turkey")).toEqual(
+      expect.arrayContaining(["Türkiye", "Turkiye"])
+    );
+    expect(countryAliases("Türkiye")).toContain("Turkey");
+    expect(countryAliases("Switzerland")).toContain("Swiss Confederation");
+    expect(countryAliases("France")).toEqual([]);
+  });
+
+  it("returns standard month abbreviations", () => {
+    expect(monthAliases("January")).toEqual(["Jan"]);
+    expect(monthAliases("October")).toEqual(["Oct"]);
+    expect(monthAliases("September")).toEqual(["Sep", "Sept"]);
+    expect(monthAliases("May")).toEqual([]);
+    expect(monthAliases("Jul")).toEqual(["July"]);
+  });
+});
+
 // -- Weather / cost / country mock data --------------------------------------
 
 interface MockClimateRow {
@@ -746,10 +784,33 @@ function mockRestCountries(url: string): Response {
 
 function mockWorldBank(url: string): Response {
   const parsed = new URL(url);
-  const indicator = parsed.pathname.includes("PA.NUS.PPPC.RF")
-    ? "PA.NUS.PPPC.RF"
-    : "NY.GDP.PCAP.PP.CD";
-  const values = indicator === "PA.NUS.PPPC.RF" ? MOCK_PPP : MOCK_GDP_PPP;
+  if (!parsed.pathname.includes("/indicator/")) {
+    const segment = parsed.pathname.split("/country/")[1] ?? "";
+    const codes = segment.split(";").filter(Boolean);
+    const rows = codes.map((code) => {
+      const mock = MOCK_COUNTRIES[code];
+      return {
+        id: code,
+        name: mock?.name ?? code,
+        capitalCity: mock?.capital ?? "",
+        region: { value: "Test Region" },
+      };
+    });
+    return jsonResponse([{ page: 1, total: rows.length }, rows]);
+  }
+  const indicator = parsed.pathname.includes("PA.NUS.FCRF")
+    ? "PA.NUS.FCRF"
+    : parsed.pathname.includes("PA.NUS.PPP")
+      ? "PA.NUS.PPP"
+      : "NY.GDP.PCAP.PP.CD";
+  // Mock price level = PA.NUS.PPP divided by PA.NUS.FCRF, with every mocked
+  // exchange rate equal to 1 so the derived ratio equals MOCK_PPP exactly.
+  const values =
+    indicator === "PA.NUS.PPP"
+      ? MOCK_PPP
+      : indicator === "PA.NUS.FCRF"
+        ? Object.fromEntries(Object.keys(MOCK_PPP).map((c) => [c, 1]))
+        : MOCK_GDP_PPP;
   const rows = Object.entries(values).map(([code, value]) => {
     let sum = 0;
     for (const ch of code) sum += ch.charCodeAt(0);
@@ -796,9 +857,69 @@ describe("syncBenchmarkFromLiveSource flight-routing", () => {
     for (const item of items) {
       expect(item.category).toBe("flight-routing");
       expect(item.evidenceTier).toBe("authoritative_fact");
+      if (item.format === "mcq") {
+        expect(item.options).toHaveLength(4);
+        expect(["A", "B", "C", "D"]).toContain(item.goldAnswer);
+      } else if (item.format === "numeric") {
+        expect(item.options).toBeNull();
+      } else {
+        expect(item.format).toBe("short-answer");
+        expect(item.options).toBeNull();
+      }
+    }
+
+    for (const item of items.filter(
+      (i) => i.metadata["kind"] === "distance-estimate"
+    )) {
+      expect(item.format).toBe("numeric");
+      expect(item.options).toBeNull();
+      expect(item.numericTolerance?.relTolerance).toBe(0.06);
+      expect(item.numericTolerance?.target).toBe(
+        item.metadata["distanceKm"]
+      );
+      expect(item.goldAnswer).toBe(String(item.metadata["distanceKm"]));
+    }
+
+    const comparativeKinds = new Set([
+      "multi-airport",
+      "distance",
+      "hub",
+      "one-stop-hub",
+    ]);
+    for (const item of items.filter((i) =>
+      comparativeKinds.has(String(i.metadata["kind"]))
+    )) {
       expect(item.format).toBe("mcq");
       expect(item.options).toHaveLength(4);
-      expect(["A", "B", "C", "D"]).toContain(item.goldAnswer);
+    }
+
+    const nameToIata = items.filter(
+      (i) => i.metadata["kind"] === "name-to-iata"
+    );
+    expect(nameToIata.length).toBeGreaterThanOrEqual(1);
+    for (const item of nameToIata) {
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      expect(item.goldAnswer).toMatch(/^[A-Z]{3}$/);
+      expect(item.goldAliases).toEqual([]);
+      expect(item.question).toContain("3-letter IATA airport code for");
+    }
+
+    const iataToName = items.filter(
+      (i) => i.metadata["kind"] === "iata-to-name"
+    );
+    expect(iataToName.length).toBeGreaterThanOrEqual(1);
+    for (const item of iataToName) {
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      const iata = item.metadata["iata"] as string;
+      const row = MOCK_AIRPORTS.find((a) => a.iata === iata) as MockAirportRow;
+      expect(item.goldAnswer).toBe(row.name);
+      expect(item.goldAliases).toContain(row.city);
+      expect(item.goldAliases).toContain(`${row.name} (${row.city})`);
+      expect(item.question).toBe(
+        `Which city and airport does the IATA code "${iata}" serve?`
+      );
     }
 
     const hubItems = items.filter((i) => i.metadata["kind"] === "hub");
@@ -837,28 +958,66 @@ describe("syncBenchmarkFromLiveSource weather-landscape", () => {
       items.some((i) => i.category === "landscape-geography")
     ).toBe(true);
 
-    const numeric = items.find((i) => i.format === "numeric") as BenchmarkItem;
-    expect(numeric).toBeTruthy();
-    expect(numeric.numericTolerance?.absTolerance).toBe(3);
-    expect(numeric.numericTolerance?.unit).toBe("°C");
-    const cityName = numeric.cityFocus as string;
-    const latitudeKey = Object.keys(MOCK_CLIMATES).find(
-      (key) => (MOCK_CLIMATES[key] as MockClimateRow).city === cityName
-    ) as string;
-    const row = MOCK_CLIMATES[latitudeKey] as MockClimateRow;
-    let weighted = 0;
-    for (let m = 0; m < 12; m += 1) {
-      weighted += (row.monthlyMax[m] as number) * (DAYS_IN_MONTH_2023[m] as number);
+    const numericItems = items.filter((i) => i.format === "numeric");
+    expect(numericItems.length).toBeGreaterThanOrEqual(1);
+    for (const numeric of numericItems) {
+      const kind = String(numeric.metadata["kind"]);
+      const cityName = numeric.cityFocus as string;
+      const latitudeKey = Object.keys(MOCK_CLIMATES).find(
+        (key) => (MOCK_CLIMATES[key] as MockClimateRow).city === cityName
+      ) as string;
+      const row = MOCK_CLIMATES[latitudeKey] as MockClimateRow;
+      expect(row).toBeTruthy();
+      let expected: number;
+      if (kind === "january-mean-max") {
+        expected = Math.round((row.monthlyMax[0] as number) * 10) / 10;
+        expect(numeric.numericTolerance?.absTolerance).toBe(1.5);
+        expect(numeric.numericTolerance?.unit).toBe("°C");
+      } else if (kind === "july-mean-max") {
+        expected = Math.round((row.monthlyMax[6] as number) * 10) / 10;
+        expect(numeric.numericTolerance?.absTolerance).toBe(1.5);
+        expect(numeric.numericTolerance?.unit).toBe("°C");
+      } else if (kind === "july-precip-mm") {
+        expected =
+          Math.round(
+            (row.monthlyPrecipPerDay[6] as number) *
+              (DAYS_IN_MONTH_2023[6] as number) *
+              10
+          ) / 10;
+        expect(numeric.numericTolerance?.relTolerance).toBe(0.2);
+        expect(numeric.numericTolerance?.unit).toBe("mm");
+      } else {
+        expect(kind).toBe("annual-mean-max");
+        let weighted = 0;
+        for (let m = 0; m < 12; m += 1) {
+          weighted += (row.monthlyMax[m] as number) * (DAYS_IN_MONTH_2023[m] as number);
+        }
+        expected = Math.round((weighted / 365) * 10) / 10;
+        expect(numeric.numericTolerance?.absTolerance).toBe(1.5);
+        expect(numeric.numericTolerance?.unit).toBe("°C");
+      }
+      expect(numeric.numericTolerance?.target).toBe(expected);
+      expect(numeric.goldAnswer).toBe(String(expected));
     }
-    const expectedAnnual = Math.round((weighted / 365) * 10) / 10;
-    expect(numeric.numericTolerance?.target).toBe(expectedAnnual);
-    expect(numeric.goldAnswer).toBe(String(expectedAnnual));
+
+    const monthItems = items.filter((i) =>
+      ["warmest-month", "wettest-month", "driest-month"].includes(
+        String(i.metadata["kind"])
+      )
+    );
+    for (const item of monthItems) {
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      expect(item.goldAliases).toEqual(monthAliases(item.goldAnswer));
+    }
 
     const elevationItems = items.filter(
       (i) => i.metadata["kind"] === "elevation-comparison"
     );
     expect(elevationItems.length).toBeGreaterThanOrEqual(1);
     for (const item of elevationItems) {
+      expect(item.format).toBe("mcq");
+      expect(item.options).toHaveLength(4);
       const elevations = item.metadata["elevationsM"] as Record<string, number>;
       const winner = Object.entries(elevations).sort((a, b) => b[1] - a[1])[0] as [string, number];
       expect(goldOptionText(item)).toBe(winner[0]);
@@ -902,12 +1061,22 @@ describe("syncBenchmarkFromLiveSource cost-economy", () => {
       expect(maxEntry[1].value).toBe(MOCK_PPP[maxEntry[0]]);
     }
 
+    for (const item of pppItems) {
+      expect(item.format).toBe("mcq");
+      expect(item.options).toHaveLength(4);
+    }
+
     const currencyItems = items.filter((i) => i.metadata["kind"] === "currency");
     expect(currencyItems.length).toBeGreaterThanOrEqual(1);
     for (const item of currencyItems) {
       const code = item.metadata["countryCode"] as string;
-      expect(goldOptionText(item)).toBe(
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      expect(item.goldAnswer).toBe(
         (MOCK_COUNTRIES[code] as MockCountry).currencyName
+      );
+      expect(item.goldAliases).toContain(
+        (MOCK_COUNTRIES[code] as MockCountry).currencyCode
       );
       expect(item.evidenceTier).toBe("authoritative_fact");
     }
@@ -968,6 +1137,9 @@ const MOCK_TRANSIT_BINDINGS = [
   { systemLabel: "London Underground", cityLabel: "London", countryLabel: "United Kingdom", inception: "1863-01-10T00:00:00Z", stations: "272" },
   { systemLabel: "New York City Subway", cityLabel: "New York", countryLabel: "United States", inception: "1904-10-27T00:00:00Z", stations: "472" },
   { systemLabel: "Montreal Metro", cityLabel: "Montreal", countryLabel: "Canada", inception: "1966-10-14T00:00:00Z", stations: "68" },
+  { systemLabel: "Berlin U-Bahn", cityLabel: "Berlin", countryLabel: "Germany", inception: "1902-02-15T00:00:00Z", stations: "179" },
+  { systemLabel: "Hamburg U-Bahn", cityLabel: "Hamburg", countryLabel: "Germany", inception: "1912-02-01T00:00:00Z", stations: "114" },
+  { systemLabel: "Munich U-Bahn", cityLabel: "Munich", countryLabel: "Germany", inception: "1971-10-19T00:00:00Z", stations: "111" },
 ];
 
 const MOCK_OVERPASS_COUNTS: Record<string, number> = {
@@ -1016,7 +1188,7 @@ describe("syncBenchmarkFromLiveSource urban-transit-layout", () => {
     const record = await syncBenchmarkFromLiveSource(
       repo,
       "urban-transit-layout",
-      { limit: 10 }
+      { limit: 60 }
     );
     expect(record.itemCount).toBeGreaterThan(0);
     const items = repo.getBenchmarkItems(record.id);
@@ -1030,71 +1202,137 @@ describe("syncBenchmarkFromLiveSource urban-transit-layout", () => {
       (i) => i.metadata["kind"] === "osm-cycleway-comparison"
     ) as BenchmarkItem;
     expect(cycleway).toBeTruthy();
+    expect(cycleway.format).toBe("mcq");
+    expect(cycleway.options).toHaveLength(4);
     expect(goldOptionText(cycleway)).toBe("Amsterdam");
+
+    const transitCity = items.filter(
+      (i) => i.metadata["kind"] === "transit-city"
+    );
+    for (const item of transitCity) {
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      expect(item.goldAnswer).toBe(String(item.metadata["city"]));
+      expect(item.goldAliases).toEqual([]);
+    }
+
+    const transitCountry = items.filter(
+      (i) => i.metadata["kind"] === "transit-country"
+    );
+    for (const item of transitCountry) {
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      expect(item.goldAnswer).toBe(String(item.metadata["country"]));
+      expect(item.goldAliases).toEqual(countryAliases(item.goldAnswer));
+    }
+
+    const stationCount = items.filter(
+      (i) => i.metadata["kind"] === "transit-station-count"
+    );
+    expect(stationCount.length).toBeGreaterThanOrEqual(1);
+    for (const item of stationCount) {
+      expect(item.format).toBe("numeric");
+      expect(item.options).toBeNull();
+      const system = String(item.metadata["system"]);
+      const mock = MOCK_TRANSIT_BINDINGS.find((b) => b.systemLabel === system);
+      expect(mock).toBeTruthy();
+      expect(item.goldAnswer).toBe((mock as { stations: string }).stations);
+      expect(item.numericTolerance?.target).toBe(
+        Number((mock as { stations: string }).stations)
+      );
+    }
+
+    // Traveler-transit pools lead the urban slice in the final design.
+    for (const kind of [
+      "traveler-smart-card",
+      "traveler-airport-line",
+      "traveler-loop-line",
+    ]) {
+      const pool = items.filter((i) => i.metadata["kind"] === kind);
+      expect(pool.length).toBeGreaterThanOrEqual(1);
+      for (const item of pool) {
+        expect(item.format).toBe("short-answer");
+        expect(item.options).toBeNull();
+      }
+    }
+    const stationCompare = items.filter(
+      (i) => i.metadata["kind"] === "station-comparison"
+    );
+    expect(stationCompare.length).toBeGreaterThanOrEqual(1);
+    for (const item of stationCompare) {
+      expect(item.format).toBe("mcq");
+      expect(item.options).toHaveLength(4);
+      const stations = item.metadata["stations"] as Record<string, number>;
+      const winner = Object.entries(stations).sort(
+        (a, b) => b[1] - a[1]
+      )[0] as [string, number];
+      expect(goldOptionText(item)).toBe(winner[0]);
+    }
+
+    const openingYear = items.filter(
+      (i) => i.metadata["kind"] === "transit-opening-year"
+    );
+    for (const item of openingYear) {
+      expect(item.format).toBe("numeric");
+      expect(item.options).toBeNull();
+    }
   });
 });
 
 describe("syncBenchmarkFromLiveSource culture-food", () => {
-  it("derives dish, UNESCO, driving, and language items from mocked payloads", async () => {
+  it("builds curated city-fact, museum, park, and UTC items without network fetches", async () => {
+    // Curated sync is fully local: any fetch attempt is a failure.
     stubFetch((url) => {
-      if (url.includes("query.wikidata.org")) {
-        const decoded = decodeURIComponent(url);
-        if (decoded.includes("Q746549")) {
-          const dishes: Array<[string, string]> = [
-            ["Ratatouille", "France"],
-            ["Sushi", "Japan"],
-            ["Tacos al pastor", "Mexico"],
-            ["Feijoada", "Brazil"],
-            ["Kimchi", "South Korea"],
-          ];
-          return jsonResponse({
-            results: {
-              bindings: dishes.map(([dish, country]) => ({
-                dishLabel: { value: dish },
-                countryLabel: { value: country },
-              })),
-            },
-          });
-        }
-        const sites: Array<[string, string]> = [
-          ["Eiffel Tower area Banks of the Seine", "France"],
-          ["Historic Monuments of Ancient Kyoto", "Japan"],
-          ["Historic Centre of Mexico City", "Mexico"],
-          ["Great Wall", "China"],
-          ["Colosseum area Historic Centre of Rome", "Italy"],
-        ];
-        return jsonResponse({
-          results: {
-            bindings: sites.map(([site, country]) => ({
-              siteLabel: { value: site },
-              countryLabel: { value: country },
-            })),
-          },
-        });
-      }
-      if (url.includes("restcountries.com")) return mockRestCountries(url);
       throw new Error(`Unexpected fetch: ${url}`);
     });
     const repo = memoryRepo();
     const record = await syncBenchmarkFromLiveSource(repo, "culture-food", {
-      limit: 12,
+      limit: 15,
     });
     expect(record.itemCount).toBeGreaterThan(0);
     const items = repo.getBenchmarkItems(record.id);
     for (const item of items) {
       expect(item.category).toBe("local-culture-food");
       expect(item.evidenceTier).toBe("authoritative_fact");
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
     }
-    expect(items.some((i) => i.metadata["kind"] === "dish-origin")).toBe(true);
-    expect(
-      items.some(
-        (i) =>
-          i.metadata["kind"] === "drives-right" ||
-          i.metadata["kind"] === "drives-left"
-      )
-    ).toBe(true);
-    const dish = items.find((i) => i.metadata["kind"] === "dish-origin") as BenchmarkItem;
-    expect(String(dish.metadata["country"])).toBe(goldOptionText(dish));
+    expect(items.some((i) => i.metadata["kind"] === "curated-dish-city")).toBe(true);
+    expect(items.some((i) => i.metadata["kind"] === "curated-museum-city")).toBe(true);
+    expect(items.some((i) => i.metadata["kind"] === "curated-park-city")).toBe(true);
+    expect(items.some((i) => i.metadata["kind"] === "utc-offset")).toBe(true);
+    expect(items.some((i) => i.metadata["kind"] === "utc-offset-region")).toBe(true);
+    // The old auto-generated obscure pools are gone.
+    expect(items.some((i) => i.metadata["kind"] === "dish-origin")).toBe(false);
+    expect(items.some((i) => i.metadata["kind"] === "unesco-country")).toBe(false);
+    expect(items.some((i) => i.metadata["kind"] === "official-language")).toBe(false);
+
+    for (const item of items.filter((i) => i.metadata["kind"] === "curated-dish-city")) {
+      const fact = CITY_FACTS.find(
+        (f) => f.signatureDish?.name === String(item.metadata["dish"])
+      );
+      expect(fact).toBeTruthy();
+      expect(item.goldAnswer).toBe(fact?.signatureDish?.originCity);
+      expect(String(item.metadata["originCity"])).toBe(item.goldAnswer);
+    }
+    for (const item of items.filter(
+      (i) =>
+        i.metadata["kind"] === "curated-museum-city" ||
+        i.metadata["kind"] === "curated-park-city"
+    )) {
+      const nameKey = item.metadata["kind"] === "curated-museum-city" ? "museum" : "park";
+      const fact = CITY_FACTS.find(
+        (f) =>
+          (nameKey === "museum" ? f.prominentMuseum : f.famousPark) ===
+          String(item.metadata[nameKey])
+      );
+      expect(fact).toBeTruthy();
+      expect(item.goldAnswer).toBe(fact?.city);
+      // No stem leak: the gold city name must not appear in the question.
+      expect(item.question.toLowerCase()).not.toContain(
+        item.goldAnswer.toLowerCase()
+      );
+    }
   });
 });
 
@@ -1169,7 +1407,7 @@ describe("syncBenchmarkFromLiveSource flight-routing v2 one-stop", () => {
 });
 
 describe("syncBenchmarkFromLiveSource weather-landscape v2 ERA5 normals", () => {
-  it("requests 2020-2024 and aggregates 5-year normals by calendar month", async () => {
+  it("requests 2005-2024 and aggregates 20-year normals by calendar month", async () => {
     const requestedWindows: string[] = [];
     stubFetch((url) => {
       if (url.includes("archive-api.open-meteo.com")) {
@@ -1190,11 +1428,13 @@ describe("syncBenchmarkFromLiveSource weather-landscape v2 ERA5 normals", () => 
     );
     expect(requestedWindows.length).toBeGreaterThanOrEqual(30);
     for (const windowText of requestedWindows) {
-      expect(windowText).toBe("2020-01-01..2024-12-31");
+      expect(windowText).toBe("2005-01-01..2024-12-31");
     }
     const items = repo.getBenchmarkItems(record.id);
     const ywLabel = "2020\u20132024 ERA5 normals";
-    const numeric = items.find((i) => i.format === "numeric") as BenchmarkItem;
+    const numeric = items.find(
+      (i) => i.metadata["kind"] === "annual-mean-max"
+    ) as BenchmarkItem;
     expect(numeric).toBeTruthy();
     expect(numeric.metadata["yearLabel"]).toBe(ywLabel);
     expect(numeric.question).toContain(ywLabel);
@@ -1209,13 +1449,19 @@ describe("syncBenchmarkFromLiveSource weather-landscape v2 ERA5 normals", () => 
     const warmest = items.filter((i) => i.metadata["kind"] === "warmest-month");
     expect(warmest.length).toBeGreaterThanOrEqual(1);
     for (const item of warmest) {
-      expect(goldOptionText(item)).toBe("July");
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      expect(item.goldAnswer).toBe("July");
+      expect(item.goldAliases).toEqual(["Jul"]);
       expect(item.metadata["yearLabel"]).toBe(ywLabel);
     }
     const driest = items.filter((i) => i.metadata["kind"] === "driest-month");
     expect(driest.length).toBeGreaterThanOrEqual(1);
     for (const item of driest) {
-      expect(goldOptionText(item)).toBe("July");
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
+      expect(item.goldAnswer).toBe("July");
+      expect(item.goldAliases).toEqual(monthAliases("July"));
     }
   });
 });
@@ -1262,72 +1508,43 @@ describe("syncBenchmarkFromLiveSource politics-hallucination v2", () => {
     const governance = items.filter(
       (i) =>
         i.metadata["kind"] === "capital-country" ||
-        i.metadata["kind"] === "capital-city"
+        i.metadata["kind"] === "subregion"
     );
     expect(governance.length).toBeGreaterThanOrEqual(1);
     for (const item of governance) {
       expect(item.category).toBe("local-politics");
-      expect(item.format).toBe("mcq");
-      expect(item.options).toHaveLength(4);
+      expect(item.format).toBe("short-answer");
+      expect(item.options).toBeNull();
     }
+    for (const item of items.filter(
+      (i) => i.metadata["kind"] === "capital-country"
+    )) {
+      expect(item.goldAnswer).toBe(item.countryFocus);
+      expect(item.goldAliases).toEqual(countryAliases(item.goldAnswer));
+    }
+    expect(items.every((i) => i.format !== "mcq")).toBe(true);
   });
 
-  it("filters Wikidata dishes to modern sovereign countries via wdt:P298", async () => {
-    const capturedQueries: string[] = [];
+  it("builds culture items solely from the curated city-facts list", async () => {
     stubFetch((url) => {
-      if (url.includes("query.wikidata.org")) {
-        const decoded = decodeURIComponent(url);
-        capturedQueries.push(decoded);
-        if (decoded.includes("Q746549")) {
-          const dishes: Array<[string, string]> = [
-            ["Ratatouille", "France"],
-            ["Sushi", "Japan"],
-            ["Tacos al pastor", "Mexico"],
-            ["Feijoada", "Brazil"],
-            ["Kimchi", "South Korea"],
-          ];
-          return jsonResponse({
-            results: {
-              bindings: dishes.map(([dish, country]) => ({
-                dishLabel: { value: dish },
-                countryLabel: { value: country },
-              })),
-            },
-          });
-        }
-        const sites: Array<[string, string]> = [
-          ["Eiffel Tower area Banks of the Seine", "France"],
-          ["Historic Monuments of Ancient Kyoto", "Japan"],
-          ["Historic Centre of Mexico City", "Mexico"],
-          ["Great Wall", "China"],
-          ["Colosseum area Historic Centre of Rome", "Italy"],
-        ];
-        return jsonResponse({
-          results: {
-            bindings: sites.map(([site, country]) => ({
-              siteLabel: { value: site },
-              countryLabel: { value: country },
-            })),
-          },
-        });
-      }
-      if (url.includes("restcountries.com")) return mockRestCountries(url);
       throw new Error(`Unexpected fetch: ${url}`);
     });
     const repo = memoryRepo();
     const record = await syncBenchmarkFromLiveSource(repo, "culture-food", {
       limit: 12,
     });
-    expect(
-      capturedQueries.some(
-        (query) => query.includes("wdt:P298") && query.includes("?iso3")
-      )
-    ).toBe(true);
     const items = repo.getBenchmarkItems(record.id);
-    const dishes = items.filter((i) => i.metadata["kind"] === "dish-origin");
+    const dishes = items.filter((i) => i.metadata["kind"] === "curated-dish-city");
     expect(dishes.length).toBeGreaterThanOrEqual(1);
     for (const dish of dishes) {
-      expect(String(dish.metadata["country"])).toBe(goldOptionText(dish));
+      expect(dish.format).toBe("short-answer");
+      expect(dish.options).toBeNull();
+      const fact = CITY_FACTS.find(
+        (f) => f.signatureDish?.name === String(dish.metadata["dish"])
+      );
+      expect(fact).toBeTruthy();
+      expect(dish.goldAnswer).toBe(fact?.signatureDish?.originCity);
+      expect(dish.question).toContain(`"${String(dish.metadata["dish"])}"`);
     }
   });
 });

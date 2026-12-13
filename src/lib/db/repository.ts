@@ -5,6 +5,8 @@ import { DatabaseSync } from "node:sqlite";
 import type {
   BenchmarkItem,
   BenchmarkSlug,
+  CountryQuizItem,
+  CountryQuizRecord,
   DatasetVersionRecord,
   EvaluationCategory,
   EvaluationCondition,
@@ -44,6 +46,15 @@ export type CreateExternalResultInput = Omit<
   "id" | "createdAt"
 > &
   Partial<Pick<ExternalReportedResult, "id" | "createdAt">>;
+
+export type CreateCountryQuizInput = Omit<
+  CountryQuizRecord,
+  "id" | "createdAt" | "updatedAt"
+> &
+  Partial<Pick<CountryQuizRecord, "id" | "createdAt" | "updatedAt">>;
+
+export type CreateCountryQuizItemInput = Omit<CountryQuizItem, "id"> &
+  Partial<Pick<CountryQuizItem, "id">>;
 
 export interface BenchmarkItemsQueryOptions {
   datasetVersionId?: string;
@@ -482,28 +493,17 @@ export class BenchmarkRepository {
   insertBenchmarkItems(items: BenchmarkItem[]): void {
     if (items.length === 0) return;
     const stmt = this.db.prepare(
-      `INSERT INTO benchmark_items
+      // INSERT OR REPLACE (not ON CONFLICT DO UPDATE): item ids are stable
+      // across dataset versions, and an in-place UPDATE would keep the row's
+      // original rowid, so ORDER BY rowid would surface archaeological
+      // first-sync items instead of the newest version's interleaved order.
+      // REPLACE deletes and re-inserts, giving fresh rowids in input order.
+      `INSERT OR REPLACE INTO benchmark_items
          (id, dataset_version_id, benchmark_slug, upstream_id, question,
           options_json, gold_answer, gold_aliases_json, category,
           evidence_tier, city_focus, country_focus, raw_subject, format,
           numeric_tolerance_json, metadata_json)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET
-         dataset_version_id = excluded.dataset_version_id,
-         benchmark_slug = excluded.benchmark_slug,
-         upstream_id = excluded.upstream_id,
-         question = excluded.question,
-         options_json = excluded.options_json,
-         gold_answer = excluded.gold_answer,
-         gold_aliases_json = excluded.gold_aliases_json,
-         category = excluded.category,
-         evidence_tier = excluded.evidence_tier,
-         city_focus = excluded.city_focus,
-         country_focus = excluded.country_focus,
-         raw_subject = excluded.raw_subject,
-         format = excluded.format,
-         numeric_tolerance_json = excluded.numeric_tolerance_json,
-         metadata_json = excluded.metadata_json`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     this.db.exec("BEGIN IMMEDIATE");
     try {
@@ -975,6 +975,220 @@ export class BenchmarkRepository {
       .prepare(`DELETE FROM external_reported_results WHERE id = ?`)
       .run(id);
     return Number(result.changes) > 0;
+  }
+
+  // -- Country quizzes -----------------------------------------------------
+
+  createCountryQuiz(
+    quizInput: CreateCountryQuizInput,
+    itemsInput: Array<Omit<CreateCountryQuizItemInput, "quizId">>
+  ): { quiz: CountryQuizRecord; items: CountryQuizItem[] } {
+    const now = new Date().toISOString();
+    const quiz: CountryQuizRecord = {
+      ...quizInput,
+      id: quizInput.id ?? randomUUID(),
+      itemCount: itemsInput.length,
+      createdAt: quizInput.createdAt ?? now,
+      updatedAt: quizInput.updatedAt ?? now,
+    };
+
+    const insertQuiz = this.db.prepare(
+      `INSERT INTO country_quizzes
+         (id, title, country_code, country_name, description, categories_json,
+          item_count, sha256, source_summary, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    const insertItem = this.db.prepare(
+      `INSERT INTO country_quiz_items
+         (id, quiz_id, position, benchmark_slug, question, options_json,
+          gold_answer, gold_aliases_json, category, evidence_tier,
+          city_focus, country_focus, format, numeric_tolerance_json, metadata_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+
+    const savedItems: CountryQuizItem[] = [];
+    this.db.exec("BEGIN");
+    try {
+      insertQuiz.run(
+        quiz.id,
+        quiz.title,
+        quiz.countryCode,
+        quiz.countryName,
+        quiz.description,
+        JSON.stringify(quiz.categories),
+        quiz.itemCount,
+        quiz.sha256,
+        quiz.sourceSummary,
+        quiz.createdAt,
+        quiz.updatedAt
+      );
+      for (let i = 0; i < itemsInput.length; i += 1) {
+        const raw = itemsInput[i]!;
+        const item: CountryQuizItem = {
+          ...raw,
+          id: raw.id ?? randomUUID(),
+          quizId: quiz.id,
+          position: raw.position ?? i + 1,
+        };
+        insertItem.run(
+          item.id,
+          item.quizId,
+          item.position,
+          item.benchmarkSlug,
+          item.question,
+          item.options ? JSON.stringify(item.options) : null,
+          item.goldAnswer,
+          JSON.stringify(item.goldAliases),
+          item.category,
+          item.evidenceTier,
+          item.cityFocus ?? null,
+          item.countryFocus,
+          item.format,
+          item.numericTolerance ? JSON.stringify(item.numericTolerance) : null,
+          JSON.stringify(item.metadata ?? {})
+        );
+        savedItems.push(item);
+      }
+      this.db.exec("COMMIT");
+    } catch (err) {
+      this.db.exec("ROLLBACK");
+      throw err;
+    }
+
+    return { quiz, items: savedItems };
+  }
+
+  listCountryQuizzes(opts?: {
+    countryCode?: string;
+    limit?: number;
+    offset?: number;
+  }): CountryQuizRecord[] {
+    const { limit, offset } = normalizePagination(opts?.limit, opts?.offset);
+    const clauses: string[] = [];
+    const params: SqlValue[] = [];
+    if (opts?.countryCode) {
+      clauses.push("UPPER(country_code) = UPPER(?)");
+      params.push(opts.countryCode);
+    }
+    const where = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
+    const rows = this.db
+      .prepare(
+        `SELECT * FROM country_quizzes ${where}
+         ORDER BY created_at DESC LIMIT ? OFFSET ?`
+      )
+      .all(...params, limit, offset) as SqlRow[];
+    return rows.map((row) => ({
+      id: rowString(row, "id"),
+      title: rowString(row, "title"),
+      countryCode: rowString(row, "country_code"),
+      countryName: rowString(row, "country_name"),
+      description: rowString(row, "description"),
+      categories: parseStringArray(
+        rowNullableString(row, "categories_json")
+      ) as EvaluationCategory[],
+      itemCount: rowNumber(row, "item_count"),
+      sha256: rowString(row, "sha256"),
+      sourceSummary: rowString(row, "source_summary"),
+      createdAt: rowString(row, "created_at"),
+      updatedAt: rowString(row, "updated_at"),
+    }));
+  }
+
+  getCountryQuizById(id: string): CountryQuizRecord | null {
+    const row = this.db
+      .prepare(`SELECT * FROM country_quizzes WHERE id = ?`)
+      .get(id) as SqlRow | undefined;
+    if (!row) return null;
+    return {
+      id: rowString(row, "id"),
+      title: rowString(row, "title"),
+      countryCode: rowString(row, "country_code"),
+      countryName: rowString(row, "country_name"),
+      description: rowString(row, "description"),
+      categories: parseStringArray(
+        rowNullableString(row, "categories_json")
+      ) as EvaluationCategory[],
+      itemCount: rowNumber(row, "item_count"),
+      sha256: rowString(row, "sha256"),
+      sourceSummary: rowString(row, "source_summary"),
+      createdAt: rowString(row, "created_at"),
+      updatedAt: rowString(row, "updated_at"),
+    };
+  }
+
+  getCountryQuizItems(quizId: string): CountryQuizItem[] {
+    const rows = this.db
+      .prepare(
+        `SELECT * FROM country_quiz_items WHERE quiz_id = ? ORDER BY position ASC`
+      )
+      .all(quizId) as SqlRow[];
+    return rows.map((row) => {
+      const optionsText = rowNullableString(row, "options_json");
+      const toleranceRaw = parseJsonText(
+        rowNullableString(row, "numeric_tolerance_json")
+      );
+      let numericTolerance: CountryQuizItem["numericTolerance"] = null;
+      if (
+        toleranceRaw &&
+        typeof toleranceRaw === "object" &&
+        !Array.isArray(toleranceRaw)
+      ) {
+        numericTolerance = toleranceRaw as NonNullable<
+          CountryQuizItem["numericTolerance"]
+        >;
+      }
+      return {
+        id: rowString(row, "id"),
+        quizId: rowString(row, "quiz_id"),
+        position: rowNumber(row, "position"),
+        benchmarkSlug: rowString(row, "benchmark_slug") as BenchmarkSlug,
+        question: rowString(row, "question"),
+        options: optionsText ? parseStringArray(optionsText) : null,
+        goldAnswer: rowString(row, "gold_answer"),
+        goldAliases: parseStringArray(
+          rowNullableString(row, "gold_aliases_json")
+        ),
+        category: rowString(row, "category") as EvaluationCategory,
+        evidenceTier: rowString(row, "evidence_tier") as EvidenceTier,
+        cityFocus: rowNullableString(row, "city_focus"),
+        countryFocus: rowString(row, "country_focus"),
+        format: rowString(row, "format") as CountryQuizItem["format"],
+        numericTolerance,
+        metadata: parseRecord(rowNullableString(row, "metadata_json")),
+      };
+    });
+  }
+
+  deleteCountryQuiz(id: string): boolean {
+    const result = this.db
+      .prepare(`DELETE FROM country_quizzes WHERE id = ?`)
+      .run(id);
+    return Number(result.changes) > 0;
+  }
+
+  listSyncedCountries(): Array<{ country: string; itemCount: number }> {
+    const rows = this.db
+      .prepare(
+        `SELECT bi.country_focus AS country, COUNT(*) AS item_count
+         FROM benchmark_items bi
+         INNER JOIN (
+           SELECT benchmark_slug, MAX(imported_at) AS max_imported
+           FROM dataset_versions
+           GROUP BY benchmark_slug
+         ) latest ON latest.benchmark_slug = bi.benchmark_slug
+         INNER JOIN dataset_versions dv
+           ON dv.id = bi.dataset_version_id
+           AND dv.benchmark_slug = latest.benchmark_slug
+           AND dv.imported_at = latest.max_imported
+         WHERE bi.country_focus IS NOT NULL AND TRIM(bi.country_focus) != ''
+         GROUP BY bi.country_focus
+         ORDER BY item_count DESC, country ASC`
+      )
+      .all() as SqlRow[];
+    return rows.map((row) => ({
+      country: rowString(row, "country"),
+      itemCount: rowNumber(row, "item_count"),
+    }));
   }
 }
 

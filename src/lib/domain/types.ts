@@ -294,3 +294,67 @@ export interface DetailedEvaluationReport {
   };
   sampleResults: EvaluationResultRecord[];
 }
+
+export interface CountryQuizRecord {
+  id: string;
+  title: string;
+  countryCode: string;
+  countryName: string;
+  description: string;
+  categories: EvaluationCategory[];
+  itemCount: number;
+  sha256: string;
+  sourceSummary: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CountryQuizItem {
+  id: string;
+  quizId: string;
+  position: number;
+  benchmarkSlug: BenchmarkSlug;
+  question: string;
+  options: string[] | null;
+  goldAnswer: string;
+  goldAliases: string[];
+  category: EvaluationCategory;
+  evidenceTier: EvidenceTier;
+  cityFocus: string | null;
+  countryFocus: string;
+  format: QuestionFormat;
+  numericTolerance?: {
+    target: number;
+    absTolerance?: number;
+    relTolerance?: number;
+    unit?: string;
+  } | null;
+  metadata: Record<string, unknown>;
+}
+
+export interface CountryQuizItemGrade {
+  itemId: string;
+  position: number;
+  question: string;
+  options: string[] | null;
+  category: EvaluationCategory;
+  evidenceTier: EvidenceTier;
+  format: QuestionFormat;
+  submittedAnswer: string;
+  extractedAnswer: string | null;
+  goldAnswer: string;
+  outcome: ItemOutcome;
+  isAbstention: boolean;
+  gradingNotes: string;
+}
+
+export interface CountryQuizGradeReport {
+  quiz: CountryQuizRecord;
+  breakdown: ScoreBreakdown;
+  categoryScores: CategoryScoreSummary[];
+  evidenceTierScores: EvidenceTierSummary[];
+  itemResults: CountryQuizItemGrade[];
+  parsedCount: number;
+  missingCount: number;
+  gradedAt: string;
+}

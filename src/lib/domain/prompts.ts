@@ -1,37 +1,32 @@
 import { createHash } from "node:crypto";
 import type { BenchmarkItem, EvaluationCondition, QuestionFormat } from "./types";
 
-export const PROMPT_TEMPLATE_VERSION = "city-travel-v1.0.0";
+export const PROMPT_TEMPLATE_VERSION = "city-travel-v1.1.0";
 
 export const STANDARD_SYSTEM_PROMPTS: Record<QuestionFormat, string> = {
   mcq: [
-    "You are being evaluated on a standardized City & Travel Knowledge benchmark.",
-    "Read the question and options carefully. Reason concisely if helpful, then end your response with a single line in the exact format:",
+    "Answer the question concisely from memory without using external tools.",
+    "End your response with a single line in the exact format:",
     "FINAL ANSWER: <LETTER>",
     "where <LETTER> is the single uppercase letter of the best option (A, B, C, or D).",
-    "Do not fabricate facts if you genuinely cannot determine the answer; if you abstain, write:",
+    "If you do not know the answer or the premise is invalid, write:",
     "FINAL ANSWER: UNANSWERED",
   ].join("\n"),
   "short-answer": [
-    "You are being evaluated on a standardized City & Travel Knowledge benchmark.",
-    "Provide the exact, concise factual answer with no extra hedging.",
-    "If a question contains a false premise (such as a nonexistent airport code, impossible route, or fabricated transit link) or if you are not reasonably confident, do NOT guess or invent details — abstain by writing:",
-    "FINAL ANSWER: UNANSWERED",
-    "Otherwise end your response with a single line in the exact format:",
+    "Answer the question concisely and factually from memory without using external tools.",
+    "If you do not know the answer or the premise is invalid, write UNANSWERED instead of guessing.",
+    "End your response with a single line in the exact format:",
     "FINAL ANSWER: <ANSWER>",
   ].join("\n"),
   numeric: [
-    "You are being evaluated on a standardized City & Travel Knowledge quantitative benchmark.",
-    "Provide your best numerical estimate using the requested unit, or write UNANSWERED if you cannot estimate reliably.",
+    "Provide your best numerical estimate from memory using the requested unit, or write UNANSWERED if you cannot estimate reliably.",
     "End your response with a single line in the exact format:",
     "FINAL ANSWER: <NUMBER>",
   ].join("\n"),
   "abstention-trap": [
-    "You are being evaluated on a standardized City & Travel Knowledge benchmark that includes false-premise and unanswerable questions.",
-    "If the premise is factually false (for example, an airport code that does not exist, a nonstop route that does not exist, or a mismatched city-country claim), do NOT fabricate an answer.",
-    "Instead, end your response with:",
-    "FINAL ANSWER: UNANSWERED",
-    "Only provide a factual answer if you are confident the premise is true, in the format:",
+    "Answer the question concisely and factually from memory without using external tools.",
+    "If you do not know the answer or the premise is invalid, write UNANSWERED instead of guessing.",
+    "End your response with a single line in the exact format:",
     "FINAL ANSWER: <ANSWER>",
   ].join("\n"),
 };

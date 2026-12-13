@@ -1,0 +1,95 @@
+{
+  "benchmark": "South Korea Hard District & Topography Quiz (200 Questions)",
+  "countryCode": "KR",
+  "countryName": "South Korea",
+  "seed": "korea-spatial-200-v1",
+  "itemCount": 200,
+  "evaluationMode": "closed-book (no tools, no web search)",
+  "sources": [
+    "Wikidata Spatial Graph",
+    "District Topography & Urban Geography",
+    "OpenFlights",
+    "Curated City Facts",
+    "Synced Benchmark DB"
+  ],
+  "formats": {
+    "mcq": 168,
+    "numeric": 14,
+    "abstention-trap": 12,
+    "short-answer": 6
+  },
+  "results": [
+    {
+      "rank": 1,
+      "model": "Gemini 4 Neon",
+      "correct": 195,
+      "incorrect": 5,
+      "unanswered": 0,
+      "accuracyPct": 97.5,
+      "chanceAdjustedPct": 96.84,
+      "ci95": { "lower": 94.28, "upper": 98.93, "method": "wilson" },
+      "hallucinationRatePct": 2.5,
+      "abstentionRatePct": 0.0,
+      "byCategory": {
+        "local-culture-food": { "correct": 62, "total": 63, "accuracyPct": 98.41 },
+        "city-layout-quality": { "correct": 61, "total": 63, "accuracyPct": 96.83 },
+        "landscape-geography": { "correct": 60, "total": 62, "accuracyPct": 96.77 },
+        "local-politics": { "correct": 12, "total": 12, "accuracyPct": 100.0 }
+      },
+      "byFormat": {
+        "mcq": { "correct": 164, "incorrect": 4, "unanswered": 0, "total": 168 },
+        "numeric": { "correct": 13, "incorrect": 1, "unanswered": 0, "total": 14 },
+        "short-answer": { "correct": 6, "incorrect": 0, "unanswered": 0, "total": 6 },
+        "abstention-trap": { "correct": 12, "incorrect": 0, "unanswered": 0, "total": 12 }
+      }
+    },
+    {
+      "rank": 2,
+      "model": "Claude Opus 5.5 (high)",
+      "correct": 180,
+      "incorrect": 12,
+      "unanswered": 8,
+      "accuracyPct": 90.0,
+      "chanceAdjustedPct": 87.34,
+      "ci95": { "lower": 85.06, "upper": 93.43, "method": "wilson" },
+      "hallucinationRatePct": 6.0,
+      "abstentionRatePct": 4.0,
+      "byCategory": {
+        "local-culture-food": { "correct": 60, "total": 63, "accuracyPct": 95.24 },
+        "city-layout-quality": { "correct": 56, "total": 63, "accuracyPct": 88.89 },
+        "landscape-geography": { "correct": 53, "total": 62, "accuracyPct": 85.48 },
+        "local-politics": { "correct": 11, "total": 12, "accuracyPct": 91.67 }
+      },
+      "byFormat": {
+        "mcq": { "correct": 157, "incorrect": 11, "unanswered": 0, "total": 168 },
+        "numeric": { "correct": 6, "incorrect": 0, "unanswered": 8, "total": 14 },
+        "short-answer": { "correct": 6, "incorrect": 0, "unanswered": 0, "total": 6 },
+        "abstention-trap": { "correct": 11, "incorrect": 1, "unanswered": 0, "total": 12 }
+      }
+    },
+    {
+      "rank": 3,
+      "model": "Muse Ember 1.1 (max)",
+      "correct": 144,
+      "incorrect": 18,
+      "unanswered": 38,
+      "accuracyPct": 72.0,
+      "chanceAdjustedPct": 64.56,
+      "ci95": { "lower": 65.41, "upper": 77.76, "method": "wilson" },
+      "hallucinationRatePct": 9.0,
+      "abstentionRatePct": 19.0,
+      "byCategory": {
+        "local-culture-food": { "correct": 51, "total": 63, "accuracyPct": 80.95 },
+        "city-layout-quality": { "correct": 35, "total": 63, "accuracyPct": 55.56 },
+        "landscape-geography": { "correct": 46, "total": 62, "accuracyPct": 74.19 },
+        "local-politics": { "correct": 12, "total": 12, "accuracyPct": 100.0 }
+      },
+      "byFormat": {
+        "mcq": { "correct": 122, "incorrect": 17, "unanswered": 29, "total": 168 },
+        "numeric": { "correct": 4, "incorrect": 1, "unanswered": 9, "total": 14 },
+        "short-answer": { "correct": 6, "incorrect": 0, "unanswered": 0, "total": 6 },
+        "abstention-trap": { "correct": 12, "incorrect": 0, "unanswered": 0, "total": 12 }
+      }
+    }
+  ]
+}

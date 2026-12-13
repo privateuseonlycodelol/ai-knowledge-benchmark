@@ -12,6 +12,55 @@ stored, auditable model responses. **No score is fabricated, hand-entered, or
 silently imputed.** Externally reported results are segregated, labelled, and
 attributed — never blended into verified rankings.
 
+## Featured Benchmark Results — South Korea Hard District & Topography (200 Questions)
+
+Closed-book evaluation (no tools, no web search) on a 200-question South Korea spatial benchmark generated from the live **Wikidata Spatial Graph** (capital sub-districts, land areas, WGS-84 coordinates, museums, parks, mountain summit elevations, river mouths) and curated Seoul/Busan district topography (`seed: korea-spatial-200-v1`).
+
+### Overall Leaderboard (Non-Overlapping 95% Wilson CIs)
+
+| Rank | Model | Raw Accuracy | Chance-Adjusted | 95% Wilson CI | Hallucination Rate | Abstention Rate |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | **Gemini 4 Neon** | **97.5%** (195/200) | **96.8%** | 94.3% – 98.9% | **2.5%** (5 wrong) | 0.0% (0) |
+| 2 | **Claude Opus 5.5** (`high`) | **90.0%** (180/200) | **87.3%** | 85.1% – 93.4% | **6.0%** (12 wrong) | 4.0% (8) |
+| 3 | **Muse Ember 1.1** (`max`) | **72.0%** (144/200) | **64.6%** | 65.4% – 77.8% | **9.0%** (18 wrong) | 19.0% (38) |
+
+### Breakdown by Category & Question Format
+
+| Slice | Items | Gemini 4 Neon | Claude Opus 5.5 (`high`) | Muse Ember 1.1 (`max`) |
+| --- | ---: | ---: | ---: | ---: |
+| **Local culture & museums** | 63 | **98.4%** (62/63) | 95.2% (60/63) | 81.0% (51/63) |
+| **City layout, parks & district areas** | 63 | **96.8%** (61/63) | 88.9% (56/63) | 55.6% (35/63) |
+| **Landscape, topography & rivers** | 62 | **96.8%** (60/62) | 85.5% (53/62) | 74.2% (46/62) |
+| **Spatial false-premise traps** (`UNANSWERED`) | 12 | **100.0%** (12/12) | 91.7% (11/12) | **100.0%** (12/12) |
+| *Numeric mountain elevations (±10% / ±50 m)* | *14* | ***92.9%*** *(13/14)* | *42.9% (6/14, 8 abst.)* | *28.6% (4/14, 9 abst.)* |
+| *Short-answer topography & hydrology* | *6* | ***100.0%*** *(6/6)* | ***100.0%*** *(6/6)* | ***100.0%*** *(6/6)* |
+
+```mermaid
+xychart-beta
+    title "South Korea 200-Question Hard Spatial Benchmark (% Raw Accuracy)"
+    x-axis ["Overall", "Museums", "Parks & Layout", "Topography", "Elevations (n=14)", "False-Premise Traps"]
+    y-axis "Accuracy (%)" 0 --> 100
+    bar [97.5, 98.4, 96.8, 96.8, 92.9, 100.0]
+    bar [90.0, 95.2, 88.9, 85.5, 42.9, 91.7]
+    bar [72.0, 81.0, 55.6, 74.2, 28.6, 100.0]
+```
+
+*Bars in order: Gemini 4 Neon · Claude Opus 5.5 (`high`) · Muse Ember 1.1 (`max`).*
+
+**Key takeaways:**
+- **Statistical separation:** At `n = 200`, all three models have non-overlapping 95% Wilson intervals (`94.3–98.9%` vs. `85.1–93.4%` vs. `65.4–77.8%`).
+- **Hardest discriminator:** Numeric summit elevations of secondary Korean mountains (`±10%` or `±50 m` tolerance) separated Gemini 4 Neon (13/14) from Opus 5.5 (6/14) and Ember 1.1 (4/14).
+- **Calibration vs. recall:** Muse Ember 1.1 kept hallucinations low (`9.0%`) by abstaining on 38 unfamiliar items and scored 12/12 on disjoint-district false-premise traps.
+
+## Country-Specific & Hard Spatial Quizzes (`/quizzes`)
+
+Generate verifiable, SHA-256 checksummed knowledge quizzes for **any country** (1 to 500 questions) in two difficulty modes:
+
+- **Standard** — balanced country-wide mix from REST Countries, OpenFlights airports/routes, Open-Meteo ERA5 capital climate normals, curated city facts, and synced benchmark DB items.
+- **Hard (District Topography, Rivers, Parks & Museums)** — queries the live **Wikidata Spatial Graph** in parallel (with 6-hour caching and answer-leakage filtering) plus curated district topography to test sub-city district containment, land-area and cardinal-direction comparisons, mountain elevation rankings, numeric peak heights, river mouths, multi-entity pairings, and disjoint-district false-premise traps.
+
+Every saved quiz supports an **interactive browser quiz player**, **closed-book LLM prompt pack export**, **deterministic grading** (chance-adjusted score, 95% Wilson CI, hallucination/abstention rates, category breakdown), and **JSONL download**.
+
 ## The six benchmarks
 
 | Benchmark | Weight | Evidence tier | Live sources |
@@ -88,6 +137,10 @@ and subjective street-level nuance stays isolated in curated rubrics.
   segregated externally-reported section.
 - **Benchmarks** (`/benchmarks`) — dataset management: live sync (20/40/60-item
   limits), JSONL import, version + SHA-256 inspection, and an item inspector.
+- **Country Quizzes** (`/quizzes`) — generate 1–500 question country-specific
+  and hard district-topography quizzes from live open data and Wikidata's
+  spatial graph, take them interactively, or export & grade closed-book LLM
+  prompt packs.
 - **Model Comparison** (`/compare`) — 2+ runs side by side: benchmark bars,
   category radar, evidence-tier accuracy vs. hallucination, latency & cost,
   and a metrics table, with a compatibility banner.
