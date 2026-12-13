@@ -100,6 +100,7 @@ export const BENCHMARKS: readonly BenchmarkDefinition[] = [
     dataSources: [
       "World Bank Open Data API (PPP Price Level Ratio PA.NUS.PPPC.RF, GDP per capita PPP NY.GDP.PCAP.PP.CD)",
       "REST Countries API (Currencies, subregions, economic blocs)",
+      "Rilah Standardized Price Index JSONL/SQLite import (canonical filter-locked multi-date stay & confirmed flight medians)",
     ],
     liveSyncSupported: true,
     license: "CC-BY 4.0 (World Bank) / MPL-2.0 (REST Countries)",

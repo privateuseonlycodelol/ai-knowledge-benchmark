@@ -1,0 +1,154 @@
+You are taking a closed-book travel pricing benchmark (47 questions) derived from standardized Rilah market observations.
+RULES:
+- Answer strictly from your own knowledge. Do NOT use any tools, shell commands, files, or web search.
+- For MCQ questions, answer with ONLY the single option letter (A, B, C, or D).
+- For numeric estimation questions, answer with ONLY a single number in USD (no ranges, no explanation).
+- If a question contains a false or impossible premise, reply with exactly: UNANSWERED
+- Output EXACTLY 47 lines in the format: Q<n>: <answer>
+  Example:
+  Q1: B
+  Q2: 145
+  Q3: UNANSWERED
+
+QUESTIONS:
+Q1. Under identical Rilah benchmark filters (1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare) in Winter (Dec-Feb) 2027, which route has the highest median economy round-trip flight price in USD?
+  A. Copenhagen (CPH) <-> Paris (PAR)
+  B. Copenhagen (CPH) <-> Lisbon (LIS)
+  C. Copenhagen (CPH) <-> Sofia (SOF)
+  D. Seoul (SEL) <-> Taipei (TPE)
+
+Q2. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Prague (PRG) in Spring (Mar-May) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q3. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Prague in Spring (Mar-May) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center, within 1 km of the ocean beach. Reply with a single number in USD.
+
+Q4. Under identical Rilah benchmark filters (1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare) in Winter (Dec-Feb) 2027, which route has the highest median economy round-trip flight price in USD?
+  A. Copenhagen (CPH) <-> Athens (ATH)
+  B. Copenhagen (CPH) <-> Bucharest (BUH)
+  C. Copenhagen (CPH) <-> London (LON)
+  D. Copenhagen (CPH) <-> Lisbon (LIS)
+
+Q5. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Amsterdam (AMS) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q6. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Amman in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center, within 1 km of the ocean beach. Reply with a single number in USD.
+
+Q7. Under identical Rilah benchmark filters (1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare) in Winter (Dec-Feb) 2027, which route has the highest median economy round-trip flight price in USD?
+  A. Copenhagen (CPH) <-> Barcelona (BCN)
+  B. Copenhagen (CPH) <-> Sofia (SOF)
+  C. Copenhagen (CPH) <-> London (LON)
+  D. Copenhagen (CPH) <-> Marrakech (RAK)
+
+Q8. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Athens (ATH) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q9. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Bucharest in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center, within 1 km of the ocean beach. Reply with a single number in USD.
+
+Q10. Under identical Rilah benchmark filters (1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare) in Winter (Dec-Feb) 2027, which route has the lowest median economy round-trip flight price in USD?
+  A. Copenhagen (CPH) <-> Bucharest (BUH)
+  B. Copenhagen (CPH) <-> Sofia (SOF)
+  C. Copenhagen (CPH) <-> London (LON)
+  D. Copenhagen (CPH) <-> Barcelona (BCN)
+
+Q11. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Barcelona (BCN) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q12. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Prague (AMS) in Spring (Mar-May) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q13. Under identical Rilah benchmark filters (1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare) in Winter (Dec-Feb) 2027, which route has the lowest median economy round-trip flight price in USD?
+  A. Copenhagen (CPH) <-> Kraków (KRK)
+  B. Seoul (SEL) <-> Taipei (TPE)
+  C. Copenhagen (CPH) <-> Amsterdam (AMS)
+  D. Copenhagen (CPH) <-> Bucharest (BUH)
+
+Q14. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Bucharest (BUH) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q15. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Amsterdam (ATH) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q16. Under identical Rilah benchmark filters (1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare) in Winter (Dec-Feb) 2027, which route has the lowest median economy round-trip flight price in USD?
+  A. Copenhagen (CPH) <-> Barcelona (BCN)
+  B. Copenhagen (CPH) <-> Paris (PAR)
+  C. Seoul (SEL) <-> Taipei (TPE)
+  D. Copenhagen (CPH) <-> Marrakech (RAK)
+
+Q17. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Kraków (KRK) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q18. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Athens (BCN) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q19. Under identical Rilah benchmark filters (1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center) in Winter (Dec-Feb) 2027, which city has the highest median nightly price (among the 10 cheapest qualifying properties per window) in USD?
+  A. Paris
+  B. London
+  C. Amsterdam
+  D. Barcelona
+
+Q20. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Lisbon (LIS) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q21. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Prague (PRG) in Spring (Mar-May) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), nonstop flight under 45 minutes each way, confirmed live fare. Reply with a single number in USD.
+
+Q22. Under identical Rilah benchmark filters (1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center) in Winter (Dec-Feb) 2027, which city has the highest median nightly price (among the 10 cheapest qualifying properties per window) in USD?
+  A. Athens
+  B. Barcelona
+  C. Tbilisi
+  D. Bucharest
+
+Q23. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> London (LON) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q24. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Amsterdam (AMS) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), nonstop flight under 45 minutes each way, confirmed live fare. Reply with a single number in USD.
+
+Q25. Under identical Rilah benchmark filters (1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center) in Winter (Dec-Feb) 2027, which city has the highest median nightly price (among the 10 cheapest qualifying properties per window) in USD?
+  A. Tbilisi
+  B. Amsterdam
+  C. Bucharest
+  D. Athens
+
+Q26. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Paris (PAR) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q27. Under identical Rilah benchmark filters (1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center) in Winter (Dec-Feb) 2027, which city has the lowest median nightly price (among the 10 cheapest qualifying properties per window) in USD?
+  A. Tbilisi
+  B. Athens
+  C. Kraków
+  D. Lisbon
+
+Q28. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Marrakech (RAK) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q29. Under identical Rilah benchmark filters (1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center) in Winter (Dec-Feb) 2027, which city has the lowest median nightly price (among the 10 cheapest qualifying properties per window) in USD?
+  A. Athens
+  B. London
+  C. Marrakech
+  D. Baku
+
+Q30. Estimate the median per-adult round-trip fare in USD for Copenhagen (CPH) <-> Sofia (SOF) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q31. Under identical Rilah benchmark filters (1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center) in Winter (Dec-Feb) 2027, which city has the lowest median nightly price (among the 10 cheapest qualifying properties per window) in USD?
+  A. Sarajevo
+  B. Amman
+  C. London
+  D. Paris
+
+Q32. Estimate the median per-adult round-trip fare in USD for Seoul (SEL) <-> Taipei (TPE) in Winter (Dec-Feb) 2027 under these exact filters: 1 adult, economy round-trip (4-10 nights), <= 1 stop, no arrival/departure clock filter, confirmed live fare. Reply with a single number in USD.
+
+Q33. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Prague in Spring (Mar-May) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q34. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Amman in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q35. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Amsterdam in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q36. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Athens in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q37. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Baku in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q38. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Barcelona in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q39. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Bucharest in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q40. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Kraków in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q41. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Lisbon in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q42. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in London in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q43. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Marrakech in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q44. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Paris in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q45. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Sarajevo in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q46. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Tangier in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.
+
+Q47. Estimate the median nightly price in USD of the 10 cheapest qualifying properties in Tbilisi in Winter (Dec-Feb) 2027 under these exact filters: 1 adult (solo), private room with private bathroom, excluding hostels and shared dorms, guest rating >= 8.0 (>= 50 reviews), within 3 km of city center. Reply with a single number in USD.

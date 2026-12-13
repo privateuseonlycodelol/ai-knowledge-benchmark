@@ -57,6 +57,36 @@ xychart-beta
 - **Calibration gap:** On the 22 numeric mountain elevation questions, both **Gemini 4 Neon** (19/22, 3 abstentions) and **Claude Opus 5.5** (12/22, 10 abstentions) had **0 hallucinations**, whereas **Muse Ember 1.1** guessed on every peak (10/22 right, 12 wrong — driving its 19.0% overall hallucination rate).
 - **Closed-book scope:** This run measures parametric geographic recall and abstention calibration without web search or map tools — not tool-augmented travel planning. Small sub-slices (`n=11–22`) have wider variance than the `n=200` aggregate and `n=75–96` primary spatial categories.
 
+## Featured Benchmark Results — Rilah Live Travel Pricing v2 (47 Questions, 16 Runs)
+
+Closed-book evaluation (no tools, no web search) derived from **real live Rilah production captures** (`50` live trips, `23,859` raw captures → `12,432` qualifying solo private-room stays + `179` confirmed, unfiltered-clock round-trip flights) under locked canonical filter profiles (`rilah-stay-solo-std-v1` and `rilah-flight-std-v1`, SHA-256 `47594b4eeb42124e...`). Includes `12` large-margin (`≥ 1.6×`, non-overlapping IQR) 4-way relative MCQs, `27` numeric median estimates (`max(±35%, $15/$25)` tolerance), and `8` syntactically identical false-premise traps (landlocked ocean-beach filters, mismatched city/IATA codes, and `<45 min` nonstop flights).
+
+All 47 exact questions, gold answers, tolerances, and verbatim raw model outputs are committed in the repo:
+- Questions & gold key: [`benchmarks/rilah-live-prices-v2/questions.jsonl`](benchmarks/rilah-live-prices-v2/questions.jsonl)
+- Machine-readable graded report: [`benchmarks/rilah-live-prices-v2.json`](benchmarks/rilah-live-prices-v2.json)
+- Raw model outputs (16 runs): [`benchmarks/rilah-live-prices-v2/responses/`](benchmarks/rilah-live-prices-v2/responses/)
+
+### Leaderboard (16 Runs across 7 Models)
+
+| Rank | Model (`effort`) | Accuracy | 95% Wilson CI | Flight MCQ (6) | Stay MCQ (6) | Flights (12) | Stays (15) | Traps (8) | Median APE |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | **Gemini 4 Neon** (`high`) | **87.2%** (41/47) | 74.8% – 94.0% | **6/6** | **5/6** | **11/12** | **11/15** | 8/8 | **17.9%** |
+| 2 | **Gemini 4 Neon** (`medium`) | **85.1%** (40/47) | 72.3% – 92.6% | **6/6** | **5/6** | 10/12 | **11/15** | 8/8 | 20.3% |
+| 3 | **Gemini 4 Neon** (`low`) | **83.0%** (39/47) | 69.9% – 91.1% | 5/6 | **5/6** | 10/12 | **11/15** | 8/8 | **17.9%** |
+| 4 | **Claude Sonnet 5.5** (`high`) | **80.9%** (38/47) | 67.5% – 89.6% | 5/6 | 4/6 | 10/12 | **11/15** | 8/8 | 21.4% |
+| 5 | **Gemini 4 Hydrogen** (`low`) | **78.7%** (37/47) | 65.1% – 88.0% | 5/6 | **5/6** | 9/12 | 10/15 | 8/8 | 26.3% |
+| 6 | **Gemini 4 Hydrogen** (`high`) | **72.3%** (34/47) | 58.2% – 83.1% | 4/6 | 4/6 | 8/12 | 10/15 | 8/8 | 20.8% |
+| 7 | **Muse Wonder 1.0** (`medium`) | **70.2%** (33/47) | 56.0% – 81.4% | 4/6 | 4/6 | 8/12 | 9/15 | 8/8 | 30.8% |
+| 8 | **Muse Wonder 1.0** (`xhigh`) | **68.1%** (32/47) | 53.8% – 79.6% | 4/6 | 4/6 | 5/12 | **11/15** | 8/8 | 30.0% |
+| 9 | **Claude Opus 5.5** (`high` r1) | **68.1%** (32/47) | 53.8% – 79.6% | 5/6 | 3/6 | 6/12 | 10/15 | 8/8 | 34.4% |
+| 10 | **Muse Wonder 1.0** (`high`) | **68.1%** (32/47) | 53.8% – 79.6% | 5/6 | 4/6 | 7/12 | 8/15 | 8/8 | 34.6% |
+| 11 | **Muse Ember 1.1** (`max`) | **66.0%** (31/47) | 51.7% – 77.8% | 2/6 | **5/6** | 7/12 | 9/15 | 8/8 | 33.0% |
+| 12 | **Claude Opus 5.5** (`medium`) | **66.0%** (31/47) | 51.7% – 77.8% | 5/6 | 4/6 | 4/12 | 10/15 | 8/8 | 35.7% |
+| 13 | **Claude Opus 5.5** (`low`) | **66.0%** (31/47) | 51.7% – 77.8% | 5/6 | 4/6 | 5/12 | 9/15 | 8/8 | 40.0% |
+| 14 | **Claude Opus 5.5** (`high` r2) | **63.8%** (30/47) | 49.5% – 76.0% | 4/6 | 3/6 | 5/12 | 10/15 | 8/8 | 30.0% |
+| 15 | **Muse Wonder 1.0** (`max`) | **63.8%** (30/47) | 49.5% – 76.0% | 3/6 | 4/6 | 5/12 | 10/15 | 8/8 | 43.5% |
+| 16 | **Claude Haiku 5.5** (`max`) | **61.7%** (29/47) | 47.4% – 74.2% | 3/6 | 4/6 | 3/12 | **11/15** | 8/8 | 40.0% |
+
 ## Country-Specific & Hard Spatial Quizzes (`/quizzes`)
 
 Generate verifiable, SHA-256 checksummed knowledge quizzes for **any country** (1 to 500 questions) in two difficulty modes:
