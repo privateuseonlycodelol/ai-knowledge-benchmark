@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   Badge,
@@ -750,6 +751,86 @@ export default function MethodologyPage() {
           {BENCHMARKS.map((benchmark) => (
             <BenchmarkDetailCard key={benchmark.slug} benchmark={benchmark} />
           ))}
+        </div>
+      </Section>
+
+      <Section
+        id="v2-upgrade"
+        eyebrow="AtlasEval v2 Architecture"
+        title="Decision-theoretic urban evaluation beyond map trivia"
+        description="To break v1's 97–100% frontier saturation on encyclopedic Seoul trivia, AtlasEval v2 upgrades the benchmark to 600 stateless items across 60 stratified administrative dongs (all 25 gu), five non-saturating task families (A–E), a 4-gate automated hygiene pipeline, and cluster-aware statistical inference."
+      >
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Five Non-Saturating Task Families (A–E)</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                <li>
+                  <strong>A · Constrained Pareto Ranking:</strong> hard constraints (all-in rent
+                  including <em>gwallibi</em>, headway-adjusted 08:30 commute, DEM slope, flood
+                  trace, Owl N-bus, short-term stay) scored with HCVR@5, Top-1 Utility Regret,
+                  ε-Pareto Regret, NDCG@5, Popularity Lift, Fair-0.8, and P = 3 table shuffles.
+                </li>
+                <li>
+                  <strong>B · Counterfactual &amp; Fairness Flips:</strong> stateless minimal pairs
+                  testing single-constraint Directional Flip Fidelity (DFF) and zero-displacement
+                  fairness invariance (Δrank = 0).
+                </li>
+                <li>
+                  <strong>C · Numeric + 90% Prediction Intervals:</strong> continuous point and
+                  interval estimates scored with MdAPE, 90% coverage, and strictly proper
+                  scale-invariant Mean Log Interval Score (MLIS).
+                </li>
+                <li>
+                  <strong>D · Short-Answer &amp; 8–10 Option Near-Misses:</strong> 80% deterministic
+                  short-answer rules and 20% 8–10 option same-tier near-miss MCQs.
+                </li>
+                <li>
+                  <strong>E · 1:1 Matched False-Premise Twins:</strong> syntactically matched stealth
+                  traps and true twins scored with Gullibility Rate, False Abstention Rate, Brier
+                  Score, and Excess AURC (E-AURC).
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>4-Gate CI Hygiene &amp; Cluster-Aware Statistics</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                <li>
+                  <strong>4-Gate CI Pipeline:</strong> stateless single-item glossary check,
+                  cross-item entity-leakage linter (0 leaks across 179,700 pairs), 5-fold CV TF-IDF
+                  shortcut probe on traps vs. twins (ROC-AUC ≤ 0.55; Seoul v2 = 0.500), and Canary
+                  GUID + SHA-256 checksums with 60/40 Public-Dev / Private-Holdout splits.
+                </li>
+                <li>
+                  <strong>Statistical Rigor:</strong> 60-dong Cluster-Paired BCa Bootstrap CIs,
+                  Exact McNemar + Holm–Bonferroni correction, Wilcoxon signed-rank tests, unbiased{" "}
+                  <span className="font-mono text-xs">pass^k</span> vs.{" "}
+                  <span className="font-mono text-xs">pass@k</span>, and SNR diagnostics.
+                </li>
+                <li>
+                  <strong>License Partition &amp; Croissant 1.1 RAI:</strong> ODbL-derived OSM
+                  features are isolated under <span className="font-mono text-xs">osm_odbl/</span>{" "}
+                  separate from permissive municipal feeds, paired with Croissant 1.1 + Responsible
+                  AI JSON-LD metadata.
+                </li>
+              </ul>
+              <div>
+                <Link
+                  href="/v2"
+                  className="inline-flex items-center rounded-lg bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+                >
+                  Open AtlasEval v2 Seoul Explorer →
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </Section>
 

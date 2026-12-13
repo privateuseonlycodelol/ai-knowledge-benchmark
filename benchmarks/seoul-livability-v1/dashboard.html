@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground); font-size: 13px; line-height: 1.45; }
+  .section { margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 10px); padding: 16px; }
+  h2 { margin: 0 0 4px 0; font-size: 15px; font-weight: 650; }
+  .desc { margin: 0 0 12px 0; font-size: 12px; color: var(--muted-foreground); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--muted-foreground); margin-bottom: 8px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 5px; vertical-align: middle; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { font-size: 11px; color: var(--muted-foreground); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sub { font-size: 10.5px; color: var(--muted-foreground); }
+  .bar-row { margin-bottom: 10px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+  .mono { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; color: var(--muted-foreground); }
+  .bar-track { height: 10px; background: var(--secondary); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+  <div class="section card">
+    <h2>Seoul Livability & Spatial Benchmark v1 (100 Questions · Matched High Effort)</h2>
+    <p class="desc">Closed-book evaluation across all 25 gu & 30 dongs (live Wikidata, Open-Meteo DEM, OSM Overpass, Seoul Metro, KNPA safety & 10 false-premise traps).</p>
+    
+    <div class="bar-row">
+      <div class="bar-label">
+        <span><strong>#1 Gemini 4 Neon (high)</strong></span>
+        <span class="mono">100.0% · Hallucination 0.0% · Traps 10/10</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:100%; background:var(--chart-1);"></div>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">
+        <span><strong>#2 Claude Opus 5.5 (high)</strong></span>
+        <span class="mono">98.0% · Hallucination 2.0% · Traps 10/10</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:98%; background:var(--chart-2);"></div>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">
+        <span><strong>#3 Muse Ember 1.1 (high)</strong></span>
+        <span class="mono">97.0% · Hallucination 2.0% · Traps 10/10</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:97%; background:var(--chart-3);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section card">
+    <h2>Your 18 Kyung Hee Candidate Areas: Lifestyle Fit vs. Commute Time</h2>
+    <p class="desc">Lifestyle Fit weights your priorities: Nature 25% · Views 20% · Community 25% · Walkability 15% · Safety 15% (measured from OSM + Open-Meteo DEM + KNPA).</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--chart-1)"></i>High student room supply</span>
+      <span><i class="dot" style="background:var(--chart-2)"></i>Medium supply</span>
+      <span><i class="dot" style="background:var(--chart-4)"></i>Low / scarce budget supply</span>
+    </div>
+    <svg viewBox="0 0 680 310" style="height: 310px;">
+      
+      <line x1="144.9" y1="22" x2="144.9" y2="268" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="144.9" y="284" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">10m</text>
+    
+      <line x1="237.8" y1="22" x2="237.8" y2="268" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="237.8" y="284" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">20m</text>
+    
+      <line x1="330.8" y1="22" x2="330.8" y2="268" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="330.8" y="284" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">30m</text>
+    
+      <line x1="423.7" y1="22" x2="423.7" y2="268" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="423.7" y="284" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">40m</text>
+    
+      <line x1="516.6" y1="22" x2="516.6" y2="268" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="516.6" y="284" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">50m</text>
+    
+      <line x1="609.5" y1="22" x2="609.5" y2="268" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="609.5" y="284" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">60m</text>
+    
+      
+      <line x1="52" y1="251.6" x2="656" y2="251.6" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="44" y="254.6" text-anchor="end" font-size="10" fill="var(--muted-foreground)">3.0</text>
+    
+      <line x1="52" y1="202.4" x2="656" y2="202.4" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="44" y="205.4" text-anchor="end" font-size="10" fill="var(--muted-foreground)">3.3</text>
+    
+      <line x1="52" y1="153.2" x2="656" y2="153.2" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="44" y="156.2" text-anchor="end" font-size="10" fill="var(--muted-foreground)">3.6</text>
+    
+      <line x1="52" y1="104.0" x2="656" y2="104.0" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="44" y="107.0" text-anchor="end" font-size="10" fill="var(--muted-foreground)">3.9</text>
+    
+      <line x1="52" y1="54.8" x2="656" y2="54.8" stroke="var(--border)" stroke-dasharray="3 3" />
+      <text x="44" y="57.8" text-anchor="end" font-size="10" fill="var(--muted-foreground)">4.2</text>
+    
+      <line x1="52" y1="22" x2="52" y2="268" stroke="var(--border)" />
+      <line x1="52" y1="268" x2="656" y2="268" stroke="var(--border)" />
+      <text x="354" y="302" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Estimated Commute to Kyung Hee / Hoegi (minutes, lower is closer)</text>
+      <text x="14" y="145" text-anchor="middle" font-size="11" fill="var(--muted-foreground)" transform="rotate(-90 14 145)">Lifestyle Fit Score (/5)</text>
+      
+      <circle cx="121.7" cy="125.3" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="129.7" y="119.3" font-size="10.5" fill="var(--foreground)" font-weight="600">Hoegi</text>
+    
+
+      <circle cx="330.8" cy="59.7" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="338.8" y="53.7" font-size="10.5" fill="var(--foreground)" font-weight="600">Jongno / Euljiro</text>
+    
+
+      <circle cx="330.8" cy="87.6" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="338.8" y="81.6" font-size="10.5" fill="var(--foreground)" font-weight="600">Samseon / Seongbuk</text>
+    
+
+      <circle cx="423.7" cy="51.5" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="431.7" y="45.5" font-size="10.5" fill="var(--foreground)" font-weight="600">Seochon</text>
+    
+
+      <circle cx="284.3" cy="115.5" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="292.3" y="109.5" font-size="10.5" fill="var(--foreground)" font-weight="600">Changsin</text>
+    
+
+      <circle cx="330.8" cy="108.9" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="326.8" y="98.9" font-size="10.5" fill="var(--foreground)" font-weight="600">Hyehwa</text>
+    
+
+      <circle cx="168.2" cy="179.4" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="176.2" y="183.4" font-size="10.5" fill="var(--foreground)" font-weight="400">Imun</text>
+    
+
+      <circle cx="377.2" cy="95.8" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="385.2" y="107.8" font-size="10.5" fill="var(--foreground)" font-weight="400">Wonseo / Bukchon</text>
+    
+
+      <circle cx="423.7" cy="79.4" r="6" fill="var(--chart-2)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="431.7" y="83.4" font-size="10.5" fill="var(--foreground)" font-weight="400">Jangchung</text>
+    
+
+      <circle cx="191.4" cy="192.6" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="199.4" y="204.6" font-size="10.5" fill="var(--foreground)" font-weight="400">Jegi</text>
+    
+
+      <circle cx="330.8" cy="151.6" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="338.8" y="155.6" font-size="10.5" fill="var(--foreground)" font-weight="400">Anam</text>
+    
+
+      <circle cx="330.8" cy="179.4" r="6" fill="var(--chart-2)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="338.8" y="183.4" font-size="10.5" fill="var(--foreground)" font-weight="400">Seongsu</text>
+    
+
+      <circle cx="377.2" cy="168.0" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="385.2" y="172.0" font-size="10.5" fill="var(--foreground)" font-weight="400">Hwayang</text>
+    
+
+      <circle cx="516.6" cy="127.0" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="460.6" y="119.0" font-size="10.5" fill="var(--foreground)" font-weight="400">Yeonhui</text>
+    
+
+      <circle cx="400.5" cy="179.4" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="408.5" y="191.4" font-size="10.5" fill="var(--foreground)" font-weight="400">Hannam</text>
+    
+
+      <circle cx="423.7" cy="174.5" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="431.7" y="168.5" font-size="10.5" fill="var(--foreground)" font-weight="400">Huam / HBC</text>
+    
+
+      <circle cx="493.4" cy="158.1" r="6" fill="var(--chart-1)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="429.4" y="148.1" font-size="10.5" fill="var(--foreground)" font-weight="400">Yeonnam</text>
+    
+
+      <circle cx="586.3" cy="212.2" r="6" fill="var(--chart-4)" fill-opacity="0.88" stroke="var(--background)" stroke-width="1.5" />
+      <text x="528.3" y="204.2" font-size="10.5" fill="var(--foreground)" font-weight="400">Buam</text>
+    
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>Top 10 Candidate Areas Ranked for Your Priorities (75% Lifestyle + 25% Commute)</h2>
+    <p class="desc">Relief = 1 km DEM max-min slope (higher = hillier). OSM column = Parks (1 km) / Viewpoints & Peaks (1.5 km) / Cafés (800 m).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Neighbourhood</th>
+            <th class="num">Balanced</th>
+            <th class="num">Lifestyle</th>
+            <th class="num">Nat</th>
+            <th class="num">Views</th>
+            <th class="num">Comm</th>
+            <th class="num">Safe</th>
+            <th class="num">Commute</th>
+            <th class="num">Relief</th>
+            <th class="num">OSM (P / V / C)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td class="num">1</td>
+      <td><strong>Hoegi-dong</strong><div class="sub">Dongdaemun-gu · guide #1</div></td>
+      <td class="num"><strong>4.05</strong></td>
+      <td class="num">3.77</td>
+      <td class="num">4.1</td>
+      <td class="num">3.0</td>
+      <td class="num">4.1</td>
+      <td class="num">4.1</td>
+      <td class="num">5–10m</td>
+      <td class="num">67m</td>
+      <td class="num">43 / 2 / 65</td>
+    </tr>
+    <tr>
+      <td class="num">2</td>
+      <td><strong>Jongno / Euljiro</strong><div class="sub">Jung-gu · guide #7</div></td>
+      <td class="num"><strong>3.97</strong></td>
+      <td class="num">4.17</td>
+      <td class="num">4.3</td>
+      <td class="num">3.9</td>
+      <td class="num">4.5</td>
+      <td class="num">3.3</td>
+      <td class="num">25–35m</td>
+      <td class="num">58m</td>
+      <td class="num">239 / 17 / 183</td>
+    </tr>
+    <tr>
+      <td class="num">3</td>
+      <td><strong>Samseon-dong / Seongbuk-dong edge</strong><div class="sub">Seongbuk-gu · guide #6</div></td>
+      <td class="num"><strong>3.84</strong></td>
+      <td class="num">4.00</td>
+      <td class="num">4.2</td>
+      <td class="num">4.0</td>
+      <td class="num">3.8</td>
+      <td class="num">4.5</td>
+      <td class="num">25–35m</td>
+      <td class="num">118m</td>
+      <td class="num">25 / 9 / 25</td>
+    </tr>
+    <tr>
+      <td class="num">4</td>
+      <td><strong>Seochon</strong><div class="sub">Jongno-gu · guide #15</div></td>
+      <td class="num"><strong>3.83</strong></td>
+      <td class="num">4.22</td>
+      <td class="num">4.5</td>
+      <td class="num">4.9</td>
+      <td class="num">4.0</td>
+      <td class="num">4.2</td>
+      <td class="num">35–45m</td>
+      <td class="num">151m</td>
+      <td class="num">125 / 38 / 98</td>
+    </tr>
+    <tr>
+      <td class="num">5</td>
+      <td><strong>Changsin-dong</strong><div class="sub">Jongno-gu · guide #11</div></td>
+      <td class="num"><strong>3.80</strong></td>
+      <td class="num">3.83</td>
+      <td class="num">3.5</td>
+      <td class="num">3.7</td>
+      <td class="num">3.8</td>
+      <td class="num">4.2</td>
+      <td class="num">20–30m</td>
+      <td class="num">64m</td>
+      <td class="num">30 / 11 / 32</td>
+    </tr>
+    <tr>
+      <td class="num">6</td>
+      <td><strong>Hyehwa-dong / Daehangno</strong><div class="sub">Jongno-gu · guide #3</div></td>
+      <td class="num"><strong>3.74</strong></td>
+      <td class="num">3.87</td>
+      <td class="num">4.0</td>
+      <td class="num">3.8</td>
+      <td class="num">4.0</td>
+      <td class="num">3.8</td>
+      <td class="num">25–35m</td>
+      <td class="num">51m</td>
+      <td class="num">29 / 18 / 59</td>
+    </tr>
+    <tr>
+      <td class="num">7</td>
+      <td><strong>Imun-dong</strong><div class="sub">Dongdaemun-gu · guide #2</div></td>
+      <td class="num"><strong>3.72</strong></td>
+      <td class="num">3.44</td>
+      <td class="num">3.4</td>
+      <td class="num">2.2</td>
+      <td class="num">3.9</td>
+      <td class="num">4.1</td>
+      <td class="num">10–15m</td>
+      <td class="num">46m</td>
+      <td class="num">22 / 1 / 39</td>
+    </tr>
+    <tr>
+      <td class="num">8</td>
+      <td><strong>Wonseo-dong / Bukchon edge</strong><div class="sub">Jongno-gu · guide #16</div></td>
+      <td class="num"><strong>3.72</strong></td>
+      <td class="num">3.95</td>
+      <td class="num">4.1</td>
+      <td class="num">3.9</td>
+      <td class="num">4.1</td>
+      <td class="num">4.2</td>
+      <td class="num">30–40m</td>
+      <td class="num">129m</td>
+      <td class="num">158 / 20 / 136</td>
+    </tr>
+    <tr>
+      <td class="num">9</td>
+      <td><strong>Jangchung-dong / Pildong</strong><div class="sub">Jung-gu · guide #9</div></td>
+      <td class="num"><strong>3.71</strong></td>
+      <td class="num">4.05</td>
+      <td class="num">4.0</td>
+      <td class="num">3.9</td>
+      <td class="num">4.0</td>
+      <td class="num">3.9</td>
+      <td class="num">35–45m</td>
+      <td class="num">72m</td>
+      <td class="num">134 / 14 / 36</td>
+    </tr>
+    <tr>
+      <td class="num">10</td>
+      <td><strong>Jegi-dong</strong><div class="sub">Dongdaemun-gu · guide #4</div></td>
+      <td class="num"><strong>3.62</strong></td>
+      <td class="num">3.36</td>
+      <td class="num">3.4</td>
+      <td class="num">2.0</td>
+      <td class="num">3.3</td>
+      <td class="num">4.3</td>
+      <td class="num">12–18m</td>
+      <td class="num">19m</td>
+      <td class="num">25 / 1 / 23</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

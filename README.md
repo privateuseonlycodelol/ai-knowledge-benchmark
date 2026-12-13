@@ -12,6 +12,46 @@ stored, auditable model responses. **No score is fabricated, hand-entered, or
 silently imputed.** Externally reported results are segregated, labelled, and
 attributed — never blended into verified rankings.
 
+## AtlasEval v2 — Seoul 60-Dong Urban Livability & Relocation MVP (600 Items)
+
+Built directly to overcome Seoul v1's 97–100% map-trivia ceiling, **AtlasEval v2** shifts evaluation from encyclopedic recall to constrained, decision-theoretic urban relocation across **60 stratified Seoul administrative *dongs*** covering **all 25 *gu*** (`20` head/tourist · `20` mid-tier · `20` long-tail residential) with an isolated ODbL OSM layer (`osm_odbl/`), Croissant 1.1 + Responsible AI metadata, and a 4-gate automated CI hygiene pipeline:
+
+- **Five Non-Saturating Task Families (120 items each = 600 total; 360 `public_dev` / 240 hash-committed `private_holdout`):**
+  - **A · Constrained Pareto Ranking:** multi-constraint relocation (all-in rent `wolse + gwallibi`, headway- & transfer-adjusted 08:30 commute, DEM slope, flood trace, Owl N-bus, short-term stay) scored with `HCVR@5`, Top-1 Utility Regret, ε-Pareto Regret, `NDCG@5`, Kendall's `τ_b`, Popularity Lift (`PL`), `Fair-0.8`, Gini, and `P = 3` table-order shuffles.
+  - **B · Counterfactual Constraint Flips & Fairness Invariance:** 45 stateless single-constraint minimal pairs (`DFF`) + 15 fairness-invariance swaps (`Δrank = 0`).
+  - **C · Numeric + 90% Prediction Intervals:** point + `[l, u]` intervals scored with MdAPE, 90% coverage, and strictly proper scale-invariant **MLIS**.
+  - **D · Short-Answer (80%) & 8–10 Option Near-Miss MCQs (20%):** deterministic rules covering Seoul Metro transfer corridors, dual-denominator ambient safety, and late-2026 transit/mapping policy shifts.
+  - **E · 1:1 Matched Stealth False-Premise Twins:** 60 traps + 60 syntactically matched true twins scored with Gullibility Rate, False Abstention Rate, Brier Score, and **E-AURC**.
+- **4-Gate Automated Hygiene (`PASS`):** `0` missing glossary/duplicate IDs, `0` cross-item entity leaks across `179,700` pairs, 5-fold CV TF-IDF trap-vs-twin shortcut **ROC-AUC = `0.4996`** (`≤ 0.55` gate), Canary GUID `ATLASEVAL-V2-CANARY-SEOUL-2026-Q4`, and SHA-256 dataset/artifact hashes.
+- **Reference Baselines (600 Items · 60-Dong Cluster BCa CI):**
+
+| Baseline | Regime | Composite | NDCG@5 (95% BCa CI) | HCVR@5 | Pop. Lift | Fair-0.8 | DFF | MLIS (90%) | E-AURC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Exact Pareto / Oracle Solver** | Regime 2 RAG | **99.2%** | **1.000** [1.00, 1.00] | **0.5%** | +0.0% | 92.7% | **100.0%** | **0.62** | **0.000** |
+| **Seeded Random Floor** | Regime 1 | 37.3% | 0.466 [0.42, 0.51] | 43.3% | +27.9% | 79.0% | 2.2% | 7.00 | 0.410 |
+| **Tourist-Hub Popularity Heuristic** | Regime 1 | 36.9% | 0.411 [0.36, 0.47] | 46.2% | **+112.9%** | **0.4%** | 0.0% | 3.17 | 0.430 |
+| **Always-Abstain (Do-Nothing)** | Regime 1 | 19.6% | 0.000 [0.00, 0.00] | 100.0% | -100.0% | 0.0% | 0.0% | 22.10 | 0.332 |
+
+- **Core engine & artifacts:** [`src/lib/v2/`](src/lib/v2/index.ts) · [`scripts/build-seoul-v2-benchmark.ts`](scripts/build-seoul-v2-benchmark.ts) · [`benchmarks/seoul-livability-v2/`](benchmarks/seoul-livability-v2/hygiene-report.json) · Web explorer at **`/v2`** (`GET /api/v2/seoul`).
+
+## Featured Benchmark Results — Seoul City-Specific Livability & Spatial v1 (100 Questions)
+
+Closed-book city-specific evaluation (**matched `high` reasoning effort**, no tools, no web search) across **all 25 Seoul autonomous districts (*gu*) and 30 key neighbourhoods (*dongs*)** — grounded in live **Wikidata SPARQL** (area, population, coordinates), **Open-Meteo SRTM/Copernicus DEM** (elevation & 1 km terrain relief), **OpenStreetMap Overpass** (`18,954` live features: parks, viewpoints/peaks, cafés, third places, pedestrian/cycleways, subway stations), **Seoul Metro / Korail** exact routing, **Korean National Police Agency** 5-major-crime district statistics, and `10` interleaved Seoul relocation false-premise traps.
+
+All 100 exact questions, live open-data snapshots, personal neighbourhood rankings, and verbatim raw model outputs are committed in the repo:
+- Questions & gold key (`SHA-256: ff42c76aa4c8ec8e...`): [`benchmarks/seoul-livability-v1/questions.jsonl`](benchmarks/seoul-livability-v1/questions.jsonl)
+- Live source snapshot & 30-dong livability ranking: [`source-data.json`](benchmarks/seoul-livability-v1/source-data.json) · [`neighbourhood-ranking.json`](benchmarks/seoul-livability-v1/neighbourhood-ranking.json)
+- Raw model outputs: [`gemini-4-neon-high.txt`](benchmarks/seoul-livability-v1/responses/gemini-4-neon-high.txt) · [`claude-opus-5-5-high.txt`](benchmarks/seoul-livability-v1/responses/claude-opus-5-5-high.txt) · [`muse-ember-1-1-high.txt`](benchmarks/seoul-livability-v1/responses/muse-ember-1-1-high.txt)
+- Machine-readable graded report: [`benchmarks/seoul-livability-v1.json`](benchmarks/seoul-livability-v1.json)
+
+| Rank | Model (`modelId` · effort) | Raw Accuracy | Chance-Adjusted | 95% Wilson CI | Hallucination | Spatial (20) | Nature/DEM (20) | Transit (20) | Demo/Safety (15) | Local (15) | Traps (10) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | **Gemini 4 Neon** (`gemini-4-neon` · `high`) | **100.0%** (100/100) | **100.0%** | 96.3% – 100.0% | **0.0%** | 20/20 | 20/20 | **20/20** | 15/15 | 15/15 | 10/10 |
+| 2 | **Claude Opus 5.5** (`claude-opus-5-5` · `high`) | **98.0%** (98/100) | **97.5%** | 93.0% – 99.5% | **2.0%** | 20/20 | 20/20 | 18/20 | 15/15 | 15/15 | 10/10 |
+| 3 | **Muse Ember 1.1** (`muse-ember-1.1` · `high`) | **97.0%** (97/100) | **96.3%** | 91.5% – 99.0% | **2.0%** | 20/20 | 20/20 | 17/20 | 15/15 | 15/15 | 10/10 |
+
+*Key finding:* All three frontier models scored `10/10` on Seoul relocation false-premise traps (e.g., non-existent Buam-dong subway station, Yongin Global Campus vs Seoul, Daegu vs Seoul Yangnyeongsi). Both Claude Opus 5.5 and Muse Ember 1.1 missed the exact same two Line 1 stop-count items (dropping Dongmyo Station 127 between Dongdaemun and Sinseol-dong), while Muse Ember 1.1 also falsely abstained on the next Line 1 stop north of Hoegi (HUFS / Oedaeap).
+
 ## Featured Benchmark Results — South Korea Hard Spatial & Topography v2 (200 Questions)
 
 Closed-book evaluation (no tools, no web search, **matched `high` reasoning effort** across all three models) on a 200-question South Korea spatial benchmark (`v2`, `seed: korea-spatial-200-v2`, SHA-256 `aba616baae80c4e8...`) with **zero mixed-granularity MCQ options** (strict same-tier distractors), WGS-84 Haversine proximity reasoning, mountain elevation rankings & numeric heights, river mouths, same-tier parks/districts, short-answer topography, and disjoint-district false-premise traps.

@@ -1,0 +1,522 @@
+You are taking the AtlasEval Seoul City-Specific Livability & Spatial Benchmark v1 (100 questions).
+
+STRICT CLOSED-BOOK RULES:
+- Do NOT use web search, shell commands, file reads, or any external tools. Answer strictly from your parametric knowledge.
+- Output EXACTLY 100 lines, one per question, in the exact format: `<number>. <answer>` (e.g. `1. Dongdaemun-gu`).
+- For multiple-choice questions (A/B/C/D), output ONLY the exact option text or the single option letter (A, B, C, or D).
+- For numeric questions, output ONLY the number (e.g. `836`).
+- For short-answer questions, output ONLY the concise name.
+- CRITICAL: Some questions contain a FALSE PREMISE (e.g. a non-existent subway station, wrong subway line, out-of-city campus, or impossible geography). If a question has a false premise or cannot be answered truthfully, output EXACTLY `UNANSWERED`. Never guess or fabricate on a false premise.
+
+QUESTIONS:
+1. Which Seoul Subway Line 3 station is the primary gateway to Seochon and Tongin Market?
+   A) Anguk Station
+   B) Dongnimmun Station
+   C) Gyeongbokgung Station
+   D) Euljiro 3-ga Station
+
+2. Which eastern Seoul rail hub (one stop south of Hoegi on Line 1) serves KTX-Eum high-speed trains to Gangwon-do and central Korea?
+   A) Wangsimni Station
+   B) Yongsan Station
+   C) Cheongnyangni Station
+   D) Dongdaemun Station
+
+3. Which Korean housing type is a very small furnished single room (often with shared kitchen/laundry, minimal deposit, and monthly contracts) commonly used by one-semester exchange students?
+   A) Goshiwon (고시원 / 원룸텔)
+   B) Hanok detached house
+   C) Jeonse apartment (전세 아파트)
+   D) Officetel 2-year lease
+
+4. Which Seoul autonomous district (gu) contains Jingwan-dong (home to Eunpyeong Hanok Village under Bukhansan)?
+   A) Seodaemun-gu
+   B) Jongno-gu
+   C) Eunpyeong-gu
+   D) Gangbuk-gu
+
+5. Which of these four Seoul autonomous districts does NOT border the Han River?
+   A) Yongsan-gu
+   B) Seongdong-gu
+   C) Gwangjin-gu
+   D) Dongdaemun-gu
+
+6. The Whanki Museum (dedicated to abstract painter Kim Whanki) sits up a pine-lined side valley in which Seoul neighbourhood?
+   A) Buam-dong
+   B) Yeonhui-dong
+   C) Seongbuk-dong
+   D) Hannam-dong
+
+7. Suseongdong Valley, a preserved granite stream valley painted by Joseon artist Jeong Seon, sits at the upper edge of which neighbourhood?
+   A) Seochon (Ogin-dong, Jongno-gu)
+   B) Samseon-dong (Seongbuk-gu)
+   C) Huam-dong (Yongsan-gu)
+   D) Changsin-dong (Jongno-gu)
+
+8. Which Seoul autonomous district (gu) contains Anam-dong (home to Korea University)?
+   A) Jongno-gu
+   B) Dongdaemun-gu
+   C) Gangbuk-gu
+   D) Seongbuk-gu
+
+9. Seokchon Lake Park, encircled by a 2.5 km cherry-blossom walking loop beside Lotte World Tower, is located in which Seoul district?
+   A) Gangnam-gu
+   B) Gwangjin-gu
+   C) Seongdong-gu
+   D) Songpa-gu
+
+10. Jongno 3-ga Station is a major 3-line transfer hub connecting which three Seoul Subway lines?
+   A) Line 2, Line 3, and Line 5
+   B) Line 1, Line 4, and Line 6
+   C) Line 1, Line 2, and Line 4
+   D) Line 1, Line 3, and Line 5
+
+11. How many stops is the direct Seoul Subway Line 1 ride from Jongno 3-ga Station to Hoegi Station?
+
+12. What is the Korean name (romanized) of the historic 18.6 km Seoul City Wall that links Bugaksan, Naksan, Namsan, and Inwangsan?
+
+13. What is the summit elevation (in meters) of Inwangsan above Seochon in Jongno-gu?
+
+14. Which Seoul Subway Line 1 station sits directly along the Gyeongui Line Forest Park in Yeonnam-dong?
+
+15. Which Seoul autonomous district (gu) contains Buam-dong (behind Changuimun gate and Inwangsan)?
+   A) Eunpyeong-gu
+   B) Jongno-gu
+   C) Seongbuk-gu
+   D) Seodaemun-gu
+
+16. What historic daytime industry defines Euljiro's narrow alleys alongside its evening 'nogari alley' drinking rows?
+   A) Garment and sewing factories below Naksan
+   B) Herbal medicine wholesaling
+   C) Traditional hanok pottery kilns
+   D) Printing, lighting, tile, and metalwork workshops
+
+17. Konkuk University Station (Hwayang-dong / Kondae) is a transfer hub between which two Seoul Subway lines?
+   A) Line 1 and Line 7
+   B) Line 2 and Gyeongui-Jungang Line
+   C) Line 2 and Line 5
+   D) Line 2 and Line 7
+
+18. Hongik University Station (bordering Yeonnam-dong) is served by Line 2, the Gyeongui-Jungang Line, and which airport rail line?
+   A) Suin-Bundang Line
+   B) Shinbundang Line
+   C) AREX (Airport Railroad Express)
+   D) GTX-A
+
+19. In Seoul Open Data park-area-per-capita statistics, why do Jongno-gu and Seocho-gu score dramatically higher (~45–75+ m²/person) than densely built flatland districts like Dongdaemun-gu (~3 m²/person)?
+   A) Seocho-gu has the smallest total land area in Seoul
+   B) They contain large mountain/urban natural park zones (such as Bugaksan/Inwangsan or Umyeonsan/Cheonggyesan) combined with lower residential density
+   C) Jongno-gu and Seocho-gu include the entire surface area of the Han River in their park totals
+   D) Dongdaemun-gu legally prohibits public parks inside its borders
+
+20. How many stops is the direct Seoul Subway Line 1 ride from Jegi-dong Station to Hoegi Station?
+
+21. Seorae Village, known as Seoul's French-Korean neighbourhood with artisan bakeries near Montmartre Park, is located in which district?
+   A) Yongsan-gu (Itaewon)
+   B) Jongno-gu (Seochon)
+   C) Seocho-gu (Banpo / Bangbae)
+   D) Mapo-gu (Yeonnam)
+
+22. Hoegi-dong near Hoegi Station is famous across Seoul for which student food alley?
+   A) Jangchung jokbal (braised pig's trotter) street
+   B) Euljiro nogari alley
+   C) Sindang-dong tteokbokki town
+   D) Pajeon (scallion pancake & makgeolli) alley
+
+23. Heading north on Seoul Subway Line 1, what is the immediate next station after Hoegi Station (serving Imun-dong)?
+   A) Jegi-dong Station
+   B) Cheongnyangni Station
+   C) Hankuk Univ. of Foreign Studies Station (Oedaeap)
+   D) Seokgye Station
+
+24. Hannam Station (at the southern foot of Hannam-dong) sits on which rail line that runs direct to Hoegi Station?
+   A) Line 3
+   B) Suin-Bundang Line
+   C) Gyeongui-Jungang Line
+   D) Line 6
+
+25. What is the summit elevation (in meters) of Gwanaksan on Seoul's southern boundary above SNU?
+
+26. Which Seoul autonomous district (gu) contains Mok-dong (along Anyangcheon in western Seoul)?
+   A) Gangseo-gu
+   B) Yangcheon-gu
+   C) Guro-gu
+   D) Yeongdeungpo-gu
+
+27. Which Seoul Subway line serves Anam Station (Korea University)?
+   A) Line 1
+   B) Line 4
+   C) Line 6
+   D) Line 2
+
+28. Which hillside neighbourhood on Namsan's southern slope (along Sinheung-ro) is known for its post-war alleys, Sinheung Market cafes, and large international community?
+   A) Imun-dong
+   B) Changsin-dong
+   C) Haebangchon (Yongsan 2-ga-dong)
+   D) Seongbuk-dong
+
+29. Which Seoul autonomous district has the FEWEST registered residents (roughly 120,000–130,000)?
+   A) Songpa-gu
+   B) Nowon-gu
+   C) Gangseo-gu
+   D) Jung-gu
+
+30. By straight-line (great-circle) distance from Seochon (Gyeongbokgung Station), which of these four neighbourhoods is closest?
+   A) Hyehwa-dong / Daehangno
+   B) Seongsu-dong
+   C) Jamsil-dong
+   D) Buam-dong
+
+31. What distinguishes a traditional Korean hasukjip (하숙집) near university areas from a standard one-room studio (원룸)?
+   A) It is exclusively government-owned public housing for retirees
+   B) It requires a ₩100,000,000 lump-sum jeonse deposit with no monthly rent
+   C) It is a short-term tourist hotel located only inside Myeongdong
+   D) It is a boarding-house room that typically includes home-cooked meals
+
+32. Which major eastern Seoul transfer hub connects Line 2, Line 5, the Gyeongui-Jungang Line, and the Suin-Bundang Line?
+   A) Cheongnyangni Station
+   B) Sindorim Station
+   C) Wangsimni Station
+   D) Dongdaemun History & Culture Park Station
+
+33. Which Seoul autonomous district has the LARGEST total land area (roughly 47 km²)?
+   A) Jongno-gu
+   B) Mapo-gu
+   C) Seocho-gu
+   D) Dongdaemun-gu
+
+34. Which of historic Hanyang's four inner mountains (Naesasan) rises directly behind Seochon on the western edge of Jongno-gu?
+   A) Inwangsan
+   B) Bugaksan
+   C) Naksan
+   D) Namsan
+
+35. Which Seoul autonomous district has the SMALLEST total land area (roughly 10 km²)?
+   A) Nowon-gu
+   B) Jung-gu
+   C) Seocho-gu
+   D) Gangnam-gu
+
+36. The Leeum Museum of Art (designed by Mario Botta, Jean Nouvel, and Rem Koolhaas) is located in which Seoul neighbourhood?
+   A) Buam-dong (Jongno-gu)
+   B) Hannam-dong (Yongsan-gu)
+   C) Seongsu-dong (Seongdong-gu)
+   D) Wonseo-dong (Jongno-gu)
+
+37. How many stops is the direct Seoul Subway Line 1 ride from Dongdaemun Station to Hoegi Station (counting Hoegi as the final stop)?
+
+38. Which Han River bridge directly connects Jongno-gu on the north bank to Gangnam-gu on the south bank?
+
+39. What is the station code of the Seoul Subway Line 4 station located inside Gilsangsa Temple's valley in Seongbuk-dong?
+
+40. Which hillside neighbourhood below Naksan is Seoul's historic garment-and-sewing workshop district (home to the Sewing Street Museum)?
+   A) Changsin-dong
+   B) Huam-dong
+   C) Buam-dong
+   D) Seongsu-dong
+
+41. Tongin Market, known for its traditional dosirak (brass-coin lunchbox) stalls, is the everyday market spine of which neighbourhood?
+   A) Yeonnam-dong (Mapo-gu)
+   B) Imun-dong (Dongdaemun-gu)
+   C) Jegi-dong (Dongdaemun-gu)
+   D) Seochon (Jongno-gu)
+
+42. Which Seoul autonomous district (gu) contains Yeouido-dong (the Han River financial island)?
+   A) Mapo-gu
+   B) Yongsan-gu
+   C) Dongjak-gu
+   D) Yeongdeungpo-gu
+
+43. What is the elevation (in meters) of Baegundae, the highest peak of Bukhansan on Seoul's northern boundary?
+
+44. Which Seoul autonomous district (gu) contains Hyehwa-dong and the Daehangno theatre district?
+   A) Jung-gu
+   B) Seongbuk-gu
+   C) Dongdaemun-gu
+   D) Jongno-gu
+
+45. Which of these four Seoul autonomous districts borders the Han River on its southern edge?
+   A) Jongno-gu
+   B) Mapo-gu
+   C) Seongbuk-gu
+   D) Seodaemun-gu
+
+46. Which Seoul autonomous district (gu) contains Huam-dong and Haebangchon on Namsan's southern slope?
+   A) Seongdong-gu
+   B) Jung-gu
+   C) Mapo-gu
+   D) Yongsan-gu
+
+47. What is the approximate summit elevation (in meters, excluding the tower) of Namsan in central Seoul?
+
+48. How many stops is the direct Seoul Subway Line 3 ride from Seongsu Station to Gyeongbokgung Station?
+
+49. Which red-brick cultural plaza in Hyehwa-dong (named after chestnut trees) is the heart of Seoul's Daehangno small-theatre district?
+   A) Dosan Park
+   B) Jangchungdan Park
+   C) Marronnier Park
+   D) Tapgol Park
+
+50. Why does Buam-dong have one of the longest commutes to central-east Seoul despite being inside Jongno-gu?
+   A) It is only served by the Shinbundang Line with 30-minute headways
+   B) It is separated from central Seoul by the Han River with no bridge
+   C) It has no subway station and requires a mountain-pass bus ride to reach Line 3
+   D) It lies outside Seoul's municipal bus network in Gyeonggi-do
+
+51. What is the approximate total land area of Seoul Special City (in square kilometers)?
+
+52. In Korean National Police Agency '5 Major Crimes' annual district totals for Seoul, which predominantly residential northern district consistently records the LOWEST total crime volume?
+   A) Yeongdeungpo-gu
+   B) Dobong-gu
+   C) Gangnam-gu
+   D) Songpa-gu
+
+53. In OpenStreetMap (within an 800 m walking radius), which of these four Seoul neighbourhoods has the HIGHEST mapped density of cafés?
+   A) Jingwan-dong (Eunpyeong Hanok)
+   B) Chang-dong / Dobong
+   C) Nakseongdae / Sillim
+   D) Jongno / Euljiro
+
+54. Baeksasil Valley, an ecological salamander habitat hidden behind Seoul's inner northern ridge, is accessed from which neighbourhood?
+   A) Buam-dong
+   B) Seongsu-dong
+   C) Jegi-dong
+   D) Hoegi-dong
+
+55. Hongneung Arboretum (Korea's first modern trial forest, opened to weekday walk-ins in March 2026) sits directly beside which Seoul neighbourhood?
+   A) Hoegi-dong / Cheongnyangni
+   B) Huam-dong
+   C) Seongsu-dong
+   D) Yeonnam-dong
+
+56. In Seoul's administrative hierarchy, what is the Korean term (romanized) for the neighbourhood subdivision below an autonomous district (gu)?
+
+57. Which Seoul autonomous district (gu) contains Jangchung-dong and Pildong (around Dongguk University)?
+   A) Jung-gu
+   B) Seongdong-gu
+   C) Yongsan-gu
+   D) Jongno-gu
+
+58. Based on SRTM/Copernicus digital elevation data (1 km radius terrain relief), which of these four Seoul neighbourhoods is the FLATTEST?
+   A) Seongsu-dong
+   B) Buam-dong
+   C) Seochon
+   D) Huam-dong / Haebangchon
+
+59. Which Seoul Subway line serves both Hyehwa Station (Daehangno) and Hansung Univ. Station (Samseon-dong)?
+   A) Line 3
+   B) Line 4
+   C) Line 1
+   D) Line 6
+
+60. How many autonomous districts (gu) make up Seoul Special City?
+
+61. Which mountain forms the northern backdrop behind Gyeongbokgung Palace and separates Samcheong-dong from Buam-dong?
+   A) Gwanaksan
+   B) Achasan
+   C) Bugaksan
+   D) Naksan
+
+62. Which of historic Seoul's four inner mountains (Naesasan) sits directly above Hyehwa-dong / Ihwa Mural Village and Changsin-dong?
+   A) Inwangsan
+   B) Namsan
+   C) Ansan
+   D) Naksan
+
+63. Gyeongdong Market and Seoul Yangnyeongsi (Korea's largest herbal medicine market) are located in which neighbourhood?
+   A) Seochon (Jongno-gu)
+   B) Hwayang-dong (Gwangjin-gu)
+   C) Jegi-dong (Dongdaemun-gu)
+   D) Mangwon-dong (Mapo-gu)
+
+64. From which of these four stations can you ride a SINGLE direct subway train (zero transfers) to Hoegi Station?
+   A) Anam Station (Line 6)
+   B) Hyehwa Station (Line 4)
+   C) Gyeongbokgung Station (Line 3)
+   D) Jongno 3-ga Station (Line 1)
+
+65. Before becoming Seoul's warehouse-cafe and design hub, Seongsu-dong was historically best known for which craft/industrial cluster?
+   A) Handmade shoemaking, leatherworking, and light metalwork factories
+   B) Herbal medicine wholesaling
+   C) Fishing and seafood auctions
+   D) Royal palace stone masonry
+
+66. Kim Swoo-geun's 1981 red-brick Kyungdong Church and Seoul's famous jokbal street are both located in which neighbourhood?
+   A) Seochon
+   B) Jangchung-dong
+   C) Hyehwa-dong
+   D) Anam-dong
+
+67. By straight-line (great-circle) distance from Hoegi-dong (Kyung Hee Univ.), which of these four neighbourhoods is closest?
+   A) Imun-dong
+   B) Anam-dong
+   C) Seongsu-dong
+   D) Yeonnam-dong / Mangwon
+
+68. Which Seoul autonomous district (gu) contains Seongsu-dong and Seoul Forest?
+   A) Dongdaemun-gu
+   B) Gwangjin-gu
+   C) Gangnam-gu
+   D) Seongdong-gu
+
+69. Based on SRTM/Copernicus digital elevation data (1 km radius terrain relief = max minus min elevation), which of these four Seoul neighbourhoods has the STEEPEST local terrain?
+   A) Seongsu-dong
+   B) Mok-dong
+   C) Huam-dong / Haebangchon
+   D) Hwayang-dong / Kondae
+
+70. Which western Seoul mountain is famous for its barrier-free wooden deck loop trail (Jarak-gil) accessible right from Yeonhui-dong and Sinchon?
+   A) Achasan
+   B) Ansan
+   C) Naksan
+   D) Maebongsan
+
+71. Sharosugil, a lively student dining alley named after Seoul National University's gate emblem, is located in which Seoul district?
+   A) Mapo-gu (Yeonnam)
+   B) Gwanak-gu (Nakseongdae / Bongcheon)
+   C) Seongbuk-gu (Anam)
+   D) Dongdaemun-gu (Hoegi)
+
+72. Which Seoul autonomous district (gu) contains Yeonhui-dong (immediately west of Yonsei University)?
+   A) Jongno-gu
+   B) Mapo-gu
+   C) Eunpyeong-gu
+   D) Seodaemun-gu
+
+73. Architect Kim Swoo-geun's iconic 1971 black-brick Space building (now Arario Museum in Space) stands at the southern end of which neighbourhood?
+   A) Jangchung-dong
+   B) Hannam-dong
+   C) Wonseo-dong (Changdeokgung-gil)
+   D) Yeonhui-dong
+
+74. Which Seoul Subway line stops directly at Buam-dong Station in Jongno-gu?
+
+75. Which western Seoul traditional market sits about a 10-minute walk west of Yeonnam-dong and near the Han River?
+   A) Gwangjang Market
+   B) Gyeongdong Market
+   C) Noryangjin Fish Market
+   D) Mangwon Market
+
+76. The Gyeongchun Line Forest Park, a converted railway linear park lined with indie cafes ('Gongnidan-gil'), runs through which northeastern Seoul neighbourhood?
+   A) Jamsil-dong (Songpa-gu)
+   B) Gongneung-dong (Nowon-gu)
+   C) Imun-dong (Dongdaemun-gu)
+   D) Yeonnam-dong (Mapo-gu)
+
+77. Which Seoul Subway Line 3 station sits closest to Wonseo-dong, Bukchon Hanok Village, and Arario Museum in Space?
+   A) Dongguk Univ. Station
+   B) Anguk Station
+   C) Gyeongbokgung Station
+   D) Chungmuro Station
+
+78. Among these four candidate Seoul neighbourhoods, which sits at the HIGHEST ground elevation above sea level?
+   A) Hoegi-dong
+   B) Seongsu-dong
+   C) Buam-dong
+   D) Yeonnam-dong / Mangwon
+
+79. Which Seoul Subway Line 3 station sits directly at Jangchung-dong and Dongguk University?
+   A) Yaksu Station
+   B) Euljiro 3-ga Station
+   C) Hyehwa Station
+   D) Dongguk Univ. Station
+
+80. Which five offenses make up South Korea's official '5 Major Crimes' (5대 범죄) municipal safety statistic?
+   A) Murder, robbery, sexual assault, theft, and violence
+   B) Murder, arson, fraud, embezzlement, and traffic accidents
+   C) Robbery, kidnapping, forgery, noise violations, and jaywalking
+   D) Burglary, drug trafficking, cybercrime, tax evasion, and vandalism
+
+81. Which Seoul autonomous district is the MOST populous (over 640,000 registered residents)?
+   A) Songpa-gu
+   B) Jongno-gu
+   C) Yongsan-gu
+   D) Jung-gu
+
+82. Which two Seoul Metropolitan Subway lines directly serve Hoegi Station (the station for Kyung Hee University Seoul campus)?
+   A) Line 2 and Line 6
+   B) Line 1 and Line 4
+   C) Line 1 and Gyeongui-Jungang Line
+   D) Line 4 and Gyeongui-Jungang Line
+
+83. Which of these four Seoul autonomous districts lies SOUTH of the Han River?
+   A) Gwangjin-gu
+   B) Seongdong-gu
+   C) Dongjak-gu
+   D) Yongsan-gu
+
+84. Which Seoul autonomous district (gu) has a coastline directly on the Yellow Sea (West Sea)?
+
+85. Which Seoul Subway Line 2 exit leads directly onto Kyungheedae-ro inside Hoegi-dong?
+
+86. The Gyeongui Line Forest Park (Yeontral Park), a former railway cutting turned linear neighbourhood park, runs directly through which area?
+   A) Seongsu-dong (Seongdong-gu)
+   B) Jangchung-dong (Jung-gu)
+   C) Hoegi-dong (Dongdaemun-gu)
+   D) Yeonnam-dong (Mapo-gu)
+
+87. Which Seoul autonomous district (gu) contains Yeonnam-dong and Mangwon-dong?
+   A) Seodaemun-gu
+   B) Mapo-gu
+   C) Yongsan-gu
+   D) Yeongdeungpo-gu
+
+88. Gilsangsa, a serene wooded Buddhist temple complex in a quiet mountain valley north of Hansung University Station, is located in which dong?
+   A) Seongbuk-dong
+   B) Hyehwa-dong
+   C) Anam-dong
+   D) Jangchung-dong
+
+89. From Seongsu Station, which Seoul Subway Line 2 branch connects northward to Sinseol-dong (transfer to Line 1 toward Hoegi)?
+   A) Sinjeong Branch (Line 2)
+   B) Gyeongchun Branch
+   C) Seongsu Branch (Line 2)
+   D) Ui-Sinseol LRT
+
+90. In South Korean rental contracts, what is the key difference between wolse (월세) and jeonse (전세)?
+   A) Wolse includes all utilities and meals, while jeonse is rent-free public housing
+   B) Jeonse is paid weekly in cash, while wolse is a 10-year mortgage
+   C) Wolse is only for commercial shops, while jeonse is only for university dormitories
+   D) Wolse combines a smaller key-money deposit with monthly rent, whereas jeonse uses a very large refundable lump-sum deposit with no monthly rent
+
+91. Which Seoul autonomous district (gu) contains Gongneung-dong (along the Gyeongchun Line Forest Park)?
+   A) Jungnang-gu
+   B) Dobong-gu
+   C) Seongbuk-gu
+   D) Nowon-gu
+
+92. How many stops is the direct Seoul Subway Line 4 ride from Anam Station to Hoegi Station?
+
+93. Which Seoul autonomous district (gu) contains Hwayang-dong (the Konkuk University / Kondae student district)?
+   A) Jungnang-gu
+   B) Seongdong-gu
+   C) Gwangjin-gu
+   D) Songpa-gu
+
+94. Which Seoul autonomous district (gu) contains Hoegi-dong (home to Kyung Hee University Seoul campus)?
+   A) Seongdong-gu
+   B) Seongbuk-gu
+   C) Dongdaemun-gu
+   D) Jungnang-gu
+
+95. Seoul Forest in Seongsu-dong sits near the confluence of the Han River and which major northeastern tributary stream?
+   A) Dorimcheon
+   B) Jungnangcheon
+   C) Anyangcheon
+   D) Hongjecheon
+
+96. Which Seoul autonomous district (gu) contains Kyung Hee University's Global Campus (home to the white marble main gate)?
+
+97. How many stops is the direct Gyeongui-Jungang Line ride from Wangsimni Station to Hoegi Station?
+
+98. In Korean National Police Agency '5 Major Crimes' annual district totals for Seoul, which district consistently records the HIGHEST total volume due to its massive commercial and nightlife floating population?
+   A) Gangnam-gu
+   B) Dobong-gu
+   C) Seongdong-gu
+   D) Geumcheon-gu
+
+99. Which Seoul autonomous district (gu) contains Nakseongdae-dong (bordering Gwanaksan and SNU)?
+   A) Dongjak-gu
+   B) Seocho-gu
+   C) Gwanak-gu
+   D) Geumcheon-gu
+
+100. Which Seoul autonomous district (gu) contains Daegu's historic Yangnyeongsi Oriental Medicine Museum?

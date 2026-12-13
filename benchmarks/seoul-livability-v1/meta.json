@@ -1,0 +1,25 @@
+{
+  "benchmark": "Seoul City-Specific Livability & Spatial Benchmark v1 (100 Questions)",
+  "version": "v1",
+  "city": "Seoul",
+  "countryCode": "KR",
+  "seed": "seoul-livability-100-v1",
+  "sha256": "ff42c76aa4c8ec8e82b8c054cc60b81f05f00f118135c306f557a1621644a9bb",
+  "itemCount": 100,
+  "mixedGranularityCount": 0,
+  "fetchedAt": "2026-12-13T20:35:47.438Z",
+  "slices": {
+    "transit-walkability": 20,
+    "demographics-safety": 15,
+    "spatial-containment": 20,
+    "local-livability": 15,
+    "nature-views-topo": 20,
+    "abstention-trap": 10
+  },
+  "formats": {
+    "mcq": 78,
+    "numeric": 10,
+    "short-answer": 2,
+    "abstention-trap": 10
+  }
+}

@@ -1,0 +1,4167 @@
+{
+  "weights": {
+    "lifestyleFit": {
+      "nature": 0.25,
+      "views": 0.2,
+      "community": 0.25,
+      "walkability": 0.15,
+      "safety": 0.15
+    },
+    "exchangeBalancedFit": {
+      "lifestyleFit": 0.75,
+      "commuteToHoegi": 0.25
+    }
+  },
+  "rankedAll30ByLifestyle": [
+    {
+      "id": "seochon",
+      "name": "Seochon",
+      "koreanName": "서촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 15,
+      "elevationM": 44,
+      "relief1kmM": 151,
+      "osm": {
+        "parksAndForests1km": 125,
+        "viewpointsAndPeaks1500m": 38,
+        "cafes800m": 98,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 61,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Gyeongbokgung -> Jongno 3-ga (2 stops), Line 1 -> Hoegi (7 stops)"
+      },
+      "rentRangeKrwK": [
+        390,
+        540
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.51,
+        "views": 4.9,
+        "community": 3.96,
+        "walkability": 3.31,
+        "safety": 4.15,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 4.22,
+        "exchangeBalancedFit": 3.83
+      },
+      "nearbyNature": [
+        "Inwangsan",
+        "Suseongdong Valley",
+        "Gyeongbokgung grounds"
+      ],
+      "nearbyViews": [
+        "Inwangsan granite ridge",
+        "Suseongdong valley trail"
+      ],
+      "communityHighlights": [
+        "Tongin Market",
+        "indie bookshops",
+        "hanok galleries & cafes"
+      ]
+    },
+    {
+      "id": "jongno-euljiro",
+      "name": "Jongno / Euljiro",
+      "koreanName": "종로 / 을지로",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 7,
+      "elevationM": 29,
+      "relief1kmM": 58,
+      "osm": {
+        "parksAndForests1km": 239,
+        "viewpointsAndPeaks1500m": 17,
+        "cafes800m": 183,
+        "bookshopsLibrariesMarkets1km": 45,
+        "pedestrianAndCycleways1km": 140,
+        "subwayStations1km": 11
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1 Jongno 3-ga -> Hoegi (7 stops direct)"
+      },
+      "rentRangeKrwK": [
+        250,
+        500
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.27,
+        "views": 3.85,
+        "community": 4.5,
+        "walkability": 4.82,
+        "safety": 3.25,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 4.17,
+        "exchangeBalancedFit": 3.97
+      },
+      "nearbyNature": [
+        "Cheonggyecheon",
+        "Jongmyo Shrine forest"
+      ],
+      "nearbyViews": [
+        "Sewoon Sangga rooftop",
+        "Namsan vistas"
+      ],
+      "communityHighlights": [
+        "Euljiro printing & craft alleys",
+        "Nogari alley",
+        "Cheonggyecheon"
+      ]
+    },
+    {
+      "id": "jangchung-pildong",
+      "name": "Jangchung-dong / Pildong",
+      "koreanName": "장충동 / 필동",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 9,
+      "elevationM": 35,
+      "relief1kmM": 72,
+      "osm": {
+        "parksAndForests1km": 134,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 62,
+        "subwayStations1km": 7
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Line 3 Dongguk -> Chungmuro, Line 4 -> Dongdaemun, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        370,
+        520
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 4.05,
+        "views": 3.86,
+        "community": 4.04,
+        "walkability": 4.54,
+        "safety": 3.85,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 4.05,
+        "exchangeBalancedFit": 3.71
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Jangchungdan Park"
+      ],
+      "nearbyViews": [
+        "Namsan Seoul City Wall",
+        "N Seoul Tower trail"
+      ],
+      "communityHighlights": [
+        "Dongguk Univ.",
+        "Kyungdong Church",
+        "Jangchung jokbal street"
+      ]
+    },
+    {
+      "id": "samseon",
+      "name": "Samseon-dong / Seongbuk-dong edge",
+      "koreanName": "삼선동 / 성북동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 6,
+      "elevationM": 46,
+      "relief1kmM": 118,
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 9,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 13,
+        "pedestrianAndCycleways1km": 12,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 4 Hansung Univ. -> Dongdaemun (2 stops), Line 1 -> Hoegi (5 stops)"
+      },
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.15,
+        "views": 4,
+        "community": 3.81,
+        "walkability": 3.49,
+        "safety": 4.55,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 4,
+        "exchangeBalancedFit": 3.84
+      },
+      "nearbyNature": [
+        "Bugaksan / Bukhansan foothills",
+        "Seongbukcheon",
+        "Naksan ridge",
+        "Gilsangsa Valley"
+      ],
+      "nearbyViews": [
+        "Hanyangdoseong Naksan-Hyehwamun wall",
+        "Bukhansan backdrop along Seongbuk-ro"
+      ],
+      "communityHighlights": [
+        "Samseon-gyo cafes",
+        "Hansung Univ.",
+        "Gilsangsa & Choi Sunu House"
+      ]
+    },
+    {
+      "id": "wonseo-bukchon",
+      "name": "Wonseo-dong / Bukchon edge",
+      "koreanName": "원서동 / 북촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 16,
+      "elevationM": 61,
+      "relief1kmM": 129,
+      "osm": {
+        "parksAndForests1km": 158,
+        "viewpointsAndPeaks1500m": 20,
+        "cafes800m": 136,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 36,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 40,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Anguk -> Jongno 3-ga (1 stop), Line 1 -> Hoegi (7 stops)"
+      },
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 4.11,
+        "views": 3.94,
+        "community": 4.07,
+        "walkability": 3.29,
+        "safety": 4.15,
+        "commuteToHoegi": 3.02,
+        "lifestyleFit": 3.95,
+        "exchangeBalancedFit": 3.72
+      },
+      "nearbyNature": [
+        "Changdeokgung Secret Garden edge",
+        "Bugaksan foothills"
+      ],
+      "nearbyViews": [
+        "Palace wall & Bukchon hanok roofs"
+      ],
+      "communityHighlights": [
+        "Changdeokgung-gil craft studios",
+        "Arario Museum in Space",
+        "Anguk cafes"
+      ]
+    },
+    {
+      "id": "sinchon",
+      "name": "Sinchon-dong",
+      "koreanName": "신촌동",
+      "gu": "Seodaemun-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 30,
+      "relief1kmM": 94,
+      "osm": {
+        "parksAndForests1km": 72,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 137,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 67,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 38,
+        "maxMinutes": 48,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Sinchon -> City Hall, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        380,
+        620
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.82,
+        "views": 2.98,
+        "community": 4.64,
+        "walkability": 4.06,
+        "safety": 4.05,
+        "commuteToHoegi": 2.48,
+        "lifestyleFit": 3.93,
+        "exchangeBalancedFit": 3.57
+      },
+      "nearbyNature": [
+        "Ansan Park",
+        "Gyeongui Line Forest Park"
+      ],
+      "nearbyViews": [
+        "Ansan Jarak-gil"
+      ],
+      "communityHighlights": [
+        "Yonsei / Ewha / Sogang campuses",
+        "student cafes",
+        "bookshops"
+      ]
+    },
+    {
+      "id": "hyehwa",
+      "name": "Hyehwa-dong / Daehangno",
+      "koreanName": "혜화동 / 대학로",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 3,
+      "elevationM": 32,
+      "relief1kmM": 51,
+      "osm": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 18,
+        "cafes800m": 59,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 18,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 4 Hyehwa -> Dongdaemun (1 stop), Line 1 -> Hoegi (5 stops)"
+      },
+      "rentRangeKrwK": [
+        300,
+        600
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.96,
+        "views": 3.82,
+        "community": 4.03,
+        "walkability": 3.62,
+        "safety": 3.8,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.87,
+        "exchangeBalancedFit": 3.74
+      },
+      "nearbyNature": [
+        "Naksan Park",
+        "Marronnier Park",
+        "Changgyeonggung"
+      ],
+      "nearbyViews": [
+        "Naksan Park city wall sunset",
+        "Ihwa Mural Village ridge"
+      ],
+      "communityHighlights": [
+        "Daehangno theatres",
+        "SKKU / SNU Yeongeon",
+        "bookshops & cafes"
+      ]
+    },
+    {
+      "id": "changsin",
+      "name": "Changsin-dong",
+      "koreanName": "창신동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 11,
+      "elevationM": 23,
+      "relief1kmM": 64,
+      "osm": {
+        "parksAndForests1km": 30,
+        "viewpointsAndPeaks1500m": 11,
+        "cafes800m": 32,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 35,
+        "subwayStations1km": 9
+      },
+      "commuteToHoegi": {
+        "minMinutes": 20,
+        "maxMinutes": 30,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Walk to Dongdaemun -> Line 1 (5 stops)"
+      },
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.49,
+        "views": 3.69,
+        "community": 3.78,
+        "walkability": 4.34,
+        "safety": 4.15,
+        "commuteToHoegi": 3.7,
+        "lifestyleFit": 3.83,
+        "exchangeBalancedFit": 3.8
+      },
+      "nearbyNature": [
+        "Naksan Park",
+        "Sungin Neighborhood Park"
+      ],
+      "nearbyViews": [
+        "Changsin Cliff / Quarry Observatory",
+        "Naksan sunset"
+      ],
+      "communityHighlights": [
+        "Sewing Street Museum",
+        "Dongdaemun markets",
+        "hillside cafes"
+      ]
+    },
+    {
+      "id": "hoegi",
+      "name": "Hoegi-dong",
+      "koreanName": "회기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 1,
+      "elevationM": 28,
+      "relief1kmM": 67,
+      "osm": {
+        "parksAndForests1km": 43,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 65,
+        "bookshopsLibrariesMarkets1km": 14,
+        "pedestrianAndCycleways1km": 27,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 5,
+        "maxMinutes": 10,
+        "transfers": 0,
+        "directLine": "Walk",
+        "routeDesc": "5-10 min walk up Kyungheedae-ro"
+      },
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.11,
+        "views": 3.03,
+        "community": 4.14,
+        "walkability": 3.26,
+        "safety": 4.1,
+        "commuteToHoegi": 4.89,
+        "lifestyleFit": 3.77,
+        "exchangeBalancedFit": 4.05
+      },
+      "nearbyNature": [
+        "Hongneung Arboretum",
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan ridge",
+        "Kyung Hee Peace Hall hill"
+      ],
+      "communityHighlights": [
+        "Kyung Hee Univ.",
+        "Pajeon Alley",
+        "Hoegi Station eateries"
+      ]
+    },
+    {
+      "id": "yeonhui",
+      "name": "Yeonhui-dong",
+      "koreanName": "연희동",
+      "gu": "Seodaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 14,
+      "elevationM": 22,
+      "relief1kmM": 60,
+      "osm": {
+        "parksAndForests1km": 59,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 57,
+        "bookshopsLibrariesMarkets1km": 21,
+        "pedestrianAndCycleways1km": 30,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 45,
+        "maxMinutes": 55,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Bus to Hongik Univ./Sinchon, then Gyeongui-Jungang or Line 2"
+      },
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.23,
+        "views": 2.62,
+        "community": 4.24,
+        "walkability": 2.79,
+        "safety": 4.65,
+        "commuteToHoegi": 2,
+        "lifestyleFit": 3.76,
+        "exchangeBalancedFit": 3.32
+      },
+      "nearbyNature": [
+        "Ansan Jarak-gil",
+        "Hongjecheon",
+        "Gungdong Park"
+      ],
+      "nearbyViews": [
+        "Ansan Beacon Mound panoramic view"
+      ],
+      "communityHighlights": [
+        "Yeonhui-mat-ro cafes & bakeries",
+        "Yonsei Univ. edge",
+        "low-rise village feel"
+      ]
+    },
+    {
+      "id": "gongneung-nowon",
+      "name": "Gongneung-dong",
+      "koreanName": "공릉동",
+      "gu": "Nowon-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 22,
+      "relief1kmM": 24,
+      "osm": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 22,
+        "maxMinutes": 32,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 6 Taereung -> Seokgye (1 stop), Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        300,
+        520
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.2,
+        "views": 2.52,
+        "community": 3.68,
+        "walkability": 3.32,
+        "safety": 4.65,
+        "commuteToHoegi": 3.56,
+        "lifestyleFit": 3.67,
+        "exchangeBalancedFit": 3.64
+      },
+      "nearbyNature": [
+        "Gyeongchun Line Forest Park",
+        "Bulamsan",
+        "Taereung Royal Tomb forest",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Bulamsan trail",
+        "Gyeongchun forest walk"
+      ],
+      "communityHighlights": [
+        "Gongnidan-gil indie cafes",
+        "SeoulTech Univ.",
+        "quiet student community"
+      ]
+    },
+    {
+      "id": "anam",
+      "name": "Anam-dong",
+      "koreanName": "안암동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 5,
+      "elevationM": 42,
+      "relief1kmM": 100,
+      "osm": {
+        "parksAndForests1km": 55,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 28,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 9,
+        "subwayStations1km": 4
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 6 Anam -> Seokgye, Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        320,
+        680
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.71,
+        "views": 2.77,
+        "community": 3.64,
+        "walkability": 3.9,
+        "safety": 4.2,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.61,
+        "exchangeBalancedFit": 3.55
+      },
+      "nearbyNature": [
+        "Seongbukcheon",
+        "Gaewunsan Park"
+      ],
+      "nearbyViews": [
+        "Gaewunsan ridge"
+      ],
+      "communityHighlights": [
+        "Korea University",
+        "Anam 5-geori food strip",
+        "student bakeries"
+      ]
+    },
+    {
+      "id": "yeonnam-mangwon",
+      "name": "Yeonnam-dong / Mangwon",
+      "koreanName": "연남동 / 망원동",
+      "gu": "Mapo-gu",
+      "inUserGuide": true,
+      "guideRank": 10,
+      "elevationM": 17,
+      "relief1kmM": 53,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 142,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 24,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 40,
+        "maxMinutes": 55,
+        "transfers": 0,
+        "directLine": "Gyeongui-Jungang",
+        "routeDesc": "Gyeongui-Jungang Hongik Univ. -> Hoegi (direct trains infrequent) or Line 2 transfer"
+      },
+      "rentRangeKrwK": [
+        340,
+        520
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.37,
+        "views": 2.84,
+        "community": 4.42,
+        "walkability": 3.22,
+        "safety": 3.8,
+        "commuteToHoegi": 2.17,
+        "lifestyleFit": 3.57,
+        "exchangeBalancedFit": 3.22
+      },
+      "nearbyNature": [
+        "Gyeongui Line Forest Park",
+        "Mangwon Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset from Mangwon Park"
+      ],
+      "communityHighlights": [
+        "Yeonnam indie cafes",
+        "Mangwon Market",
+        "Hongdae creative community"
+      ]
+    },
+    {
+      "id": "jamsil",
+      "name": "Jamsil-dong",
+      "koreanName": "잠실동",
+      "gu": "Songpa-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 16,
+      "relief1kmM": 13,
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 53,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 178,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Jamsil -> Wangsimni, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        450,
+        750
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.84,
+        "views": 2.44,
+        "community": 3.26,
+        "walkability": 4.4,
+        "safety": 4,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 3.52,
+        "exchangeBalancedFit": 3.31
+      },
+      "nearbyNature": [
+        "Seokchon Lake",
+        "Olympic Park",
+        "Jamsil Hangang Park"
+      ],
+      "nearbyViews": [
+        "Seokchon Lake cherry blossoms",
+        "Lotte World Tower skyline"
+      ],
+      "communityHighlights": [
+        "Songnidan-gil cafes",
+        "lakeside running paths",
+        "major malls"
+      ]
+    },
+    {
+      "id": "hwayang-kondae",
+      "name": "Hwayang-dong / Kondae",
+      "koreanName": "화양동 / 건대",
+      "gu": "Gwangjin-gu",
+      "inUserGuide": true,
+      "guideRank": 8,
+      "elevationM": 16,
+      "relief1kmM": 11,
+      "osm": {
+        "parksAndForests1km": 34,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 60,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 46,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 40,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Konkuk Univ. -> Wangsimni (4 stops), Gyeongui-Jungang -> Hoegi (2 stops)"
+      },
+      "rentRangeKrwK": [
+        370,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.02,
+        "views": 1.58,
+        "community": 4.03,
+        "walkability": 4.44,
+        "safety": 3.45,
+        "commuteToHoegi": 3.02,
+        "lifestyleFit": 3.51,
+        "exchangeBalancedFit": 3.39
+      },
+      "nearbyNature": [
+        "Ilgamho Lake",
+        "Children's Grand Park",
+        "Ttukseom Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset at Ttukseom"
+      ],
+      "communityHighlights": [
+        "Konkuk Univ. food & bar alleys",
+        "Common Ground",
+        "late-night student scene"
+      ]
+    },
+    {
+      "id": "bangbae-seocho",
+      "name": "Bangbae-dong / Seorae Village",
+      "koreanName": "방배동 / 서래마을",
+      "gu": "Seocho-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 43,
+      "relief1kmM": 26,
+      "osm": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 47,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 8,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 45,
+        "maxMinutes": 55,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Express Bus Terminal -> Oksu, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        450,
+        750
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.91,
+        "views": 2.73,
+        "community": 3.55,
+        "walkability": 2.86,
+        "safety": 4.25,
+        "commuteToHoegi": 2,
+        "lifestyleFit": 3.48,
+        "exchangeBalancedFit": 3.11
+      },
+      "nearbyNature": [
+        "Seoripul Park",
+        "Montmartre Park",
+        "Umyeonsan",
+        "Banpo Hangang Park"
+      ],
+      "nearbyViews": [
+        "Seoripul ridge",
+        "Banpo Bridge"
+      ],
+      "communityHighlights": [
+        "Seorae Village French-Korean bakeries",
+        "quiet leafy residential streets"
+      ]
+    },
+    {
+      "id": "huam-hbc",
+      "name": "Huam-dong / Haebangchon",
+      "koreanName": "후암동 / 해방촌",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 13,
+      "elevationM": 67,
+      "relief1kmM": 216,
+      "osm": {
+        "parksAndForests1km": 14,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 37,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Bus/walk to Seoul Station, Line 1 -> Hoegi (10 stops direct)"
+      },
+      "rentRangeKrwK": [
+        380,
+        500
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.69,
+        "views": 4.43,
+        "community": 3.32,
+        "walkability": 1.64,
+        "safety": 3.9,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 3.47,
+        "exchangeBalancedFit": 3.27
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Namsan Sowol-gil",
+        "Yongsan Park"
+      ],
+      "nearbyViews": [
+        "Namsan & Yongsan panoramic rooftops",
+        "Sinheung Market rooftop views"
+      ],
+      "communityHighlights": [
+        "International expat community",
+        "Sinheung Market cafes",
+        "bookshops"
+      ]
+    },
+    {
+      "id": "yeouido",
+      "name": "Yeouido-dong",
+      "koreanName": "여의도동",
+      "gu": "Yeongdeungpo-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 15,
+      "relief1kmM": 16,
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 38,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 59,
+        "subwayStations1km": 7
+      },
+      "commuteToHoegi": {
+        "minMinutes": 42,
+        "maxMinutes": 52,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 5 Yeouido -> Jongno 3-ga, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        500,
+        850
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.84,
+        "views": 2.46,
+        "community": 3.07,
+        "walkability": 4.52,
+        "safety": 3.75,
+        "commuteToHoegi": 2.2,
+        "lifestyleFit": 3.46,
+        "exchangeBalancedFit": 3.14
+      },
+      "nearbyNature": [
+        "Yeouido Park",
+        "Yeouido Hangang Park",
+        "Saetgang Ecological Park"
+      ],
+      "nearbyViews": [
+        "Han River island panorama",
+        "63 Building & riverside sunsets"
+      ],
+      "communityHighlights": [
+        "Financial district",
+        "The Hyundai Seoul",
+        "riverside picnic culture"
+      ]
+    },
+    {
+      "id": "imun",
+      "name": "Imun-dong",
+      "koreanName": "이문동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 2,
+      "elevationM": 23,
+      "relief1kmM": 46,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 39,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 37,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 10,
+        "maxMinutes": 15,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1: HUFS -> Hoegi (1 stop)"
+      },
+      "rentRangeKrwK": [
+        310,
+        600
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.37,
+        "views": 2.18,
+        "community": 3.89,
+        "walkability": 3.86,
+        "safety": 4.1,
+        "commuteToHoegi": 4.55,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.72
+      },
+      "nearbyNature": [
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan trail"
+      ],
+      "communityHighlights": [
+        "HUFS Seoul Campus",
+        "Imun-ro eateries",
+        "student alleys"
+      ]
+    },
+    {
+      "id": "seongsu",
+      "name": "Seongsu-dong",
+      "koreanName": "성수동",
+      "gu": "Seongdong-gu",
+      "inUserGuide": true,
+      "guideRank": 12,
+      "elevationM": 16,
+      "relief1kmM": 9,
+      "osm": {
+        "parksAndForests1km": 32,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 44,
+        "bookshopsLibrariesMarkets1km": 1,
+        "pedestrianAndCycleways1km": 23,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Seongsu -> Sinseol-dong (branch), Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        370,
+        580
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 4,
+        "views": 2.41,
+        "community": 2.85,
+        "walkability": 3.7,
+        "safety": 4.6,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.42
+      },
+      "nearbyNature": [
+        "Seoul Forest",
+        "Ttukseom Hangang Park",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Seoul Forest wetland & Han River bridges",
+        "Eungbongsan across river"
+      ],
+      "communityHighlights": [
+        "Warehouse cafes & design studios",
+        "Seoul Forest",
+        "Seongsu bakeries"
+      ]
+    },
+    {
+      "id": "hannam",
+      "name": "Hannam-dong",
+      "koreanName": "한남동",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 17,
+      "elevationM": 35,
+      "relief1kmM": 80,
+      "osm": {
+        "parksAndForests1km": 20,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 25,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 45,
+        "transfers": 0,
+        "directLine": "Gyeongui-Jungang",
+        "routeDesc": "Gyeongui-Jungang Hannam -> Hoegi (5 stops direct, 10-20 min headway)"
+      },
+      "rentRangeKrwK": [
+        320,
+        580
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 3.82,
+        "views": 3.04,
+        "community": 2.94,
+        "walkability": 3.73,
+        "safety": 3.9,
+        "commuteToHoegi": 2.85,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.29
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Maebongsan",
+        "Han River"
+      ],
+      "nearbyViews": [
+        "Han River & Namsan hillside vistas"
+      ],
+      "communityHighlights": [
+        "Leeum Museum",
+        "design flagships",
+        "international dining"
+      ]
+    },
+    {
+      "id": "mokdong",
+      "name": "Mok-dong",
+      "koreanName": "목동",
+      "gu": "Yangcheon-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 5,
+      "relief1kmM": 12,
+      "osm": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 58,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 55,
+        "maxMinutes": 68,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 5 Omokgyo -> Jongno 3-ga, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        380,
+        600
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.67,
+        "views": 1.59,
+        "community": 3.06,
+        "walkability": 4.51,
+        "safety": 4.85,
+        "commuteToHoegi": 1.22,
+        "lifestyleFit": 3.4,
+        "exchangeBalancedFit": 2.85
+      },
+      "nearbyNature": [
+        "Anyangcheon",
+        "Paris Park",
+        "Yongwangsan"
+      ],
+      "nearbyViews": [
+        "Yongwangsan pavilion view of Han River"
+      ],
+      "communityHighlights": [
+        "Planned family apartments",
+        "libraries",
+        "Anyangcheon cherry-blossom bikeway"
+      ]
+    },
+    {
+      "id": "itaewon",
+      "name": "Itaewon-dong",
+      "koreanName": "이태원동",
+      "gu": "Yongsan-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 59,
+      "relief1kmM": 98,
+      "osm": {
+        "parksAndForests1km": 23,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 41,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 22,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 6 Itaewon -> Dongmyo, Line 1 -> Hoegi (4 stops)"
+      },
+      "rentRangeKrwK": [
+        420,
+        750
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.39,
+        "views": 3.01,
+        "community": 3.18,
+        "walkability": 4.19,
+        "safety": 3.45,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 3.39,
+        "exchangeBalancedFit": 3.21
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Yongsan Park"
+      ],
+      "nearbyViews": [
+        "Namsan hillside"
+      ],
+      "communityHighlights": [
+        "Global dining",
+        "expat & international community",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "jegi",
+      "name": "Jegi-dong",
+      "koreanName": "제기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 4,
+      "elevationM": 19,
+      "relief1kmM": 19,
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 23,
+        "bookshopsLibrariesMarkets1km": 9,
+        "pedestrianAndCycleways1km": 40,
+        "subwayStations1km": 5
+      },
+      "commuteToHoegi": {
+        "minMinutes": 12,
+        "maxMinutes": 18,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1: Jegi-dong -> Hoegi (2 stops)"
+      },
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.42,
+        "views": 1.98,
+        "community": 3.26,
+        "walkability": 4.39,
+        "safety": 4.25,
+        "commuteToHoegi": 4.38,
+        "lifestyleFit": 3.36,
+        "exchangeBalancedFit": 3.62
+      },
+      "nearbyNature": [
+        "Jeongneungcheon",
+        "Cheonggyecheon"
+      ],
+      "nearbyViews": [
+        "Cheongnyangni skyline"
+      ],
+      "communityHighlights": [
+        "Gyeongdong Market",
+        "Seoul Yangnyeongsi",
+        "Cheongnyangni KTX hub"
+      ]
+    },
+    {
+      "id": "dobong-changdong",
+      "name": "Chang-dong / Dobong",
+      "koreanName": "창동 / 도봉동",
+      "gu": "Dobong-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 29,
+      "relief1kmM": 17,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 2,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 17,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 22,
+        "maxMinutes": 30,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1 Chang-dong -> Hoegi (7 stops direct)"
+      },
+      "rentRangeKrwK": [
+        280,
+        480
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.86,
+        "views": 1.97,
+        "community": 2.5,
+        "walkability": 3.6,
+        "safety": 5,
+        "commuteToHoegi": 3.63,
+        "lifestyleFit": 3.27,
+        "exchangeBalancedFit": 3.36
+      },
+      "nearbyNature": [
+        "Dobongsan (Bukhansan NP)",
+        "Jungnangcheon",
+        "Choansan"
+      ],
+      "nearbyViews": [
+        "Dobongsan granite spires"
+      ],
+      "communityHighlights": [
+        "Chang-dong cultural hub",
+        "direct Line 1 to Hoegi",
+        "lowest crime volume gu"
+      ]
+    },
+    {
+      "id": "buam",
+      "name": "Buam-dong",
+      "koreanName": "부암동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 18,
+      "elevationM": 103,
+      "relief1kmM": 204,
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 32,
+        "cafes800m": 9,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 5,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 50,
+        "maxMinutes": 65,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Bus to Gyeongbokgung -> Line 3 -> Jongno 3-ga -> Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        450,
+        700
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 3.84,
+        "views": 4.92,
+        "community": 1.73,
+        "walkability": 1.62,
+        "safety": 4.15,
+        "commuteToHoegi": 1.49,
+        "lifestyleFit": 3.24,
+        "exchangeBalancedFit": 2.8
+      },
+      "nearbyNature": [
+        "Bugaksan",
+        "Inwangsan",
+        "Baeksasil Valley"
+      ],
+      "nearbyViews": [
+        "Bugak Skyway",
+        "Changuimun city wall",
+        "Inwangsan cliffs"
+      ],
+      "communityHighlights": [
+        "Whanki Museum",
+        "hillside cafes",
+        "art galleries"
+      ]
+    },
+    {
+      "id": "sillim-nakseongdae",
+      "name": "Nakseongdae / Sillim",
+      "koreanName": "낙성대동 / 신림동",
+      "gu": "Gwanak-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 56,
+      "relief1kmM": 89,
+      "osm": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 4,
+        "bookshopsLibrariesMarkets1km": 6,
+        "pedestrianAndCycleways1km": 4,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 50,
+        "maxMinutes": 60,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Nakseongdae -> Wangsimni, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        320,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.74,
+        "views": 2.83,
+        "community": 3.01,
+        "walkability": 2.66,
+        "safety": 3.5,
+        "commuteToHoegi": 1.66,
+        "lifestyleFit": 3.18,
+        "exchangeBalancedFit": 2.8
+      },
+      "nearbyNature": [
+        "Gwanaksan",
+        "Nakseongdae Park",
+        "Dorimcheon"
+      ],
+      "nearbyViews": [
+        "Gwanaksan mountain trails"
+      ],
+      "communityHighlights": [
+        "SNU Gwanak Campus",
+        "Sharosugil restaurants",
+        "dense solo-student housing"
+      ]
+    },
+    {
+      "id": "gangnam-yeoksam",
+      "name": "Yeoksam-dong (Gangnam)",
+      "koreanName": "역삼동",
+      "gu": "Gangnam-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 43,
+      "relief1kmM": 31,
+      "osm": {
+        "parksAndForests1km": 35,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 14,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 40,
+        "maxMinutes": 50,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Gangnam -> Wangsimni, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        500,
+        900
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.06,
+        "views": 1.73,
+        "community": 3.36,
+        "walkability": 4.04,
+        "safety": 2.95,
+        "commuteToHoegi": 2.34,
+        "lifestyleFit": 3,
+        "exchangeBalancedFit": 2.83
+      },
+      "nearbyNature": [
+        "Seonjeongneung Royal Tombs"
+      ],
+      "nearbyViews": [
+        "Teheran-ro skyline"
+      ],
+      "communityHighlights": [
+        "Tech & startup offices",
+        "hagwon & coworking",
+        "dense dining"
+      ]
+    },
+    {
+      "id": "sinsa-apgujeong",
+      "name": "Sinsa-dong / Garosugil",
+      "koreanName": "신사동",
+      "gu": "Gangnam-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 23,
+      "relief1kmM": 43,
+      "osm": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 61,
+        "bookshopsLibrariesMarkets1km": 2,
+        "pedestrianAndCycleways1km": 19,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Sinsa -> Oksu, Gyeongui-Jungang -> Hoegi (4 stops)"
+      },
+      "rentRangeKrwK": [
+        500,
+        900
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.26,
+        "views": 1.82,
+        "community": 3.11,
+        "walkability": 3.64,
+        "safety": 3.2,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 2.98,
+        "exchangeBalancedFit": 2.9
+      },
+      "nearbyNature": [
+        "Jamwon Hangang Park",
+        "Dosan Park"
+      ],
+      "nearbyViews": [
+        "Han River at Jamwon"
+      ],
+      "communityHighlights": [
+        "Garosugil & Serosugil cafes",
+        "design boutiques",
+        "galleries"
+      ]
+    },
+    {
+      "id": "jingwan-eunpyeong",
+      "name": "Jingwan-dong (Eunpyeong Hanok)",
+      "koreanName": "진관동",
+      "gu": "Eunpyeong-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 72,
+      "relief1kmM": 110,
+      "osm": {
+        "parksAndForests1km": 3,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 0,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 0,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 50,
+        "maxMinutes": 65,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Bus -> Line 3 Gupabal -> Jongno 3-ga -> Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        400,
+        650
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.19,
+        "views": 2.99,
+        "community": 1.88,
+        "walkability": 1.6,
+        "safety": 4.65,
+        "commuteToHoegi": 1.49,
+        "lifestyleFit": 2.8,
+        "exchangeBalancedFit": 2.47
+      },
+      "nearbyNature": [
+        "Bukhansan National Park",
+        "Jingwansa Valley",
+        "Eunpyeong Dulle-gil"
+      ],
+      "nearbyViews": [
+        "Bukhansan granite peaks above Hanok roofs"
+      ],
+      "communityHighlights": [
+        "Eunpyeong Hanok Village",
+        "Jingwansa Temple",
+        "mountain cafes"
+      ]
+    }
+  ],
+  "rankedAll30ByExchangeBalanced": [
+    {
+      "id": "hoegi",
+      "name": "Hoegi-dong",
+      "koreanName": "회기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 1,
+      "elevationM": 28,
+      "relief1kmM": 67,
+      "osm": {
+        "parksAndForests1km": 43,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 65,
+        "bookshopsLibrariesMarkets1km": 14,
+        "pedestrianAndCycleways1km": 27,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 5,
+        "maxMinutes": 10,
+        "transfers": 0,
+        "directLine": "Walk",
+        "routeDesc": "5-10 min walk up Kyungheedae-ro"
+      },
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.11,
+        "views": 3.03,
+        "community": 4.14,
+        "walkability": 3.26,
+        "safety": 4.1,
+        "commuteToHoegi": 4.89,
+        "lifestyleFit": 3.77,
+        "exchangeBalancedFit": 4.05
+      },
+      "nearbyNature": [
+        "Hongneung Arboretum",
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan ridge",
+        "Kyung Hee Peace Hall hill"
+      ],
+      "communityHighlights": [
+        "Kyung Hee Univ.",
+        "Pajeon Alley",
+        "Hoegi Station eateries"
+      ]
+    },
+    {
+      "id": "jongno-euljiro",
+      "name": "Jongno / Euljiro",
+      "koreanName": "종로 / 을지로",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 7,
+      "elevationM": 29,
+      "relief1kmM": 58,
+      "osm": {
+        "parksAndForests1km": 239,
+        "viewpointsAndPeaks1500m": 17,
+        "cafes800m": 183,
+        "bookshopsLibrariesMarkets1km": 45,
+        "pedestrianAndCycleways1km": 140,
+        "subwayStations1km": 11
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1 Jongno 3-ga -> Hoegi (7 stops direct)"
+      },
+      "rentRangeKrwK": [
+        250,
+        500
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.27,
+        "views": 3.85,
+        "community": 4.5,
+        "walkability": 4.82,
+        "safety": 3.25,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 4.17,
+        "exchangeBalancedFit": 3.97
+      },
+      "nearbyNature": [
+        "Cheonggyecheon",
+        "Jongmyo Shrine forest"
+      ],
+      "nearbyViews": [
+        "Sewoon Sangga rooftop",
+        "Namsan vistas"
+      ],
+      "communityHighlights": [
+        "Euljiro printing & craft alleys",
+        "Nogari alley",
+        "Cheonggyecheon"
+      ]
+    },
+    {
+      "id": "samseon",
+      "name": "Samseon-dong / Seongbuk-dong edge",
+      "koreanName": "삼선동 / 성북동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 6,
+      "elevationM": 46,
+      "relief1kmM": 118,
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 9,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 13,
+        "pedestrianAndCycleways1km": 12,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 4 Hansung Univ. -> Dongdaemun (2 stops), Line 1 -> Hoegi (5 stops)"
+      },
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.15,
+        "views": 4,
+        "community": 3.81,
+        "walkability": 3.49,
+        "safety": 4.55,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 4,
+        "exchangeBalancedFit": 3.84
+      },
+      "nearbyNature": [
+        "Bugaksan / Bukhansan foothills",
+        "Seongbukcheon",
+        "Naksan ridge",
+        "Gilsangsa Valley"
+      ],
+      "nearbyViews": [
+        "Hanyangdoseong Naksan-Hyehwamun wall",
+        "Bukhansan backdrop along Seongbuk-ro"
+      ],
+      "communityHighlights": [
+        "Samseon-gyo cafes",
+        "Hansung Univ.",
+        "Gilsangsa & Choi Sunu House"
+      ]
+    },
+    {
+      "id": "seochon",
+      "name": "Seochon",
+      "koreanName": "서촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 15,
+      "elevationM": 44,
+      "relief1kmM": 151,
+      "osm": {
+        "parksAndForests1km": 125,
+        "viewpointsAndPeaks1500m": 38,
+        "cafes800m": 98,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 61,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Gyeongbokgung -> Jongno 3-ga (2 stops), Line 1 -> Hoegi (7 stops)"
+      },
+      "rentRangeKrwK": [
+        390,
+        540
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.51,
+        "views": 4.9,
+        "community": 3.96,
+        "walkability": 3.31,
+        "safety": 4.15,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 4.22,
+        "exchangeBalancedFit": 3.83
+      },
+      "nearbyNature": [
+        "Inwangsan",
+        "Suseongdong Valley",
+        "Gyeongbokgung grounds"
+      ],
+      "nearbyViews": [
+        "Inwangsan granite ridge",
+        "Suseongdong valley trail"
+      ],
+      "communityHighlights": [
+        "Tongin Market",
+        "indie bookshops",
+        "hanok galleries & cafes"
+      ]
+    },
+    {
+      "id": "changsin",
+      "name": "Changsin-dong",
+      "koreanName": "창신동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 11,
+      "elevationM": 23,
+      "relief1kmM": 64,
+      "osm": {
+        "parksAndForests1km": 30,
+        "viewpointsAndPeaks1500m": 11,
+        "cafes800m": 32,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 35,
+        "subwayStations1km": 9
+      },
+      "commuteToHoegi": {
+        "minMinutes": 20,
+        "maxMinutes": 30,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Walk to Dongdaemun -> Line 1 (5 stops)"
+      },
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.49,
+        "views": 3.69,
+        "community": 3.78,
+        "walkability": 4.34,
+        "safety": 4.15,
+        "commuteToHoegi": 3.7,
+        "lifestyleFit": 3.83,
+        "exchangeBalancedFit": 3.8
+      },
+      "nearbyNature": [
+        "Naksan Park",
+        "Sungin Neighborhood Park"
+      ],
+      "nearbyViews": [
+        "Changsin Cliff / Quarry Observatory",
+        "Naksan sunset"
+      ],
+      "communityHighlights": [
+        "Sewing Street Museum",
+        "Dongdaemun markets",
+        "hillside cafes"
+      ]
+    },
+    {
+      "id": "hyehwa",
+      "name": "Hyehwa-dong / Daehangno",
+      "koreanName": "혜화동 / 대학로",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 3,
+      "elevationM": 32,
+      "relief1kmM": 51,
+      "osm": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 18,
+        "cafes800m": 59,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 18,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 4 Hyehwa -> Dongdaemun (1 stop), Line 1 -> Hoegi (5 stops)"
+      },
+      "rentRangeKrwK": [
+        300,
+        600
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.96,
+        "views": 3.82,
+        "community": 4.03,
+        "walkability": 3.62,
+        "safety": 3.8,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.87,
+        "exchangeBalancedFit": 3.74
+      },
+      "nearbyNature": [
+        "Naksan Park",
+        "Marronnier Park",
+        "Changgyeonggung"
+      ],
+      "nearbyViews": [
+        "Naksan Park city wall sunset",
+        "Ihwa Mural Village ridge"
+      ],
+      "communityHighlights": [
+        "Daehangno theatres",
+        "SKKU / SNU Yeongeon",
+        "bookshops & cafes"
+      ]
+    },
+    {
+      "id": "imun",
+      "name": "Imun-dong",
+      "koreanName": "이문동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 2,
+      "elevationM": 23,
+      "relief1kmM": 46,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 39,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 37,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 10,
+        "maxMinutes": 15,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1: HUFS -> Hoegi (1 stop)"
+      },
+      "rentRangeKrwK": [
+        310,
+        600
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.37,
+        "views": 2.18,
+        "community": 3.89,
+        "walkability": 3.86,
+        "safety": 4.1,
+        "commuteToHoegi": 4.55,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.72
+      },
+      "nearbyNature": [
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan trail"
+      ],
+      "communityHighlights": [
+        "HUFS Seoul Campus",
+        "Imun-ro eateries",
+        "student alleys"
+      ]
+    },
+    {
+      "id": "wonseo-bukchon",
+      "name": "Wonseo-dong / Bukchon edge",
+      "koreanName": "원서동 / 북촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 16,
+      "elevationM": 61,
+      "relief1kmM": 129,
+      "osm": {
+        "parksAndForests1km": 158,
+        "viewpointsAndPeaks1500m": 20,
+        "cafes800m": 136,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 36,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 40,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Anguk -> Jongno 3-ga (1 stop), Line 1 -> Hoegi (7 stops)"
+      },
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 4.11,
+        "views": 3.94,
+        "community": 4.07,
+        "walkability": 3.29,
+        "safety": 4.15,
+        "commuteToHoegi": 3.02,
+        "lifestyleFit": 3.95,
+        "exchangeBalancedFit": 3.72
+      },
+      "nearbyNature": [
+        "Changdeokgung Secret Garden edge",
+        "Bugaksan foothills"
+      ],
+      "nearbyViews": [
+        "Palace wall & Bukchon hanok roofs"
+      ],
+      "communityHighlights": [
+        "Changdeokgung-gil craft studios",
+        "Arario Museum in Space",
+        "Anguk cafes"
+      ]
+    },
+    {
+      "id": "jangchung-pildong",
+      "name": "Jangchung-dong / Pildong",
+      "koreanName": "장충동 / 필동",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 9,
+      "elevationM": 35,
+      "relief1kmM": 72,
+      "osm": {
+        "parksAndForests1km": 134,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 62,
+        "subwayStations1km": 7
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Line 3 Dongguk -> Chungmuro, Line 4 -> Dongdaemun, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        370,
+        520
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 4.05,
+        "views": 3.86,
+        "community": 4.04,
+        "walkability": 4.54,
+        "safety": 3.85,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 4.05,
+        "exchangeBalancedFit": 3.71
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Jangchungdan Park"
+      ],
+      "nearbyViews": [
+        "Namsan Seoul City Wall",
+        "N Seoul Tower trail"
+      ],
+      "communityHighlights": [
+        "Dongguk Univ.",
+        "Kyungdong Church",
+        "Jangchung jokbal street"
+      ]
+    },
+    {
+      "id": "gongneung-nowon",
+      "name": "Gongneung-dong",
+      "koreanName": "공릉동",
+      "gu": "Nowon-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 22,
+      "relief1kmM": 24,
+      "osm": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 22,
+        "maxMinutes": 32,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 6 Taereung -> Seokgye (1 stop), Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        300,
+        520
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.2,
+        "views": 2.52,
+        "community": 3.68,
+        "walkability": 3.32,
+        "safety": 4.65,
+        "commuteToHoegi": 3.56,
+        "lifestyleFit": 3.67,
+        "exchangeBalancedFit": 3.64
+      },
+      "nearbyNature": [
+        "Gyeongchun Line Forest Park",
+        "Bulamsan",
+        "Taereung Royal Tomb forest",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Bulamsan trail",
+        "Gyeongchun forest walk"
+      ],
+      "communityHighlights": [
+        "Gongnidan-gil indie cafes",
+        "SeoulTech Univ.",
+        "quiet student community"
+      ]
+    },
+    {
+      "id": "jegi",
+      "name": "Jegi-dong",
+      "koreanName": "제기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 4,
+      "elevationM": 19,
+      "relief1kmM": 19,
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 23,
+        "bookshopsLibrariesMarkets1km": 9,
+        "pedestrianAndCycleways1km": 40,
+        "subwayStations1km": 5
+      },
+      "commuteToHoegi": {
+        "minMinutes": 12,
+        "maxMinutes": 18,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1: Jegi-dong -> Hoegi (2 stops)"
+      },
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.42,
+        "views": 1.98,
+        "community": 3.26,
+        "walkability": 4.39,
+        "safety": 4.25,
+        "commuteToHoegi": 4.38,
+        "lifestyleFit": 3.36,
+        "exchangeBalancedFit": 3.62
+      },
+      "nearbyNature": [
+        "Jeongneungcheon",
+        "Cheonggyecheon"
+      ],
+      "nearbyViews": [
+        "Cheongnyangni skyline"
+      ],
+      "communityHighlights": [
+        "Gyeongdong Market",
+        "Seoul Yangnyeongsi",
+        "Cheongnyangni KTX hub"
+      ]
+    },
+    {
+      "id": "sinchon",
+      "name": "Sinchon-dong",
+      "koreanName": "신촌동",
+      "gu": "Seodaemun-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 30,
+      "relief1kmM": 94,
+      "osm": {
+        "parksAndForests1km": 72,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 137,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 67,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 38,
+        "maxMinutes": 48,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Sinchon -> City Hall, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        380,
+        620
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.82,
+        "views": 2.98,
+        "community": 4.64,
+        "walkability": 4.06,
+        "safety": 4.05,
+        "commuteToHoegi": 2.48,
+        "lifestyleFit": 3.93,
+        "exchangeBalancedFit": 3.57
+      },
+      "nearbyNature": [
+        "Ansan Park",
+        "Gyeongui Line Forest Park"
+      ],
+      "nearbyViews": [
+        "Ansan Jarak-gil"
+      ],
+      "communityHighlights": [
+        "Yonsei / Ewha / Sogang campuses",
+        "student cafes",
+        "bookshops"
+      ]
+    },
+    {
+      "id": "anam",
+      "name": "Anam-dong",
+      "koreanName": "안암동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 5,
+      "elevationM": 42,
+      "relief1kmM": 100,
+      "osm": {
+        "parksAndForests1km": 55,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 28,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 9,
+        "subwayStations1km": 4
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 6 Anam -> Seokgye, Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        320,
+        680
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.71,
+        "views": 2.77,
+        "community": 3.64,
+        "walkability": 3.9,
+        "safety": 4.2,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.61,
+        "exchangeBalancedFit": 3.55
+      },
+      "nearbyNature": [
+        "Seongbukcheon",
+        "Gaewunsan Park"
+      ],
+      "nearbyViews": [
+        "Gaewunsan ridge"
+      ],
+      "communityHighlights": [
+        "Korea University",
+        "Anam 5-geori food strip",
+        "student bakeries"
+      ]
+    },
+    {
+      "id": "seongsu",
+      "name": "Seongsu-dong",
+      "koreanName": "성수동",
+      "gu": "Seongdong-gu",
+      "inUserGuide": true,
+      "guideRank": 12,
+      "elevationM": 16,
+      "relief1kmM": 9,
+      "osm": {
+        "parksAndForests1km": 32,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 44,
+        "bookshopsLibrariesMarkets1km": 1,
+        "pedestrianAndCycleways1km": 23,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Seongsu -> Sinseol-dong (branch), Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        370,
+        580
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 4,
+        "views": 2.41,
+        "community": 2.85,
+        "walkability": 3.7,
+        "safety": 4.6,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.42
+      },
+      "nearbyNature": [
+        "Seoul Forest",
+        "Ttukseom Hangang Park",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Seoul Forest wetland & Han River bridges",
+        "Eungbongsan across river"
+      ],
+      "communityHighlights": [
+        "Warehouse cafes & design studios",
+        "Seoul Forest",
+        "Seongsu bakeries"
+      ]
+    },
+    {
+      "id": "hwayang-kondae",
+      "name": "Hwayang-dong / Kondae",
+      "koreanName": "화양동 / 건대",
+      "gu": "Gwangjin-gu",
+      "inUserGuide": true,
+      "guideRank": 8,
+      "elevationM": 16,
+      "relief1kmM": 11,
+      "osm": {
+        "parksAndForests1km": 34,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 60,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 46,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 40,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Konkuk Univ. -> Wangsimni (4 stops), Gyeongui-Jungang -> Hoegi (2 stops)"
+      },
+      "rentRangeKrwK": [
+        370,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.02,
+        "views": 1.58,
+        "community": 4.03,
+        "walkability": 4.44,
+        "safety": 3.45,
+        "commuteToHoegi": 3.02,
+        "lifestyleFit": 3.51,
+        "exchangeBalancedFit": 3.39
+      },
+      "nearbyNature": [
+        "Ilgamho Lake",
+        "Children's Grand Park",
+        "Ttukseom Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset at Ttukseom"
+      ],
+      "communityHighlights": [
+        "Konkuk Univ. food & bar alleys",
+        "Common Ground",
+        "late-night student scene"
+      ]
+    },
+    {
+      "id": "dobong-changdong",
+      "name": "Chang-dong / Dobong",
+      "koreanName": "창동 / 도봉동",
+      "gu": "Dobong-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 29,
+      "relief1kmM": 17,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 2,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 17,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 22,
+        "maxMinutes": 30,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1 Chang-dong -> Hoegi (7 stops direct)"
+      },
+      "rentRangeKrwK": [
+        280,
+        480
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.86,
+        "views": 1.97,
+        "community": 2.5,
+        "walkability": 3.6,
+        "safety": 5,
+        "commuteToHoegi": 3.63,
+        "lifestyleFit": 3.27,
+        "exchangeBalancedFit": 3.36
+      },
+      "nearbyNature": [
+        "Dobongsan (Bukhansan NP)",
+        "Jungnangcheon",
+        "Choansan"
+      ],
+      "nearbyViews": [
+        "Dobongsan granite spires"
+      ],
+      "communityHighlights": [
+        "Chang-dong cultural hub",
+        "direct Line 1 to Hoegi",
+        "lowest crime volume gu"
+      ]
+    },
+    {
+      "id": "yeonhui",
+      "name": "Yeonhui-dong",
+      "koreanName": "연희동",
+      "gu": "Seodaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 14,
+      "elevationM": 22,
+      "relief1kmM": 60,
+      "osm": {
+        "parksAndForests1km": 59,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 57,
+        "bookshopsLibrariesMarkets1km": 21,
+        "pedestrianAndCycleways1km": 30,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 45,
+        "maxMinutes": 55,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Bus to Hongik Univ./Sinchon, then Gyeongui-Jungang or Line 2"
+      },
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.23,
+        "views": 2.62,
+        "community": 4.24,
+        "walkability": 2.79,
+        "safety": 4.65,
+        "commuteToHoegi": 2,
+        "lifestyleFit": 3.76,
+        "exchangeBalancedFit": 3.32
+      },
+      "nearbyNature": [
+        "Ansan Jarak-gil",
+        "Hongjecheon",
+        "Gungdong Park"
+      ],
+      "nearbyViews": [
+        "Ansan Beacon Mound panoramic view"
+      ],
+      "communityHighlights": [
+        "Yeonhui-mat-ro cafes & bakeries",
+        "Yonsei Univ. edge",
+        "low-rise village feel"
+      ]
+    },
+    {
+      "id": "jamsil",
+      "name": "Jamsil-dong",
+      "koreanName": "잠실동",
+      "gu": "Songpa-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 16,
+      "relief1kmM": 13,
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 53,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 178,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Jamsil -> Wangsimni, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        450,
+        750
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.84,
+        "views": 2.44,
+        "community": 3.26,
+        "walkability": 4.4,
+        "safety": 4,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 3.52,
+        "exchangeBalancedFit": 3.31
+      },
+      "nearbyNature": [
+        "Seokchon Lake",
+        "Olympic Park",
+        "Jamsil Hangang Park"
+      ],
+      "nearbyViews": [
+        "Seokchon Lake cherry blossoms",
+        "Lotte World Tower skyline"
+      ],
+      "communityHighlights": [
+        "Songnidan-gil cafes",
+        "lakeside running paths",
+        "major malls"
+      ]
+    },
+    {
+      "id": "hannam",
+      "name": "Hannam-dong",
+      "koreanName": "한남동",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 17,
+      "elevationM": 35,
+      "relief1kmM": 80,
+      "osm": {
+        "parksAndForests1km": 20,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 25,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 45,
+        "transfers": 0,
+        "directLine": "Gyeongui-Jungang",
+        "routeDesc": "Gyeongui-Jungang Hannam -> Hoegi (5 stops direct, 10-20 min headway)"
+      },
+      "rentRangeKrwK": [
+        320,
+        580
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 3.82,
+        "views": 3.04,
+        "community": 2.94,
+        "walkability": 3.73,
+        "safety": 3.9,
+        "commuteToHoegi": 2.85,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.29
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Maebongsan",
+        "Han River"
+      ],
+      "nearbyViews": [
+        "Han River & Namsan hillside vistas"
+      ],
+      "communityHighlights": [
+        "Leeum Museum",
+        "design flagships",
+        "international dining"
+      ]
+    },
+    {
+      "id": "huam-hbc",
+      "name": "Huam-dong / Haebangchon",
+      "koreanName": "후암동 / 해방촌",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 13,
+      "elevationM": 67,
+      "relief1kmM": 216,
+      "osm": {
+        "parksAndForests1km": 14,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 37,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Bus/walk to Seoul Station, Line 1 -> Hoegi (10 stops direct)"
+      },
+      "rentRangeKrwK": [
+        380,
+        500
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.69,
+        "views": 4.43,
+        "community": 3.32,
+        "walkability": 1.64,
+        "safety": 3.9,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 3.47,
+        "exchangeBalancedFit": 3.27
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Namsan Sowol-gil",
+        "Yongsan Park"
+      ],
+      "nearbyViews": [
+        "Namsan & Yongsan panoramic rooftops",
+        "Sinheung Market rooftop views"
+      ],
+      "communityHighlights": [
+        "International expat community",
+        "Sinheung Market cafes",
+        "bookshops"
+      ]
+    },
+    {
+      "id": "yeonnam-mangwon",
+      "name": "Yeonnam-dong / Mangwon",
+      "koreanName": "연남동 / 망원동",
+      "gu": "Mapo-gu",
+      "inUserGuide": true,
+      "guideRank": 10,
+      "elevationM": 17,
+      "relief1kmM": 53,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 142,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 24,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 40,
+        "maxMinutes": 55,
+        "transfers": 0,
+        "directLine": "Gyeongui-Jungang",
+        "routeDesc": "Gyeongui-Jungang Hongik Univ. -> Hoegi (direct trains infrequent) or Line 2 transfer"
+      },
+      "rentRangeKrwK": [
+        340,
+        520
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.37,
+        "views": 2.84,
+        "community": 4.42,
+        "walkability": 3.22,
+        "safety": 3.8,
+        "commuteToHoegi": 2.17,
+        "lifestyleFit": 3.57,
+        "exchangeBalancedFit": 3.22
+      },
+      "nearbyNature": [
+        "Gyeongui Line Forest Park",
+        "Mangwon Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset from Mangwon Park"
+      ],
+      "communityHighlights": [
+        "Yeonnam indie cafes",
+        "Mangwon Market",
+        "Hongdae creative community"
+      ]
+    },
+    {
+      "id": "itaewon",
+      "name": "Itaewon-dong",
+      "koreanName": "이태원동",
+      "gu": "Yongsan-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 59,
+      "relief1kmM": 98,
+      "osm": {
+        "parksAndForests1km": 23,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 41,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 22,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 6 Itaewon -> Dongmyo, Line 1 -> Hoegi (4 stops)"
+      },
+      "rentRangeKrwK": [
+        420,
+        750
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.39,
+        "views": 3.01,
+        "community": 3.18,
+        "walkability": 4.19,
+        "safety": 3.45,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 3.39,
+        "exchangeBalancedFit": 3.21
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Yongsan Park"
+      ],
+      "nearbyViews": [
+        "Namsan hillside"
+      ],
+      "communityHighlights": [
+        "Global dining",
+        "expat & international community",
+        "nightlife"
+      ]
+    },
+    {
+      "id": "yeouido",
+      "name": "Yeouido-dong",
+      "koreanName": "여의도동",
+      "gu": "Yeongdeungpo-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 15,
+      "relief1kmM": 16,
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 38,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 59,
+        "subwayStations1km": 7
+      },
+      "commuteToHoegi": {
+        "minMinutes": 42,
+        "maxMinutes": 52,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 5 Yeouido -> Jongno 3-ga, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        500,
+        850
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.84,
+        "views": 2.46,
+        "community": 3.07,
+        "walkability": 4.52,
+        "safety": 3.75,
+        "commuteToHoegi": 2.2,
+        "lifestyleFit": 3.46,
+        "exchangeBalancedFit": 3.14
+      },
+      "nearbyNature": [
+        "Yeouido Park",
+        "Yeouido Hangang Park",
+        "Saetgang Ecological Park"
+      ],
+      "nearbyViews": [
+        "Han River island panorama",
+        "63 Building & riverside sunsets"
+      ],
+      "communityHighlights": [
+        "Financial district",
+        "The Hyundai Seoul",
+        "riverside picnic culture"
+      ]
+    },
+    {
+      "id": "bangbae-seocho",
+      "name": "Bangbae-dong / Seorae Village",
+      "koreanName": "방배동 / 서래마을",
+      "gu": "Seocho-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 43,
+      "relief1kmM": 26,
+      "osm": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 47,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 8,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 45,
+        "maxMinutes": 55,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Express Bus Terminal -> Oksu, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        450,
+        750
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.91,
+        "views": 2.73,
+        "community": 3.55,
+        "walkability": 2.86,
+        "safety": 4.25,
+        "commuteToHoegi": 2,
+        "lifestyleFit": 3.48,
+        "exchangeBalancedFit": 3.11
+      },
+      "nearbyNature": [
+        "Seoripul Park",
+        "Montmartre Park",
+        "Umyeonsan",
+        "Banpo Hangang Park"
+      ],
+      "nearbyViews": [
+        "Seoripul ridge",
+        "Banpo Bridge"
+      ],
+      "communityHighlights": [
+        "Seorae Village French-Korean bakeries",
+        "quiet leafy residential streets"
+      ]
+    },
+    {
+      "id": "sinsa-apgujeong",
+      "name": "Sinsa-dong / Garosugil",
+      "koreanName": "신사동",
+      "gu": "Gangnam-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 23,
+      "relief1kmM": 43,
+      "osm": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 61,
+        "bookshopsLibrariesMarkets1km": 2,
+        "pedestrianAndCycleways1km": 19,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Sinsa -> Oksu, Gyeongui-Jungang -> Hoegi (4 stops)"
+      },
+      "rentRangeKrwK": [
+        500,
+        900
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.26,
+        "views": 1.82,
+        "community": 3.11,
+        "walkability": 3.64,
+        "safety": 3.2,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 2.98,
+        "exchangeBalancedFit": 2.9
+      },
+      "nearbyNature": [
+        "Jamwon Hangang Park",
+        "Dosan Park"
+      ],
+      "nearbyViews": [
+        "Han River at Jamwon"
+      ],
+      "communityHighlights": [
+        "Garosugil & Serosugil cafes",
+        "design boutiques",
+        "galleries"
+      ]
+    },
+    {
+      "id": "mokdong",
+      "name": "Mok-dong",
+      "koreanName": "목동",
+      "gu": "Yangcheon-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 5,
+      "relief1kmM": 12,
+      "osm": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 58,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 55,
+        "maxMinutes": 68,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 5 Omokgyo -> Jongno 3-ga, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        380,
+        600
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 3.67,
+        "views": 1.59,
+        "community": 3.06,
+        "walkability": 4.51,
+        "safety": 4.85,
+        "commuteToHoegi": 1.22,
+        "lifestyleFit": 3.4,
+        "exchangeBalancedFit": 2.85
+      },
+      "nearbyNature": [
+        "Anyangcheon",
+        "Paris Park",
+        "Yongwangsan"
+      ],
+      "nearbyViews": [
+        "Yongwangsan pavilion view of Han River"
+      ],
+      "communityHighlights": [
+        "Planned family apartments",
+        "libraries",
+        "Anyangcheon cherry-blossom bikeway"
+      ]
+    },
+    {
+      "id": "gangnam-yeoksam",
+      "name": "Yeoksam-dong (Gangnam)",
+      "koreanName": "역삼동",
+      "gu": "Gangnam-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 43,
+      "relief1kmM": 31,
+      "osm": {
+        "parksAndForests1km": 35,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 14,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 40,
+        "maxMinutes": 50,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Gangnam -> Wangsimni, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        500,
+        900
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.06,
+        "views": 1.73,
+        "community": 3.36,
+        "walkability": 4.04,
+        "safety": 2.95,
+        "commuteToHoegi": 2.34,
+        "lifestyleFit": 3,
+        "exchangeBalancedFit": 2.83
+      },
+      "nearbyNature": [
+        "Seonjeongneung Royal Tombs"
+      ],
+      "nearbyViews": [
+        "Teheran-ro skyline"
+      ],
+      "communityHighlights": [
+        "Tech & startup offices",
+        "hagwon & coworking",
+        "dense dining"
+      ]
+    },
+    {
+      "id": "buam",
+      "name": "Buam-dong",
+      "koreanName": "부암동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 18,
+      "elevationM": 103,
+      "relief1kmM": 204,
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 32,
+        "cafes800m": 9,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 5,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 50,
+        "maxMinutes": 65,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Bus to Gyeongbokgung -> Line 3 -> Jongno 3-ga -> Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        450,
+        700
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 3.84,
+        "views": 4.92,
+        "community": 1.73,
+        "walkability": 1.62,
+        "safety": 4.15,
+        "commuteToHoegi": 1.49,
+        "lifestyleFit": 3.24,
+        "exchangeBalancedFit": 2.8
+      },
+      "nearbyNature": [
+        "Bugaksan",
+        "Inwangsan",
+        "Baeksasil Valley"
+      ],
+      "nearbyViews": [
+        "Bugak Skyway",
+        "Changuimun city wall",
+        "Inwangsan cliffs"
+      ],
+      "communityHighlights": [
+        "Whanki Museum",
+        "hillside cafes",
+        "art galleries"
+      ]
+    },
+    {
+      "id": "sillim-nakseongdae",
+      "name": "Nakseongdae / Sillim",
+      "koreanName": "낙성대동 / 신림동",
+      "gu": "Gwanak-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 56,
+      "relief1kmM": 89,
+      "osm": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 4,
+        "bookshopsLibrariesMarkets1km": 6,
+        "pedestrianAndCycleways1km": 4,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 50,
+        "maxMinutes": 60,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Nakseongdae -> Wangsimni, Gyeongui-Jungang -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        320,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.74,
+        "views": 2.83,
+        "community": 3.01,
+        "walkability": 2.66,
+        "safety": 3.5,
+        "commuteToHoegi": 1.66,
+        "lifestyleFit": 3.18,
+        "exchangeBalancedFit": 2.8
+      },
+      "nearbyNature": [
+        "Gwanaksan",
+        "Nakseongdae Park",
+        "Dorimcheon"
+      ],
+      "nearbyViews": [
+        "Gwanaksan mountain trails"
+      ],
+      "communityHighlights": [
+        "SNU Gwanak Campus",
+        "Sharosugil restaurants",
+        "dense solo-student housing"
+      ]
+    },
+    {
+      "id": "jingwan-eunpyeong",
+      "name": "Jingwan-dong (Eunpyeong Hanok)",
+      "koreanName": "진관동",
+      "gu": "Eunpyeong-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "elevationM": 72,
+      "relief1kmM": 110,
+      "osm": {
+        "parksAndForests1km": 3,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 0,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 0,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 50,
+        "maxMinutes": 65,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Bus -> Line 3 Gupabal -> Jongno 3-ga -> Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        400,
+        650
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.19,
+        "views": 2.99,
+        "community": 1.88,
+        "walkability": 1.6,
+        "safety": 4.65,
+        "commuteToHoegi": 1.49,
+        "lifestyleFit": 2.8,
+        "exchangeBalancedFit": 2.47
+      },
+      "nearbyNature": [
+        "Bukhansan National Park",
+        "Jingwansa Valley",
+        "Eunpyeong Dulle-gil"
+      ],
+      "nearbyViews": [
+        "Bukhansan granite peaks above Hanok roofs"
+      ],
+      "communityHighlights": [
+        "Eunpyeong Hanok Village",
+        "Jingwansa Temple",
+        "mountain cafes"
+      ]
+    }
+  ],
+  "rankedGuide18ByExchangeBalanced": [
+    {
+      "id": "hoegi",
+      "name": "Hoegi-dong",
+      "koreanName": "회기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 1,
+      "elevationM": 28,
+      "relief1kmM": 67,
+      "osm": {
+        "parksAndForests1km": 43,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 65,
+        "bookshopsLibrariesMarkets1km": 14,
+        "pedestrianAndCycleways1km": 27,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 5,
+        "maxMinutes": 10,
+        "transfers": 0,
+        "directLine": "Walk",
+        "routeDesc": "5-10 min walk up Kyungheedae-ro"
+      },
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.11,
+        "views": 3.03,
+        "community": 4.14,
+        "walkability": 3.26,
+        "safety": 4.1,
+        "commuteToHoegi": 4.89,
+        "lifestyleFit": 3.77,
+        "exchangeBalancedFit": 4.05
+      },
+      "nearbyNature": [
+        "Hongneung Arboretum",
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan ridge",
+        "Kyung Hee Peace Hall hill"
+      ],
+      "communityHighlights": [
+        "Kyung Hee Univ.",
+        "Pajeon Alley",
+        "Hoegi Station eateries"
+      ]
+    },
+    {
+      "id": "jongno-euljiro",
+      "name": "Jongno / Euljiro",
+      "koreanName": "종로 / 을지로",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 7,
+      "elevationM": 29,
+      "relief1kmM": 58,
+      "osm": {
+        "parksAndForests1km": 239,
+        "viewpointsAndPeaks1500m": 17,
+        "cafes800m": 183,
+        "bookshopsLibrariesMarkets1km": 45,
+        "pedestrianAndCycleways1km": 140,
+        "subwayStations1km": 11
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1 Jongno 3-ga -> Hoegi (7 stops direct)"
+      },
+      "rentRangeKrwK": [
+        250,
+        500
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.27,
+        "views": 3.85,
+        "community": 4.5,
+        "walkability": 4.82,
+        "safety": 3.25,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 4.17,
+        "exchangeBalancedFit": 3.97
+      },
+      "nearbyNature": [
+        "Cheonggyecheon",
+        "Jongmyo Shrine forest"
+      ],
+      "nearbyViews": [
+        "Sewoon Sangga rooftop",
+        "Namsan vistas"
+      ],
+      "communityHighlights": [
+        "Euljiro printing & craft alleys",
+        "Nogari alley",
+        "Cheonggyecheon"
+      ]
+    },
+    {
+      "id": "samseon",
+      "name": "Samseon-dong / Seongbuk-dong edge",
+      "koreanName": "삼선동 / 성북동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 6,
+      "elevationM": 46,
+      "relief1kmM": 118,
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 9,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 13,
+        "pedestrianAndCycleways1km": 12,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 4 Hansung Univ. -> Dongdaemun (2 stops), Line 1 -> Hoegi (5 stops)"
+      },
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.15,
+        "views": 4,
+        "community": 3.81,
+        "walkability": 3.49,
+        "safety": 4.55,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 4,
+        "exchangeBalancedFit": 3.84
+      },
+      "nearbyNature": [
+        "Bugaksan / Bukhansan foothills",
+        "Seongbukcheon",
+        "Naksan ridge",
+        "Gilsangsa Valley"
+      ],
+      "nearbyViews": [
+        "Hanyangdoseong Naksan-Hyehwamun wall",
+        "Bukhansan backdrop along Seongbuk-ro"
+      ],
+      "communityHighlights": [
+        "Samseon-gyo cafes",
+        "Hansung Univ.",
+        "Gilsangsa & Choi Sunu House"
+      ]
+    },
+    {
+      "id": "seochon",
+      "name": "Seochon",
+      "koreanName": "서촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 15,
+      "elevationM": 44,
+      "relief1kmM": 151,
+      "osm": {
+        "parksAndForests1km": 125,
+        "viewpointsAndPeaks1500m": 38,
+        "cafes800m": 98,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 61,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Gyeongbokgung -> Jongno 3-ga (2 stops), Line 1 -> Hoegi (7 stops)"
+      },
+      "rentRangeKrwK": [
+        390,
+        540
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.51,
+        "views": 4.9,
+        "community": 3.96,
+        "walkability": 3.31,
+        "safety": 4.15,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 4.22,
+        "exchangeBalancedFit": 3.83
+      },
+      "nearbyNature": [
+        "Inwangsan",
+        "Suseongdong Valley",
+        "Gyeongbokgung grounds"
+      ],
+      "nearbyViews": [
+        "Inwangsan granite ridge",
+        "Suseongdong valley trail"
+      ],
+      "communityHighlights": [
+        "Tongin Market",
+        "indie bookshops",
+        "hanok galleries & cafes"
+      ]
+    },
+    {
+      "id": "changsin",
+      "name": "Changsin-dong",
+      "koreanName": "창신동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 11,
+      "elevationM": 23,
+      "relief1kmM": 64,
+      "osm": {
+        "parksAndForests1km": 30,
+        "viewpointsAndPeaks1500m": 11,
+        "cafes800m": 32,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 35,
+        "subwayStations1km": 9
+      },
+      "commuteToHoegi": {
+        "minMinutes": 20,
+        "maxMinutes": 30,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Walk to Dongdaemun -> Line 1 (5 stops)"
+      },
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.49,
+        "views": 3.69,
+        "community": 3.78,
+        "walkability": 4.34,
+        "safety": 4.15,
+        "commuteToHoegi": 3.7,
+        "lifestyleFit": 3.83,
+        "exchangeBalancedFit": 3.8
+      },
+      "nearbyNature": [
+        "Naksan Park",
+        "Sungin Neighborhood Park"
+      ],
+      "nearbyViews": [
+        "Changsin Cliff / Quarry Observatory",
+        "Naksan sunset"
+      ],
+      "communityHighlights": [
+        "Sewing Street Museum",
+        "Dongdaemun markets",
+        "hillside cafes"
+      ]
+    },
+    {
+      "id": "hyehwa",
+      "name": "Hyehwa-dong / Daehangno",
+      "koreanName": "혜화동 / 대학로",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 3,
+      "elevationM": 32,
+      "relief1kmM": 51,
+      "osm": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 18,
+        "cafes800m": 59,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 18,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 4 Hyehwa -> Dongdaemun (1 stop), Line 1 -> Hoegi (5 stops)"
+      },
+      "rentRangeKrwK": [
+        300,
+        600
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.96,
+        "views": 3.82,
+        "community": 4.03,
+        "walkability": 3.62,
+        "safety": 3.8,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.87,
+        "exchangeBalancedFit": 3.74
+      },
+      "nearbyNature": [
+        "Naksan Park",
+        "Marronnier Park",
+        "Changgyeonggung"
+      ],
+      "nearbyViews": [
+        "Naksan Park city wall sunset",
+        "Ihwa Mural Village ridge"
+      ],
+      "communityHighlights": [
+        "Daehangno theatres",
+        "SKKU / SNU Yeongeon",
+        "bookshops & cafes"
+      ]
+    },
+    {
+      "id": "imun",
+      "name": "Imun-dong",
+      "koreanName": "이문동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 2,
+      "elevationM": 23,
+      "relief1kmM": 46,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 39,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 37,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 10,
+        "maxMinutes": 15,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1: HUFS -> Hoegi (1 stop)"
+      },
+      "rentRangeKrwK": [
+        310,
+        600
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.37,
+        "views": 2.18,
+        "community": 3.89,
+        "walkability": 3.86,
+        "safety": 4.1,
+        "commuteToHoegi": 4.55,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.72
+      },
+      "nearbyNature": [
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan trail"
+      ],
+      "communityHighlights": [
+        "HUFS Seoul Campus",
+        "Imun-ro eateries",
+        "student alleys"
+      ]
+    },
+    {
+      "id": "wonseo-bukchon",
+      "name": "Wonseo-dong / Bukchon edge",
+      "koreanName": "원서동 / 북촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 16,
+      "elevationM": 61,
+      "relief1kmM": 129,
+      "osm": {
+        "parksAndForests1km": 158,
+        "viewpointsAndPeaks1500m": 20,
+        "cafes800m": 136,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 36,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 40,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 3 Anguk -> Jongno 3-ga (1 stop), Line 1 -> Hoegi (7 stops)"
+      },
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 4.11,
+        "views": 3.94,
+        "community": 4.07,
+        "walkability": 3.29,
+        "safety": 4.15,
+        "commuteToHoegi": 3.02,
+        "lifestyleFit": 3.95,
+        "exchangeBalancedFit": 3.72
+      },
+      "nearbyNature": [
+        "Changdeokgung Secret Garden edge",
+        "Bugaksan foothills"
+      ],
+      "nearbyViews": [
+        "Palace wall & Bukchon hanok roofs"
+      ],
+      "communityHighlights": [
+        "Changdeokgung-gil craft studios",
+        "Arario Museum in Space",
+        "Anguk cafes"
+      ]
+    },
+    {
+      "id": "jangchung-pildong",
+      "name": "Jangchung-dong / Pildong",
+      "koreanName": "장충동 / 필동",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 9,
+      "elevationM": 35,
+      "relief1kmM": 72,
+      "osm": {
+        "parksAndForests1km": 134,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 62,
+        "subwayStations1km": 7
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Line 3 Dongguk -> Chungmuro, Line 4 -> Dongdaemun, Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        370,
+        520
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 4.05,
+        "views": 3.86,
+        "community": 4.04,
+        "walkability": 4.54,
+        "safety": 3.85,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 4.05,
+        "exchangeBalancedFit": 3.71
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Jangchungdan Park"
+      ],
+      "nearbyViews": [
+        "Namsan Seoul City Wall",
+        "N Seoul Tower trail"
+      ],
+      "communityHighlights": [
+        "Dongguk Univ.",
+        "Kyungdong Church",
+        "Jangchung jokbal street"
+      ]
+    },
+    {
+      "id": "jegi",
+      "name": "Jegi-dong",
+      "koreanName": "제기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 4,
+      "elevationM": 19,
+      "relief1kmM": 19,
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 23,
+        "bookshopsLibrariesMarkets1km": 9,
+        "pedestrianAndCycleways1km": 40,
+        "subwayStations1km": 5
+      },
+      "commuteToHoegi": {
+        "minMinutes": 12,
+        "maxMinutes": 18,
+        "transfers": 0,
+        "directLine": "Line 1",
+        "routeDesc": "Line 1: Jegi-dong -> Hoegi (2 stops)"
+      },
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.42,
+        "views": 1.98,
+        "community": 3.26,
+        "walkability": 4.39,
+        "safety": 4.25,
+        "commuteToHoegi": 4.38,
+        "lifestyleFit": 3.36,
+        "exchangeBalancedFit": 3.62
+      },
+      "nearbyNature": [
+        "Jeongneungcheon",
+        "Cheonggyecheon"
+      ],
+      "nearbyViews": [
+        "Cheongnyangni skyline"
+      ],
+      "communityHighlights": [
+        "Gyeongdong Market",
+        "Seoul Yangnyeongsi",
+        "Cheongnyangni KTX hub"
+      ]
+    },
+    {
+      "id": "anam",
+      "name": "Anam-dong",
+      "koreanName": "안암동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 5,
+      "elevationM": 42,
+      "relief1kmM": 100,
+      "osm": {
+        "parksAndForests1km": 55,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 28,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 9,
+        "subwayStations1km": 4
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 6 Anam -> Seokgye, Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        320,
+        680
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.71,
+        "views": 2.77,
+        "community": 3.64,
+        "walkability": 3.9,
+        "safety": 4.2,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.61,
+        "exchangeBalancedFit": 3.55
+      },
+      "nearbyNature": [
+        "Seongbukcheon",
+        "Gaewunsan Park"
+      ],
+      "nearbyViews": [
+        "Gaewunsan ridge"
+      ],
+      "communityHighlights": [
+        "Korea University",
+        "Anam 5-geori food strip",
+        "student bakeries"
+      ]
+    },
+    {
+      "id": "seongsu",
+      "name": "Seongsu-dong",
+      "koreanName": "성수동",
+      "gu": "Seongdong-gu",
+      "inUserGuide": true,
+      "guideRank": 12,
+      "elevationM": 16,
+      "relief1kmM": 9,
+      "osm": {
+        "parksAndForests1km": 32,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 44,
+        "bookshopsLibrariesMarkets1km": 1,
+        "pedestrianAndCycleways1km": 23,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 25,
+        "maxMinutes": 35,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Seongsu -> Sinseol-dong (branch), Line 1 -> Hoegi (3 stops)"
+      },
+      "rentRangeKrwK": [
+        370,
+        580
+      ],
+      "supplyTier": "medium",
+      "scores": {
+        "nature": 4,
+        "views": 2.41,
+        "community": 2.85,
+        "walkability": 3.7,
+        "safety": 4.6,
+        "commuteToHoegi": 3.36,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.42
+      },
+      "nearbyNature": [
+        "Seoul Forest",
+        "Ttukseom Hangang Park",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Seoul Forest wetland & Han River bridges",
+        "Eungbongsan across river"
+      ],
+      "communityHighlights": [
+        "Warehouse cafes & design studios",
+        "Seoul Forest",
+        "Seongsu bakeries"
+      ]
+    },
+    {
+      "id": "hwayang-kondae",
+      "name": "Hwayang-dong / Kondae",
+      "koreanName": "화양동 / 건대",
+      "gu": "Gwangjin-gu",
+      "inUserGuide": true,
+      "guideRank": 8,
+      "elevationM": 16,
+      "relief1kmM": 11,
+      "osm": {
+        "parksAndForests1km": 34,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 60,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 46,
+        "subwayStations1km": 3
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 40,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Line 2 Konkuk Univ. -> Wangsimni (4 stops), Gyeongui-Jungang -> Hoegi (2 stops)"
+      },
+      "rentRangeKrwK": [
+        370,
+        550
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 4.02,
+        "views": 1.58,
+        "community": 4.03,
+        "walkability": 4.44,
+        "safety": 3.45,
+        "commuteToHoegi": 3.02,
+        "lifestyleFit": 3.51,
+        "exchangeBalancedFit": 3.39
+      },
+      "nearbyNature": [
+        "Ilgamho Lake",
+        "Children's Grand Park",
+        "Ttukseom Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset at Ttukseom"
+      ],
+      "communityHighlights": [
+        "Konkuk Univ. food & bar alleys",
+        "Common Ground",
+        "late-night student scene"
+      ]
+    },
+    {
+      "id": "yeonhui",
+      "name": "Yeonhui-dong",
+      "koreanName": "연희동",
+      "gu": "Seodaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 14,
+      "elevationM": 22,
+      "relief1kmM": 60,
+      "osm": {
+        "parksAndForests1km": 59,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 57,
+        "bookshopsLibrariesMarkets1km": 21,
+        "pedestrianAndCycleways1km": 30,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 45,
+        "maxMinutes": 55,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Bus to Hongik Univ./Sinchon, then Gyeongui-Jungang or Line 2"
+      },
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 4.23,
+        "views": 2.62,
+        "community": 4.24,
+        "walkability": 2.79,
+        "safety": 4.65,
+        "commuteToHoegi": 2,
+        "lifestyleFit": 3.76,
+        "exchangeBalancedFit": 3.32
+      },
+      "nearbyNature": [
+        "Ansan Jarak-gil",
+        "Hongjecheon",
+        "Gungdong Park"
+      ],
+      "nearbyViews": [
+        "Ansan Beacon Mound panoramic view"
+      ],
+      "communityHighlights": [
+        "Yeonhui-mat-ro cafes & bakeries",
+        "Yonsei Univ. edge",
+        "low-rise village feel"
+      ]
+    },
+    {
+      "id": "hannam",
+      "name": "Hannam-dong",
+      "koreanName": "한남동",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 17,
+      "elevationM": 35,
+      "relief1kmM": 80,
+      "osm": {
+        "parksAndForests1km": 20,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 25,
+        "subwayStations1km": 2
+      },
+      "commuteToHoegi": {
+        "minMinutes": 30,
+        "maxMinutes": 45,
+        "transfers": 0,
+        "directLine": "Gyeongui-Jungang",
+        "routeDesc": "Gyeongui-Jungang Hannam -> Hoegi (5 stops direct, 10-20 min headway)"
+      },
+      "rentRangeKrwK": [
+        320,
+        580
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 3.82,
+        "views": 3.04,
+        "community": 2.94,
+        "walkability": 3.73,
+        "safety": 3.9,
+        "commuteToHoegi": 2.85,
+        "lifestyleFit": 3.44,
+        "exchangeBalancedFit": 3.29
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Maebongsan",
+        "Han River"
+      ],
+      "nearbyViews": [
+        "Han River & Namsan hillside vistas"
+      ],
+      "communityHighlights": [
+        "Leeum Museum",
+        "design flagships",
+        "international dining"
+      ]
+    },
+    {
+      "id": "huam-hbc",
+      "name": "Huam-dong / Haebangchon",
+      "koreanName": "후암동 / 해방촌",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 13,
+      "elevationM": 67,
+      "relief1kmM": 216,
+      "osm": {
+        "parksAndForests1km": 14,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 37,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 35,
+        "maxMinutes": 45,
+        "transfers": 1,
+        "directLine": null,
+        "routeDesc": "Bus/walk to Seoul Station, Line 1 -> Hoegi (10 stops direct)"
+      },
+      "rentRangeKrwK": [
+        380,
+        500
+      ],
+      "supplyTier": "low",
+      "scores": {
+        "nature": 3.69,
+        "views": 4.43,
+        "community": 3.32,
+        "walkability": 1.64,
+        "safety": 3.9,
+        "commuteToHoegi": 2.68,
+        "lifestyleFit": 3.47,
+        "exchangeBalancedFit": 3.27
+      },
+      "nearbyNature": [
+        "Namsan Park",
+        "Namsan Sowol-gil",
+        "Yongsan Park"
+      ],
+      "nearbyViews": [
+        "Namsan & Yongsan panoramic rooftops",
+        "Sinheung Market rooftop views"
+      ],
+      "communityHighlights": [
+        "International expat community",
+        "Sinheung Market cafes",
+        "bookshops"
+      ]
+    },
+    {
+      "id": "yeonnam-mangwon",
+      "name": "Yeonnam-dong / Mangwon",
+      "koreanName": "연남동 / 망원동",
+      "gu": "Mapo-gu",
+      "inUserGuide": true,
+      "guideRank": 10,
+      "elevationM": 17,
+      "relief1kmM": 53,
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 142,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 24,
+        "subwayStations1km": 1
+      },
+      "commuteToHoegi": {
+        "minMinutes": 40,
+        "maxMinutes": 55,
+        "transfers": 0,
+        "directLine": "Gyeongui-Jungang",
+        "routeDesc": "Gyeongui-Jungang Hongik Univ. -> Hoegi (direct trains infrequent) or Line 2 transfer"
+      },
+      "rentRangeKrwK": [
+        340,
+        520
+      ],
+      "supplyTier": "high",
+      "scores": {
+        "nature": 3.37,
+        "views": 2.84,
+        "community": 4.42,
+        "walkability": 3.22,
+        "safety": 3.8,
+        "commuteToHoegi": 2.17,
+        "lifestyleFit": 3.57,
+        "exchangeBalancedFit": 3.22
+      },
+      "nearbyNature": [
+        "Gyeongui Line Forest Park",
+        "Mangwon Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset from Mangwon Park"
+      ],
+      "communityHighlights": [
+        "Yeonnam indie cafes",
+        "Mangwon Market",
+        "Hongdae creative community"
+      ]
+    },
+    {
+      "id": "buam",
+      "name": "Buam-dong",
+      "koreanName": "부암동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 18,
+      "elevationM": 103,
+      "relief1kmM": 204,
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 32,
+        "cafes800m": 9,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 5,
+        "subwayStations1km": 0
+      },
+      "commuteToHoegi": {
+        "minMinutes": 50,
+        "maxMinutes": 65,
+        "transfers": 2,
+        "directLine": null,
+        "routeDesc": "Bus to Gyeongbokgung -> Line 3 -> Jongno 3-ga -> Line 1 -> Hoegi"
+      },
+      "rentRangeKrwK": [
+        450,
+        700
+      ],
+      "supplyTier": "very-low",
+      "scores": {
+        "nature": 3.84,
+        "views": 4.92,
+        "community": 1.73,
+        "walkability": 1.62,
+        "safety": 4.15,
+        "commuteToHoegi": 1.49,
+        "lifestyleFit": 3.24,
+        "exchangeBalancedFit": 2.8
+      },
+      "nearbyNature": [
+        "Bugaksan",
+        "Inwangsan",
+        "Baeksasil Valley"
+      ],
+      "nearbyViews": [
+        "Bugak Skyway",
+        "Changuimun city wall",
+        "Inwangsan cliffs"
+      ],
+      "communityHighlights": [
+        "Whanki Museum",
+        "hillside cafes",
+        "art galleries"
+      ]
+    }
+  ]
+}

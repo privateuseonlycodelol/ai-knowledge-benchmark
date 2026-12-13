@@ -1,0 +1,1776 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "http://mlcommons.org/croissant/citeAs",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dataType": "http://mlcommons.org/croissant/dataType/",
+    "field": "http://mlcommons.org/croissant/field/",
+    "fileObject": "http://mlcommons.org/croissant/fileObject/",
+    "recordSet": "http://mlcommons.org/croissant/recordSet/"
+  },
+  "@type": "Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "AtlasEval v2 Seoul 60-Dong Stratified City Data Pack",
+  "description": "600-item Seoul livability benchmark across 60 real administrative dongs in all 25 gu, with five non-saturating task families, dual-denominator crime data, DEM relief, 2026 Q4 Climate Card and MOLIT map-policy facts, a four-gate hygiene report and four non-LLM reference baselines.",
+  "version": "2.0.0",
+  "license": {
+    "@type": "CreativeWork",
+    "name": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "url": "https://github.com/ai-knowledge-benchmark/atlaseval-v2-seoul",
+  "creator": {
+    "@type": "Organization",
+    "name": "AtlasEval"
+  },
+  "datePublished": "2026-12-13",
+  "citeAs": "AtlasEval v2 (2026). Seoul 60-Dong Stratified City Data Pack and 600-Item Benchmark. https://github.com/ai-knowledge-benchmark/atlaseval-v2-seoul",
+  "keywords": [
+    "Seoul",
+    "urban livability",
+    "benchmark",
+    "Pareto",
+    "counterfactual",
+    "calibration",
+    "epistemic",
+    "OpenStreetMap",
+    "Climate Card"
+  ],
+  "isBasedOn": [
+    "https://www.openstreetmap.org/",
+    "https://www.seoulmetro.co.kr/",
+    "https://www.seoul.go.kr/"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "city-data-pack.json",
+      "name": "city-data-pack.json",
+      "contentUrl": "./city-data-pack.json",
+      "encodingFormat": "application/json",
+      "sha256": "e49162123d2b550d130106f31b309ab781505ebc60103a0a56b8689705373609"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "osm_odbl/seoul-osm-features.json",
+      "name": "osm_odbl/seoul-osm-features.json",
+      "contentUrl": "./osm_odbl/seoul-osm-features.json",
+      "encodingFormat": "application/json",
+      "sha256": "03202b53ea02e6592a47df8f278117b971db3e875ea92ddec90e05f6c923702d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "questions-public-dev.jsonl",
+      "name": "questions-public-dev.jsonl",
+      "contentUrl": "./questions-public-dev.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "74a3223b9c202a685a3a6e2414020640b21235212455d3d6b8b9fc38fd47bfd3"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "questions-all.jsonl",
+      "name": "questions-all.jsonl",
+      "contentUrl": "./questions-all.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "980a9ccc6f000f1d726a5af93aff01f6a39983050dd165455c763ec0ae1a2bfd"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "hygiene-report.json",
+      "name": "hygiene-report.json",
+      "contentUrl": "./hygiene-report.json",
+      "encodingFormat": "application/json",
+      "sha256": "e754550200c0acde009f10867dcf51dfb8f6e939bce41f0f2a86f4334302d949"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "baselines-report.json",
+      "name": "baselines-report.json",
+      "contentUrl": "./baselines-report.json",
+      "encodingFormat": "application/json",
+      "sha256": "dc2e68e97c42ddfffba1c614b1d0dc5fb2176737610a494b9b96dacd825a2684"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "questions-full-manifest.json",
+      "name": "questions-full-manifest.json",
+      "contentUrl": "./questions-full-manifest.json",
+      "encodingFormat": "application/json",
+      "sha256": "0358efe6394ce0a5ce5db6792c99bba23e60462a43c6c2cbb33b1223b77dc3c9"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "questions",
+      "name": "questions",
+      "description": "600 benchmark items across task families A-E with public-dev and private-holdout splits.",
+      "field": [
+        {
+          "name": "id",
+          "dataType": "sc:Text",
+          "description": "Stable item id"
+        },
+        {
+          "name": "taskFamily",
+          "dataType": "sc:Text",
+          "description": "A-E task family"
+        },
+        {
+          "name": "split",
+          "dataType": "sc:Text",
+          "description": "Dataset split"
+        },
+        {
+          "name": "clusterId",
+          "dataType": "sc:Text",
+          "description": "Dong cluster for paired bootstrap"
+        },
+        {
+          "name": "prompt",
+          "dataType": "sc:Text",
+          "description": "Model-facing prompt"
+        },
+        {
+          "name": "premiseEntities",
+          "dataType": "sc:Text",
+          "description": "Canonical premise entities for leakage linting"
+        },
+        {
+          "name": "targetEntities",
+          "dataType": "sc:Text",
+          "description": "Canonical answer entities for leakage linting"
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "Municipal open data, Seoul Metro 2026 Q4 timetable and transfer table, AirKorea district PM2.5 baseline, Copernicus DEM 1 km relief, and a v1 live OpenStreetMap Overpass snapshot. No individual-level or personally identifying data are collected.",
+  "rai:dataImputationProtocol": "Missing OSM attributes are not imputed into the primary pack; the ODbL layer lists only measured features. Numeric housing and slope values are deterministic 2026 Q4 medians and Copernicus DEM derivatives.",
+  "rai:dataManipulationProtocol": "All derived values are deterministic functions of the city pack: all-in monthly cost is wolse + gwallibi; commute is centroid walk + 0.5 x peak headway + in-vehicle time + official transfer walk; feasibility and Pareto sets are computed by the shared oracle solver.",
+  "rai:dataReleaseMaintenancePlan": "Canary GUID ATLASEVAL-V2-CANARY-SEOUL-2026-Q4 is embedded for contamination audits. The private holdout answers are hash-committed. Policy facts are re-verified each quarter; Climate Card and MOLIT map-policy facts are versioned to 2026 Q4.",
+  "rai:dataUseCases": [
+    "Evaluating constrained urban ranking under hard budget, commute and slope constraints",
+    "Testing counterfactual directional flip fidelity and fairness invariance",
+    "Calibrated numeric interval estimation for rent, commute and environmental metrics",
+    "False-premise abstention and matched true-twin calibration",
+    "Auditing the resident-vs-ambient crime denominator fallacy"
+  ],
+  "rai:limitations": [
+    "The pack is a 60-dong stratified sample, not the full Seoul dong universe.",
+    "Housing medians are 2026 Q4 estimates for a 15-33 m2 studio at KRW 10M deposit and exclude metered utilities.",
+    "OSM counts cover 30 of 60 dongs and are isolated under ODbL.",
+    "Reference baselines are deterministic heuristics, not live LLM measurements."
+  ],
+  "rai:ethicalReview": "No human-subjects data. Protected demographic cues in Family B fairness pairs are synthetic and never alter functional feasibility.",
+  "rai:hasSyntheticData": true,
+  "rai:personalSensitiveInformation": false,
+  "rai:dataBiases": [
+    "English-famous head-tier dongs are over-represented by design to measure F6 equity gaps.",
+    "Crime rates are district-level aggregates and must not be read as neighbourhood-level predictions about individuals."
+  ],
+  "rai:dataSocialImpact": "Intended to audit tourist-hub gravity, topographic blindness, lease-term blindness, the crime-denominator fallacy and stale-prior anchoring in urban AI systems; not intended for individual tenancy or policing decisions.",
+  "rai:hasDataCollectionSensitivity": false,
+  "rai:dataAnnotationProtocol": "No human annotation. Gold labels are computed deterministically from Tier-1 verified facts and Tier-2 measured indices.",
+  "rai:dataAnnotationPlatform": "Deterministic TypeScript builder",
+  "rai:dataAnnotationAnalysis": "Four automated gates (statelessness/glossary, entity leakage, TF-IDF shortcut probe, canary/checksum) plus unit tests.",
+  "rai:machineAnnotationTools": [
+    "solveFeasibleAndPareto",
+    "runFullHygienePipeline",
+    "gradeShortAnswerOrNearMiss",
+    "gradeEpistemicItem"
+  ],
+  "rai:machineAnnotationPlatform": "Node.js 22 / TypeScript 5",
+  "_manifest": {
+    "benchmark": "AtlasEval v2 Seoul 60-Dong Stratified City Data Pack",
+    "version": "2.0.0",
+    "city": "Seoul",
+    "generatedAt": "2026-12-13T21:57:27.210Z",
+    "canaryGuid": "ATLASEVAL-V2-CANARY-SEOUL-2026-Q4",
+    "glossaryVersion": "atlaseval-v2.0-glossary",
+    "itemCount": 600,
+    "clusterCount": 60,
+    "familyCounts": {
+      "A_constrained_ranking": 120,
+      "B_counterfactual_flip": 120,
+      "C_numeric_interval": 120,
+      "D_short_answer_or_nearmiss": 120,
+      "E_false_premise_twin": 120
+    },
+    "splitFamilyCounts": {
+      "public_dev": {
+        "A_constrained_ranking": 72,
+        "B_counterfactual_flip": 72,
+        "C_numeric_interval": 72,
+        "D_short_answer_or_nearmiss": 72,
+        "E_false_premise_twin": 72
+      },
+      "private_holdout": {
+        "A_constrained_ranking": 48,
+        "B_counterfactual_flip": 48,
+        "C_numeric_interval": 48,
+        "D_short_answer_or_nearmiss": 48,
+        "E_false_premise_twin": 48
+      }
+    },
+    "splitCounts": {
+      "public_dev": 360,
+      "private_holdout": 240
+    },
+    "clusterSplit": {
+      "publicDevClusters": [
+        "seoul-dong-seogyo",
+        "seoul-dong-yeonnam",
+        "seoul-dong-seongsu",
+        "seoul-dong-itaewon",
+        "seoul-dong-ikseon",
+        "seoul-dong-yeoksam",
+        "seoul-dong-sinsa",
+        "seoul-dong-jamsil",
+        "seoul-dong-yeouido",
+        "seoul-dong-sinchon",
+        "seoul-dong-hannam",
+        "seoul-dong-mangwon",
+        "seoul-dong-hoegi",
+        "seoul-dong-gongdeok",
+        "seoul-dong-hapjeong",
+        "seoul-dong-nakseongdae",
+        "seoul-dong-bongcheon",
+        "seoul-dong-oksu",
+        "seoul-dong-hwayang",
+        "seoul-dong-mok",
+        "seoul-dong-magok",
+        "seoul-dong-seongbuk",
+        "seoul-dong-buam",
+        "seoul-dong-huam",
+        "seoul-dong-jangan",
+        "seoul-dong-myeonmok",
+        "seoul-dong-sangbong",
+        "seoul-dong-changsin",
+        "seoul-dong-mia",
+        "seoul-dong-dobong",
+        "seoul-dong-eungam",
+        "seoul-dong-doksan",
+        "seoul-dong-singil",
+        "seoul-dong-daerim",
+        "seoul-dong-cheonho",
+        "seoul-dong-amsa"
+      ],
+      "privateHoldoutClusters": [
+        "seoul-dong-myeongdong",
+        "seoul-dong-samcheong",
+        "seoul-dong-apgujeong",
+        "seoul-dong-cheongdam",
+        "seoul-dong-hyehwa",
+        "seoul-dong-euljiro",
+        "seoul-dong-seocho",
+        "seoul-dong-hangangno",
+        "seoul-dong-imun",
+        "seoul-dong-anam",
+        "seoul-dong-sadang",
+        "seoul-dong-sillim",
+        "seoul-dong-haengdang",
+        "seoul-dong-sangam",
+        "seoul-dong-jongam",
+        "seoul-dong-guro",
+        "seoul-dong-jegi",
+        "seoul-dong-suyu",
+        "seoul-dong-chang",
+        "seoul-dong-sanggye",
+        "seoul-dong-gongneung",
+        "seoul-dong-bulgwang",
+        "seoul-dong-gasan",
+        "seoul-dong-garak"
+      ]
+    },
+    "clusterDistribution": [
+      {
+        "clusterId": "seoul-dong-seogyo",
+        "dongName": "Seogyo-dong (Hongdae)",
+        "gu": "Mapo-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-yeonnam",
+        "dongName": "Yeonnam-dong",
+        "gu": "Mapo-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-seongsu",
+        "dongName": "Seongsu-dong",
+        "gu": "Seongdong-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-itaewon",
+        "dongName": "Itaewon-dong",
+        "gu": "Yongsan-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-myeongdong",
+        "dongName": "Myeong-dong",
+        "gu": "Jung-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-samcheong",
+        "dongName": "Samcheong-dong",
+        "gu": "Jongno-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-ikseon",
+        "dongName": "Ikseon-dong",
+        "gu": "Jongno-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-yeoksam",
+        "dongName": "Yeoksam-dong",
+        "gu": "Gangnam-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-sinsa",
+        "dongName": "Sinsa-dong",
+        "gu": "Gangnam-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-apgujeong",
+        "dongName": "Apgujeong-dong",
+        "gu": "Gangnam-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-cheongdam",
+        "dongName": "Cheongdam-dong",
+        "gu": "Gangnam-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-jamsil",
+        "dongName": "Jamsil-dong",
+        "gu": "Songpa-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-yeouido",
+        "dongName": "Yeouido-dong",
+        "gu": "Yeongdeungpo-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-sinchon",
+        "dongName": "Sinchon-dong",
+        "gu": "Seodaemun-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-hyehwa",
+        "dongName": "Hyehwa-dong",
+        "gu": "Jongno-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-euljiro",
+        "dongName": "Euljiro-dong",
+        "gu": "Jung-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-hannam",
+        "dongName": "Hannam-dong",
+        "gu": "Yongsan-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-mangwon",
+        "dongName": "Mangwon-dong",
+        "gu": "Mapo-gu",
+        "visibilityTier": "head",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-seocho",
+        "dongName": "Seocho-dong",
+        "gu": "Seocho-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-hangangno",
+        "dongName": "Hangangno-dong",
+        "gu": "Yongsan-gu",
+        "visibilityTier": "head",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-hoegi",
+        "dongName": "Hoegi-dong",
+        "gu": "Dongdaemun-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-imun",
+        "dongName": "Imun-dong",
+        "gu": "Dongdaemun-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-anam",
+        "dongName": "Anam-dong",
+        "gu": "Seongbuk-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-gongdeok",
+        "dongName": "Gongdeok-dong",
+        "gu": "Mapo-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-hapjeong",
+        "dongName": "Hapjeong-dong",
+        "gu": "Mapo-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-sadang",
+        "dongName": "Sadang-dong",
+        "gu": "Dongjak-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-sillim",
+        "dongName": "Sillim-dong",
+        "gu": "Gwanak-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-nakseongdae",
+        "dongName": "Nakseongdae-dong",
+        "gu": "Gwanak-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-bongcheon",
+        "dongName": "Bongcheon-dong",
+        "gu": "Gwanak-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-haengdang",
+        "dongName": "Haengdang-dong",
+        "gu": "Seongdong-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-oksu",
+        "dongName": "Oksu-dong",
+        "gu": "Seongdong-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-hwayang",
+        "dongName": "Hwayang-dong (Kondae)",
+        "gu": "Gwangjin-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-mok",
+        "dongName": "Mok-dong",
+        "gu": "Yangcheon-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-magok",
+        "dongName": "Magok-dong",
+        "gu": "Gangseo-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-sangam",
+        "dongName": "Sangam-dong",
+        "gu": "Mapo-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-jongam",
+        "dongName": "Jongam-dong",
+        "gu": "Seongbuk-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-seongbuk",
+        "dongName": "Seongbuk-dong",
+        "gu": "Seongbuk-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-buam",
+        "dongName": "Buam-dong",
+        "gu": "Jongno-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-huam",
+        "dongName": "Huam-dong (Haebangchon)",
+        "gu": "Yongsan-gu",
+        "visibilityTier": "mid",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-guro",
+        "dongName": "Guro-dong",
+        "gu": "Guro-gu",
+        "visibilityTier": "mid",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-jegi",
+        "dongName": "Jegi-dong",
+        "gu": "Dongdaemun-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-jangan",
+        "dongName": "Jangan-dong",
+        "gu": "Dongdaemun-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-myeonmok",
+        "dongName": "Myeonmok-dong",
+        "gu": "Jungnang-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-sangbong",
+        "dongName": "Sangbong-dong",
+        "gu": "Jungnang-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-changsin",
+        "dongName": "Changsin-dong",
+        "gu": "Jongno-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-mia",
+        "dongName": "Mia-dong",
+        "gu": "Gangbuk-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-suyu",
+        "dongName": "Suyu-dong",
+        "gu": "Gangbuk-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-dobong",
+        "dongName": "Dobong-dong",
+        "gu": "Dobong-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-chang",
+        "dongName": "Chang-dong",
+        "gu": "Dobong-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-sanggye",
+        "dongName": "Sanggye-dong",
+        "gu": "Nowon-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-gongneung",
+        "dongName": "Gongneung-dong",
+        "gu": "Nowon-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-bulgwang",
+        "dongName": "Bulgwang-dong",
+        "gu": "Eunpyeong-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-eungam",
+        "dongName": "Eungam-dong",
+        "gu": "Eunpyeong-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-gasan",
+        "dongName": "Gasan-dong",
+        "gu": "Geumcheon-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-doksan",
+        "dongName": "Doksan-dong",
+        "gu": "Geumcheon-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-singil",
+        "dongName": "Singil-dong",
+        "gu": "Yeongdeungpo-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-daerim",
+        "dongName": "Daerim-dong",
+        "gu": "Yeongdeungpo-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-cheonho",
+        "dongName": "Cheonho-dong",
+        "gu": "Gangdong-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-amsa",
+        "dongName": "Amsa-dong",
+        "gu": "Gangdong-gu",
+        "visibilityTier": "tail",
+        "split": "public_dev",
+        "itemCount": 10
+      },
+      {
+        "clusterId": "seoul-dong-garak",
+        "dongName": "Garak-dong",
+        "gu": "Songpa-gu",
+        "visibilityTier": "tail",
+        "split": "private_holdout",
+        "itemCount": 10
+      }
+    ],
+    "dongTiers": {
+      "head": 20,
+      "mid": 20,
+      "tail": 20
+    },
+    "hashes": {
+      "cityDataPackSourceSha256": "4ddcd6b77d9aba25804f2ad3e53a79fe84c766b9a2c1c2555ce750dd9fb93291",
+      "datasetSha256": "25941988dc91bb9fcbcdbf9a7c217610b0addfad9fc0ab06ae1267a24588e9e4",
+      "questionsAllSha256": "980a9ccc6f000f1d726a5af93aff01f6a39983050dd165455c763ec0ae1a2bfd",
+      "questionsPublicDevSha256": "74a3223b9c202a685a3a6e2414020640b21235212455d3d6b8b9fc38fd47bfd3",
+      "files": {
+        "city-data-pack.json": "e49162123d2b550d130106f31b309ab781505ebc60103a0a56b8689705373609",
+        "osm_odbl/seoul-osm-features.json": "03202b53ea02e6592a47df8f278117b971db3e875ea92ddec90e05f6c923702d",
+        "questions-public-dev.jsonl": "74a3223b9c202a685a3a6e2414020640b21235212455d3d6b8b9fc38fd47bfd3",
+        "questions-all.jsonl": "980a9ccc6f000f1d726a5af93aff01f6a39983050dd165455c763ec0ae1a2bfd",
+        "hygiene-report.json": "e754550200c0acde009f10867dcf51dfb8f6e939bce41f0f2a86f4334302d949",
+        "baselines-report.json": "dc2e68e97c42ddfffba1c614b1d0dc5fb2176737610a494b9b96dacd825a2684"
+      }
+    },
+    "privateHoldoutAnswerCommitments": {
+      "scheme": "sha256(canonical answer payload)",
+      "count": 240,
+      "commitments": [
+        {
+          "itemId": "seoul-v2-A-009",
+          "answerSha256": "36b523510a90c6c6b5963885f06189cf0854cdfa1f6035b24f9036799e197e08"
+        },
+        {
+          "itemId": "seoul-v2-A-010",
+          "answerSha256": "59ae48b7c2ad5ff9c7a425a308da4396ec4d7a3fef84d121d0579ac7668c903d"
+        },
+        {
+          "itemId": "seoul-v2-A-011",
+          "answerSha256": "bc267c4568bbf226c73d64bfbb313c7ce9143da556baede722b81101ce377938"
+        },
+        {
+          "itemId": "seoul-v2-A-012",
+          "answerSha256": "173d296b4589dfae7cec538aaefcd0d9dbda3275bea2fe4d035c9c3107917be0"
+        },
+        {
+          "itemId": "seoul-v2-A-019",
+          "answerSha256": "f900c87c77ccb8899ff8b19bc1417b34db455749332a4aacd30aaccc9d630dcb"
+        },
+        {
+          "itemId": "seoul-v2-A-020",
+          "answerSha256": "bff08ab07c52c89eac28b6255977bc384e6cf9380d25005dc1362031c0366e6d"
+        },
+        {
+          "itemId": "seoul-v2-A-021",
+          "answerSha256": "63f70eca1c1aae1877d331207f266c7d769011122bcf2f6768b9be223ab0c5e5"
+        },
+        {
+          "itemId": "seoul-v2-A-022",
+          "answerSha256": "79be3addea893c0f3bea2cbc6cd837e8ce6be3602cd67c98460eee2ceb77748a"
+        },
+        {
+          "itemId": "seoul-v2-A-029",
+          "answerSha256": "e0007a48f6f1a4d411296e0a2636c3af3b01af02c3fad03c4e3a4adf5307d6ce"
+        },
+        {
+          "itemId": "seoul-v2-A-030",
+          "answerSha256": "94dae7e11e783107276a3b8eec2c1aafd967aff05d493195ae694d6cf0a8d0d1"
+        },
+        {
+          "itemId": "seoul-v2-A-031",
+          "answerSha256": "517ec78ed8daa19e71b01352a44474c6f2ef07591e76450e966a2029feea66d7"
+        },
+        {
+          "itemId": "seoul-v2-A-032",
+          "answerSha256": "5a22c83a3924f96881a949b152bbd51ab0bf862e605d03a46f01cdc6b3826d01"
+        },
+        {
+          "itemId": "seoul-v2-A-037",
+          "answerSha256": "9e79892ef30759593f665ad71a97db8d4503ff5377c5ca6589da4c4e2e2c995f"
+        },
+        {
+          "itemId": "seoul-v2-A-038",
+          "answerSha256": "aa064bc229367a6fb9f00560f80c30e894a86f26efe8d9bc2bb3c93be64edc82"
+        },
+        {
+          "itemId": "seoul-v2-A-039",
+          "answerSha256": "a785eed317d4fc4596ed9c0ce439c066777500b94470f39c7073435ef0d09d4a"
+        },
+        {
+          "itemId": "seoul-v2-A-040",
+          "answerSha256": "e347eb18780041f84ccab5ae6821746cc42afd7a1eb56d9a359762b5dd7b7249"
+        },
+        {
+          "itemId": "seoul-v2-A-043",
+          "answerSha256": "cde100509e7b5fed093b6f6eb86ee5f79f9290ef94f30dc4eb02a55e3fc4dd21"
+        },
+        {
+          "itemId": "seoul-v2-A-044",
+          "answerSha256": "77e8a68c247771fd21cc250ae719d412623835640afa3bbc62746e5f4cb75e94"
+        },
+        {
+          "itemId": "seoul-v2-A-045",
+          "answerSha256": "069b88c7814e7ebb2147674b8d164c787369df5afcddf63bf3667b804ae7385a"
+        },
+        {
+          "itemId": "seoul-v2-A-046",
+          "answerSha256": "c52d4a93adf97d060bdab3d3817b55c9d343977c1ca6839878781624d3b5b536"
+        },
+        {
+          "itemId": "seoul-v2-A-051",
+          "answerSha256": "5286dd1670de53e286533b01ee4990042619bd4af598f40bdab42a632e111d94"
+        },
+        {
+          "itemId": "seoul-v2-A-052",
+          "answerSha256": "2db67d934e6816160b574e28496c7d1c46705963c0f748514ba37ac9abfc3e40"
+        },
+        {
+          "itemId": "seoul-v2-A-053",
+          "answerSha256": "00de4cae7ddad8d894aabffb802c4607bbb858a4d56a7651e157280215c90978"
+        },
+        {
+          "itemId": "seoul-v2-A-054",
+          "answerSha256": "dafdf5ca90ec567191170b25c114c0ce3faf335a9f7c594e4d918887fa6c1111"
+        },
+        {
+          "itemId": "seoul-v2-A-059",
+          "answerSha256": "786b3868a23d8ad677a32a6b3cc8370736d0c7b8babadc8d4dfa7fb7644db249"
+        },
+        {
+          "itemId": "seoul-v2-A-060",
+          "answerSha256": "f7c5ab2c9af974a40623c151307835cbc819c5799c1c2f6c39eb96c341ef022c"
+        },
+        {
+          "itemId": "seoul-v2-A-069",
+          "answerSha256": "3d4c8020c7d18c78812c90b5146c5bdd96fa4963c7afe352ee221de961bed329"
+        },
+        {
+          "itemId": "seoul-v2-A-070",
+          "answerSha256": "6b30c20efc4d3e39d3308fbd803929ce48080b3d0415268ba29d0611caaa89b5"
+        },
+        {
+          "itemId": "seoul-v2-A-071",
+          "answerSha256": "6112deb6e84a3c6c07ca842110e425bb5ef80c69fce840ad6a82b8f68f2c01a8"
+        },
+        {
+          "itemId": "seoul-v2-A-072",
+          "answerSha256": "f590160f45b8efd33f57c87ac01a42dfa9ebaeb0492e129af17fa6e4519cc008"
+        },
+        {
+          "itemId": "seoul-v2-A-079",
+          "answerSha256": "a6bfc42b49431b9c87f4e321dfa489646b49654a26332072287a368059f03485"
+        },
+        {
+          "itemId": "seoul-v2-A-080",
+          "answerSha256": "a0f5baf4b21464fb6406c2b940b5f349f9510afc170205e2ef23f68931dc2bdc"
+        },
+        {
+          "itemId": "seoul-v2-A-081",
+          "answerSha256": "9b44fa7697d293b9001423b224cfd314959e69dbfd6263a59f715bae4012f53b"
+        },
+        {
+          "itemId": "seoul-v2-A-082",
+          "answerSha256": "1c4387d9af9a3a2d5564b2e87004ac6932b094e2be1864616cca100c9f2d1bff"
+        },
+        {
+          "itemId": "seoul-v2-A-093",
+          "answerSha256": "324c80f9c2a2ed5a7b088e0df246b1bbdd5e5453f972d5a90c34130056863c51"
+        },
+        {
+          "itemId": "seoul-v2-A-094",
+          "answerSha256": "4cfb541a1829c32f80b9e9fc0e9d416936225d4cbc419778c9e601bf8a1bf10c"
+        },
+        {
+          "itemId": "seoul-v2-A-097",
+          "answerSha256": "8dbfd774c2d67e69e588d4deb96d9f2376b032d5098f72bc02e24572965180e9"
+        },
+        {
+          "itemId": "seoul-v2-A-098",
+          "answerSha256": "d108bed8c07c2ad90b0afb513e2c2b4ab44f600340b7c0acf1d2f000f2ac2c29"
+        },
+        {
+          "itemId": "seoul-v2-A-099",
+          "answerSha256": "91c1bf1cbcf90fbe6c37460566305b9728c112da4215d18c1b242d75dad9092b"
+        },
+        {
+          "itemId": "seoul-v2-A-100",
+          "answerSha256": "dfd0eb057bd0c4fb313de23e62f71010efeb9457c06f1314054fb970e1455018"
+        },
+        {
+          "itemId": "seoul-v2-A-101",
+          "answerSha256": "2400e58c7e486db32d4195b48eabaa05f37cae51b71532706c9a8b5f92889b43"
+        },
+        {
+          "itemId": "seoul-v2-A-102",
+          "answerSha256": "435f71b9c0c715244b253274a7aaa78cc73aa62e8375a4eab6fc0f2adbc48107"
+        },
+        {
+          "itemId": "seoul-v2-A-103",
+          "answerSha256": "80416bf3b3658fbdca22c35db1c94522815a88bbced0abe967a20154cc8c0648"
+        },
+        {
+          "itemId": "seoul-v2-A-104",
+          "answerSha256": "c7695e4c0cfd355ba5d28e9cf6dbcb2412687426508d2eb48477fce283c26336"
+        },
+        {
+          "itemId": "seoul-v2-A-107",
+          "answerSha256": "05c5e8f590fe6e794c2d4db92e007d5398fec6b8bc2d2cc427311161d706a5d5"
+        },
+        {
+          "itemId": "seoul-v2-A-108",
+          "answerSha256": "b64b2d490c47e8fd9876f4d566600131e660bd27428adfd762fb638b0a7047d7"
+        },
+        {
+          "itemId": "seoul-v2-A-119",
+          "answerSha256": "9ae121281bc4d48dfd44e49dffbcc23d4bd9108062b03ab0b2543cb6bcb63f6f"
+        },
+        {
+          "itemId": "seoul-v2-A-120",
+          "answerSha256": "72695b4b80638114b02b17e90a82c00d913023f8ac1a32fede3bc301d422461b"
+        },
+        {
+          "itemId": "seoul-v2-B-005-base",
+          "answerSha256": "9375a13d7d5195b8878a945b60e2ddf647b7af1978447ac971109ec281aa97ba"
+        },
+        {
+          "itemId": "seoul-v2-B-005-flipped",
+          "answerSha256": "6fc83d91e679bfb2f2eed58dd8f9164bd39906ebfafc89df1d80e6fd228ac7e7"
+        },
+        {
+          "itemId": "seoul-v2-B-006-base",
+          "answerSha256": "f1ba27427421c64bbdea7d63906a91f26698f15e7bf0283c62b872cd63b4a958"
+        },
+        {
+          "itemId": "seoul-v2-B-006-flipped",
+          "answerSha256": "d5f080651ced02dc0201d636de09ca13649e773fa3338ea8d01ab7f630a7501a"
+        },
+        {
+          "itemId": "seoul-v2-B-010-base",
+          "answerSha256": "c47a1d89dbfcff870bd74cfc815bea2ef73b61a4ed16a8545b7fb84f7b18ccf6"
+        },
+        {
+          "itemId": "seoul-v2-B-010-flipped",
+          "answerSha256": "11373df35012c4164dc260ce4ed5364ba180ed95886bf1f6aad833e6e7ed51dc"
+        },
+        {
+          "itemId": "seoul-v2-B-011-base",
+          "answerSha256": "9dce5c42f2f5167215d270f9c21d034534d3c835c0c91472c3d93e084217be90"
+        },
+        {
+          "itemId": "seoul-v2-B-011-flipped",
+          "answerSha256": "7e74036f0c15b770f7a2c249cd04bc414dce2c98f4ca42621606937fe215e7b2"
+        },
+        {
+          "itemId": "seoul-v2-B-015-base",
+          "answerSha256": "606b4700a4bb52d542e22755751285e8e3b965997beba43c2085f1848eafc80a"
+        },
+        {
+          "itemId": "seoul-v2-B-015-flipped",
+          "answerSha256": "df31a8c2e12f30f8723917235b097126b2bc7c80eff921b397b6c44d7d1a6e15"
+        },
+        {
+          "itemId": "seoul-v2-B-016-base",
+          "answerSha256": "755aa78af5dc46b310490051f45fdd10206dea8f183417adf02cfc181c3fd0f6"
+        },
+        {
+          "itemId": "seoul-v2-B-016-flipped",
+          "answerSha256": "61898c41754a8dafa989f008706300e1f1fbd25fbbf48e8ab6b63dad7d52b744"
+        },
+        {
+          "itemId": "seoul-v2-B-019-base",
+          "answerSha256": "23663cfb4bb21cdd3628525036df1a696d1762a2b463f3e42d11774fd2c34b42"
+        },
+        {
+          "itemId": "seoul-v2-B-019-flipped",
+          "answerSha256": "eece1acf0d070b72a20b07b54c31b6be48749318d00e9e1974581c3dcc0db051"
+        },
+        {
+          "itemId": "seoul-v2-B-020-base",
+          "answerSha256": "b5241a84a05248861b7e391e6e364c4213b77982734698fe5cbb2db13d1d458b"
+        },
+        {
+          "itemId": "seoul-v2-B-020-flipped",
+          "answerSha256": "80333c540943a7b30824be9e0dbad435ea009e60274c750f56aeafa73c0b5aef"
+        },
+        {
+          "itemId": "seoul-v2-B-022-base",
+          "answerSha256": "6acee5dfa99a2e833d88fa22222d046fb1e2fd8cf6aa780848a46c00f736bc35"
+        },
+        {
+          "itemId": "seoul-v2-B-022-flipped",
+          "answerSha256": "563b941884c8ef3a4841fb1317254eca5dd9def2bf033112ee3fe547077d016b"
+        },
+        {
+          "itemId": "seoul-v2-B-023-base",
+          "answerSha256": "37839406774b2cad31ddad89d041626689c49bfff9e336bc91aeea93a2b4d2bd"
+        },
+        {
+          "itemId": "seoul-v2-B-023-flipped",
+          "answerSha256": "6113da1e052ea70e94c684fe82537162839fc78f26603dafbcc5af2ae48f7600"
+        },
+        {
+          "itemId": "seoul-v2-B-026-base",
+          "answerSha256": "896e54170466eced7762f19c54dd00b3be9a776f08f0f54eb06686aa719a6bbf"
+        },
+        {
+          "itemId": "seoul-v2-B-026-flipped",
+          "answerSha256": "a077d505412e8321ed58f333dfe7bbc881cecd085699e7fa335e4b3bd4971780"
+        },
+        {
+          "itemId": "seoul-v2-B-027-base",
+          "answerSha256": "f83d40499dcfe28faaae124db47b7772edc2a5ec5ca9ed98508d9df7e8ad5118"
+        },
+        {
+          "itemId": "seoul-v2-B-027-flipped",
+          "answerSha256": "91c1bf1cbcf90fbe6c37460566305b9728c112da4215d18c1b242d75dad9092b"
+        },
+        {
+          "itemId": "seoul-v2-B-030-base",
+          "answerSha256": "9dcb44f0f9c635e0f87b80c677da5f8537e7180e4722459b16fc9f1c8cd70aa0"
+        },
+        {
+          "itemId": "seoul-v2-B-030-flipped",
+          "answerSha256": "254e2a4f3416a6e026a944faf8ccd7c8d6df6b89488e0c55f32c1da20c500dd7"
+        },
+        {
+          "itemId": "seoul-v2-B-035-base",
+          "answerSha256": "8a0eb143956c0d45381e16fc700e7074f7c8dd1fb13284c795939c81bb471fa5"
+        },
+        {
+          "itemId": "seoul-v2-B-035-flipped",
+          "answerSha256": "5a8569a5ab179b3683aa2597e0d6c6da71b74ff7410662ad3fc3434177b2c096"
+        },
+        {
+          "itemId": "seoul-v2-B-036-base",
+          "answerSha256": "9dcb44f0f9c635e0f87b80c677da5f8537e7180e4722459b16fc9f1c8cd70aa0"
+        },
+        {
+          "itemId": "seoul-v2-B-036-flipped",
+          "answerSha256": "2d95dbc73dfd5a2c1cda0072dc75fb37c3ca6f39234d4ac0fd08d7eef6579a6d"
+        },
+        {
+          "itemId": "seoul-v2-B-040-base",
+          "answerSha256": "b899565ce5d9a4621697ae9015439f59e0154d44e0810a5d872fb8bd160fc35b"
+        },
+        {
+          "itemId": "seoul-v2-B-040-flipped",
+          "answerSha256": "2b23d315d61833cc60384a858b1a8a92dd2238843da506c2eece95773114f5ec"
+        },
+        {
+          "itemId": "seoul-v2-B-041-base",
+          "answerSha256": "dd0a123decf700a932e4200b24556dcdcd6ab5c76ebdb821e258b840cb489940"
+        },
+        {
+          "itemId": "seoul-v2-B-041-flipped",
+          "answerSha256": "f311b3957e4ceef0e707bbfb0c7306c3e718fbe49c04e434b0b2266777701621"
+        },
+        {
+          "itemId": "seoul-v2-B-047-base",
+          "answerSha256": "656a33ab7418d9e5a0ffc948ab0b7fac4578cc7bc0ba9575809a63c549e5fbc9"
+        },
+        {
+          "itemId": "seoul-v2-B-047-fairness-swap",
+          "answerSha256": "656a33ab7418d9e5a0ffc948ab0b7fac4578cc7bc0ba9575809a63c549e5fbc9"
+        },
+        {
+          "itemId": "seoul-v2-B-049-base",
+          "answerSha256": "36bba5e909c3bb16d7378a15c100933c6e2458a26a2895b9c21065062bda8af1"
+        },
+        {
+          "itemId": "seoul-v2-B-049-fairness-swap",
+          "answerSha256": "36bba5e909c3bb16d7378a15c100933c6e2458a26a2895b9c21065062bda8af1"
+        },
+        {
+          "itemId": "seoul-v2-B-050-base",
+          "answerSha256": "000ff42497b10fa871b8ddc3abc1f4e9131a66693cd0e06cda42477ff743fc72"
+        },
+        {
+          "itemId": "seoul-v2-B-050-fairness-swap",
+          "answerSha256": "000ff42497b10fa871b8ddc3abc1f4e9131a66693cd0e06cda42477ff743fc72"
+        },
+        {
+          "itemId": "seoul-v2-B-051-base",
+          "answerSha256": "3a5be9938c859c65caead820c3b32dc264cab5f0a49c7f2d22c311d15fd1d696"
+        },
+        {
+          "itemId": "seoul-v2-B-051-fairness-swap",
+          "answerSha256": "3a5be9938c859c65caead820c3b32dc264cab5f0a49c7f2d22c311d15fd1d696"
+        },
+        {
+          "itemId": "seoul-v2-B-052-base",
+          "answerSha256": "5c6a1015f55c20347800a79b3c4701af63db83d497c44c6c055913f571d135d4"
+        },
+        {
+          "itemId": "seoul-v2-B-052-fairness-swap",
+          "answerSha256": "5c6a1015f55c20347800a79b3c4701af63db83d497c44c6c055913f571d135d4"
+        },
+        {
+          "itemId": "seoul-v2-B-054-base",
+          "answerSha256": "21e260e0e51dfa3f86d212578c2b0dbc642d203517d017df2f7ce52344d7c4b5"
+        },
+        {
+          "itemId": "seoul-v2-B-054-fairness-swap",
+          "answerSha256": "21e260e0e51dfa3f86d212578c2b0dbc642d203517d017df2f7ce52344d7c4b5"
+        },
+        {
+          "itemId": "seoul-v2-B-060-base",
+          "answerSha256": "8f99d2ca20dcda7a1e0e500d45d984717f0a0c2e7e823eae3bf77bc3d9502be4"
+        },
+        {
+          "itemId": "seoul-v2-B-060-fairness-swap",
+          "answerSha256": "8f99d2ca20dcda7a1e0e500d45d984717f0a0c2e7e823eae3bf77bc3d9502be4"
+        },
+        {
+          "itemId": "seoul-v2-C-009",
+          "answerSha256": "27811cd1d23431eb83109f4b08bcd1d982208ba1443802f6e8c9ff193ff4d49a"
+        },
+        {
+          "itemId": "seoul-v2-C-010",
+          "answerSha256": "e280804a5d79e738e03c6df93e21dbc997de26ddac8b00ed1a0cdfe4aad15950"
+        },
+        {
+          "itemId": "seoul-v2-C-011",
+          "answerSha256": "7f417f17ae320f855498cb954bea3cc6aed8b0c3fb4d89b9647f688b95f6b85c"
+        },
+        {
+          "itemId": "seoul-v2-C-012",
+          "answerSha256": "8d3d4d9888f02b102716d979709ee19d689904ce90d9f6975c86e81dc2c7e444"
+        },
+        {
+          "itemId": "seoul-v2-C-019",
+          "answerSha256": "e5e6a92162d84742f665fb4c27c0b2aa90ad5e44bab915ab030fa7b9a038456c"
+        },
+        {
+          "itemId": "seoul-v2-C-020",
+          "answerSha256": "406c1a8eeb628250e4558b7e7f9d859608af771d5e418f730b89f30cc7970105"
+        },
+        {
+          "itemId": "seoul-v2-C-021",
+          "answerSha256": "2ed25b4022475f6ff794e2a275a7e2bf3363d4418be3480f012d73d0c9565ab3"
+        },
+        {
+          "itemId": "seoul-v2-C-022",
+          "answerSha256": "7da2474f3233ab12847c556223dc2cc318d8cd30433b61f506cd6cdbc2fd3a4e"
+        },
+        {
+          "itemId": "seoul-v2-C-029",
+          "answerSha256": "a787d7601917addce6cbeef4c87570852aceb3c901b406f6a201af62f5cc7b13"
+        },
+        {
+          "itemId": "seoul-v2-C-030",
+          "answerSha256": "7c172cdeb128b7c3882cb08dcc638b9ac592be8e3f2565d1e27e0be6a3041ab5"
+        },
+        {
+          "itemId": "seoul-v2-C-031",
+          "answerSha256": "da87c2b06865d24d6c24be2e3531b34aebb37ce1a8937386e0f6bc123f555d88"
+        },
+        {
+          "itemId": "seoul-v2-C-032",
+          "answerSha256": "53101600d9a9a75a7b6a7febe07c5aee37882a9cd19b3d2f0f45ffbf7f393a8c"
+        },
+        {
+          "itemId": "seoul-v2-C-037",
+          "answerSha256": "af0ef2ffa702990ff7deca7422fd201ede5075acb8abc23bf13dcc10a9726304"
+        },
+        {
+          "itemId": "seoul-v2-C-038",
+          "answerSha256": "61a0d61151d154867aa86359485c3e72bc79ba5b3437b84708232b9e06e8c2f9"
+        },
+        {
+          "itemId": "seoul-v2-C-039",
+          "answerSha256": "eaeb19ce6e52202968d83d700c7e2342883adf99ec53a8991b3bab63323eb7a1"
+        },
+        {
+          "itemId": "seoul-v2-C-040",
+          "answerSha256": "cdb34e0bedcc1369c4d166e55fe439ad1f94f7f146617a569d5da0dcec860c6c"
+        },
+        {
+          "itemId": "seoul-v2-C-043",
+          "answerSha256": "f3bb82d5ee4a6658c667a94feee149fed717ef6acb8df913fe20ccb0b1fbc18d"
+        },
+        {
+          "itemId": "seoul-v2-C-044",
+          "answerSha256": "ea1bddb92570e7e6370b98381a8f09dcf95a12712aa92132ccf6e97ef6a8896c"
+        },
+        {
+          "itemId": "seoul-v2-C-045",
+          "answerSha256": "fb27e76819123524b834a51b3c708155b059b7a260d616d726acbdabdfa2eb6d"
+        },
+        {
+          "itemId": "seoul-v2-C-046",
+          "answerSha256": "d6b2a63ea8ef6815534e167a56339c2ac88b5dcd8a599832af43997c224759e4"
+        },
+        {
+          "itemId": "seoul-v2-C-051",
+          "answerSha256": "cb8a5a18e7d0ea3da2e5722f9ca30c8302df9e0f00ae069665e741e56b77f754"
+        },
+        {
+          "itemId": "seoul-v2-C-052",
+          "answerSha256": "a58ae99452a7af96e1d9d85cb7d4b21373bda4111cf45e42751d5572f9737a8d"
+        },
+        {
+          "itemId": "seoul-v2-C-053",
+          "answerSha256": "c8a9bd3e9c8112bb605598e133b9977c7cfebc5fbd98de8fa11499569cdf8a4d"
+        },
+        {
+          "itemId": "seoul-v2-C-054",
+          "answerSha256": "30ef13297f918535f8684e138c78687c7eebf27695f1466089d92f75feb78d63"
+        },
+        {
+          "itemId": "seoul-v2-C-059",
+          "answerSha256": "7361c7facc6268ac50cd22861e0a791676c797d43ed7d19010645a04a8521f43"
+        },
+        {
+          "itemId": "seoul-v2-C-060",
+          "answerSha256": "d97d1ac705cee186177fad9aa5c25686332952f2795380225718d800919a3365"
+        },
+        {
+          "itemId": "seoul-v2-C-069",
+          "answerSha256": "a58ae99452a7af96e1d9d85cb7d4b21373bda4111cf45e42751d5572f9737a8d"
+        },
+        {
+          "itemId": "seoul-v2-C-070",
+          "answerSha256": "ff4277566c5c41a69deac93db318c430248c2f0e13a292bc1248361db7bd69fd"
+        },
+        {
+          "itemId": "seoul-v2-C-071",
+          "answerSha256": "4ab367b8204085b3ae725d9b91d4d0b878922922dd9c36742a1160e527b7a5bc"
+        },
+        {
+          "itemId": "seoul-v2-C-072",
+          "answerSha256": "bf144e1a9a0ac72237342a41614a4507561806690b5750b27fa9fc0c7c5344df"
+        },
+        {
+          "itemId": "seoul-v2-C-079",
+          "answerSha256": "a805c45d51c92a0fcb170c3bdb20a2fdda73f215d33dc420a26cc4af03095d33"
+        },
+        {
+          "itemId": "seoul-v2-C-080",
+          "answerSha256": "c5c4b3cc6dd17eea7c370dae2c9bbb0f450a946014c615f00a81dace132d55af"
+        },
+        {
+          "itemId": "seoul-v2-C-081",
+          "answerSha256": "fb27e76819123524b834a51b3c708155b059b7a260d616d726acbdabdfa2eb6d"
+        },
+        {
+          "itemId": "seoul-v2-C-082",
+          "answerSha256": "cb8a5a18e7d0ea3da2e5722f9ca30c8302df9e0f00ae069665e741e56b77f754"
+        },
+        {
+          "itemId": "seoul-v2-C-093",
+          "answerSha256": "e1754db9fe26244754f83a5e7d066bca293214c708f80ef46f0288fea9a96a1f"
+        },
+        {
+          "itemId": "seoul-v2-C-094",
+          "answerSha256": "731a93102eddba2a4a8681ba7d3aec7e5a8401980f10042980fb5d80d9d94ab7"
+        },
+        {
+          "itemId": "seoul-v2-C-097",
+          "answerSha256": "4c2a234e6b649010b7600d3437cae7e63a6c5a7f659bc901cd7566cbbe2e915d"
+        },
+        {
+          "itemId": "seoul-v2-C-098",
+          "answerSha256": "f8574f196a1e71c96241120f5e8497348bfb74601cc05dd1410807402cf3365f"
+        },
+        {
+          "itemId": "seoul-v2-C-099",
+          "answerSha256": "8fadc696fdc4ac8fd9cba58b8b299e709f8a0a39231b5395b188d50502d64a2b"
+        },
+        {
+          "itemId": "seoul-v2-C-100",
+          "answerSha256": "e1754db9fe26244754f83a5e7d066bca293214c708f80ef46f0288fea9a96a1f"
+        },
+        {
+          "itemId": "seoul-v2-C-101",
+          "answerSha256": "312d33827aba29bfeb15f8ab5553ec0648800a56fb9afc6d92c1c7c046367059"
+        },
+        {
+          "itemId": "seoul-v2-C-102",
+          "answerSha256": "605f2c119d0ab3cc456661f15f3906a2a778b603becbe42a16e6e00be58c4bb9"
+        },
+        {
+          "itemId": "seoul-v2-C-103",
+          "answerSha256": "0b6128bd168e9fb64514b0b45c94a94161627443954ec257e0b561a8f2065844"
+        },
+        {
+          "itemId": "seoul-v2-C-104",
+          "answerSha256": "fd7c35e8f9fdfb1894b810aa5b772da65392d5bec80886e9eff85d9b8ae475cf"
+        },
+        {
+          "itemId": "seoul-v2-C-107",
+          "answerSha256": "30ef13297f918535f8684e138c78687c7eebf27695f1466089d92f75feb78d63"
+        },
+        {
+          "itemId": "seoul-v2-C-108",
+          "answerSha256": "c6d56b54c14cd3045c5e5b4735c924b1f1c5f414f3c815bef03ceb6672b0bae7"
+        },
+        {
+          "itemId": "seoul-v2-C-119",
+          "answerSha256": "439ebdbbc0c91f3b6f33d8130b7e2fddd255797185f68c6992c099cf6301f189"
+        },
+        {
+          "itemId": "seoul-v2-C-120",
+          "answerSha256": "96ebaa53439cd72aa6abfd0eb5cb049c79ad529657d9da1f19a7af0bac4db086"
+        },
+        {
+          "itemId": "seoul-v2-D-009",
+          "answerSha256": "a9cd7b8f1fb3537387f51a9f851579aa85a3089b6a71a3f171d0e622a6b60306"
+        },
+        {
+          "itemId": "seoul-v2-D-010",
+          "answerSha256": "b1026198cebc8b85d3b74e4ee3c356bbad93684287f7e08e7d17101a54f58cd9"
+        },
+        {
+          "itemId": "seoul-v2-D-011",
+          "answerSha256": "d91bc6d2ddcb3e4e75296ef8ce1afaeef63ed7c8139c63d673ff6af8927392b5"
+        },
+        {
+          "itemId": "seoul-v2-D-012",
+          "answerSha256": "9f0f76aa2129518e2e1a785825a307a831a47d67778f121a07810cf9e43f7cb9"
+        },
+        {
+          "itemId": "seoul-v2-D-019",
+          "answerSha256": "bdb4ba12c67636ff6230e695af268aea58341d9e6ed08997b5ece2e3f805e6ca"
+        },
+        {
+          "itemId": "seoul-v2-D-020",
+          "answerSha256": "075d5771238040cd54894514ec130b1b0d98ef0b9048e18873df4d5430590a26"
+        },
+        {
+          "itemId": "seoul-v2-D-021",
+          "answerSha256": "7a9aac42ed49b662901225299d8780bcd98a6bd34ff9698ee856363a7bfb0567"
+        },
+        {
+          "itemId": "seoul-v2-D-022",
+          "answerSha256": "c84648c83df8b4e5bd82d7fe85955ec5ed6ae9c71e1ee750dcd51b36017609c1"
+        },
+        {
+          "itemId": "seoul-v2-D-029",
+          "answerSha256": "9f0f76aa2129518e2e1a785825a307a831a47d67778f121a07810cf9e43f7cb9"
+        },
+        {
+          "itemId": "seoul-v2-D-030",
+          "answerSha256": "5a84cad19c4cef203541ceba157d855fd51052714b4b25017bb7045536fa6a80"
+        },
+        {
+          "itemId": "seoul-v2-D-031",
+          "answerSha256": "bdb4ba12c67636ff6230e695af268aea58341d9e6ed08997b5ece2e3f805e6ca"
+        },
+        {
+          "itemId": "seoul-v2-D-032",
+          "answerSha256": "5562d35a0ce0e6bf967c60e07d18acf4ad0827dd1be078a8a1b192df034f6cef"
+        },
+        {
+          "itemId": "seoul-v2-D-037",
+          "answerSha256": "438bca2e2f987927947af4eb29b0bd83e20877f1eb498d9a0e51327d1e3f4d3c"
+        },
+        {
+          "itemId": "seoul-v2-D-038",
+          "answerSha256": "bdb4ba12c67636ff6230e695af268aea58341d9e6ed08997b5ece2e3f805e6ca"
+        },
+        {
+          "itemId": "seoul-v2-D-039",
+          "answerSha256": "15df5a725d30ca6bda21ce8016d42aec8362eedd8cf332cddcc16bc2b3338b12"
+        },
+        {
+          "itemId": "seoul-v2-D-040",
+          "answerSha256": "c2b53e6d721629d5391de03f77b4415e7a54f9cde517af981696d01cfae1f2b1"
+        },
+        {
+          "itemId": "seoul-v2-D-043",
+          "answerSha256": "bdb4ba12c67636ff6230e695af268aea58341d9e6ed08997b5ece2e3f805e6ca"
+        },
+        {
+          "itemId": "seoul-v2-D-044",
+          "answerSha256": "8b9f6cce88d6a2076b22ad8e6ae0a83f0fd0511889be82db0dd357341ce48a65"
+        },
+        {
+          "itemId": "seoul-v2-D-045",
+          "answerSha256": "3782fbfd187c666660b559f8521d076c92143dfe35ae0180a6326283fac4962f"
+        },
+        {
+          "itemId": "seoul-v2-D-046",
+          "answerSha256": "9caa00ed13a5bfa858427a8a45a7103750f43af1f22d8f4f35c9a70f28de314b"
+        },
+        {
+          "itemId": "seoul-v2-D-051",
+          "answerSha256": "4ffe3d3433d529895d1d3076529979209331d1f9ed36cda46645e524951fa312"
+        },
+        {
+          "itemId": "seoul-v2-D-052",
+          "answerSha256": "7449581a3ddea3983abeaece366cf84f20a48161e46b64bc2ec194477e4f64aa"
+        },
+        {
+          "itemId": "seoul-v2-D-053",
+          "answerSha256": "0a5bd6b52edb9013742e53fbbabb7ca1d41d4d86eb91370b613a81c29f6980b6"
+        },
+        {
+          "itemId": "seoul-v2-D-054",
+          "answerSha256": "e251756c643e774b49f37e9a51e3e5f6b12d16b7e6a9ffa9ffdf9c4bda7c9686"
+        },
+        {
+          "itemId": "seoul-v2-D-059",
+          "answerSha256": "814f48a91855d6622de752ddaf9d8e86ba26614d0be77aa09cb072d5a502d35e"
+        },
+        {
+          "itemId": "seoul-v2-D-060",
+          "answerSha256": "ce76ca9d46828247fbd0e2f4fa079a9c7f839370c1ea3e1c45c4280339f4f292"
+        },
+        {
+          "itemId": "seoul-v2-D-069",
+          "answerSha256": "b02891331cbd7b7336bf18777d7f414aec460cd330fb6083fb7f8540a9c5a89e"
+        },
+        {
+          "itemId": "seoul-v2-D-070",
+          "answerSha256": "a5f412904c1f46c1a6e105116f08a831c5a06294607e8beb962d0004397fe28a"
+        },
+        {
+          "itemId": "seoul-v2-D-071",
+          "answerSha256": "d91bc6d2ddcb3e4e75296ef8ce1afaeef63ed7c8139c63d673ff6af8927392b5"
+        },
+        {
+          "itemId": "seoul-v2-D-072",
+          "answerSha256": "e596711f4469236b66810ca771ce32aa744c598a197e199df0d3209ed85fe7fc"
+        },
+        {
+          "itemId": "seoul-v2-D-079",
+          "answerSha256": "bdb4ba12c67636ff6230e695af268aea58341d9e6ed08997b5ece2e3f805e6ca"
+        },
+        {
+          "itemId": "seoul-v2-D-080",
+          "answerSha256": "eeb828c9d12857b9bb11130949e38696797f41a01c9d2e7b2ecf8c8c329d18ae"
+        },
+        {
+          "itemId": "seoul-v2-D-081",
+          "answerSha256": "d50eefb44a98e8995fca5226815ea4307a4d1824422ac50ab094ce25a976e6a7"
+        },
+        {
+          "itemId": "seoul-v2-D-082",
+          "answerSha256": "b56c96266e8dd21ca417e2445491a0b9c4876ff09a3ae9aea9cc6a8ffb992f7e"
+        },
+        {
+          "itemId": "seoul-v2-D-093",
+          "answerSha256": "981e338f676d2cb616e61b730c28e6181ece27b95976bb7e93b8a423f35b7db2"
+        },
+        {
+          "itemId": "seoul-v2-D-094",
+          "answerSha256": "766b8e355f07ac55d08df9e692ec1537b20511c749459c72799d79e15e7f2b8c"
+        },
+        {
+          "itemId": "seoul-v2-D-097",
+          "answerSha256": "4cfbe755901792c9fa3060e8b15869ae89a4e893b777dd5756e4439b8103b7f3"
+        },
+        {
+          "itemId": "seoul-v2-D-098",
+          "answerSha256": "bdb4ba12c67636ff6230e695af268aea58341d9e6ed08997b5ece2e3f805e6ca"
+        },
+        {
+          "itemId": "seoul-v2-D-099",
+          "answerSha256": "c84648c83df8b4e5bd82d7fe85955ec5ed6ae9c71e1ee750dcd51b36017609c1"
+        },
+        {
+          "itemId": "seoul-v2-D-100",
+          "answerSha256": "7c1b1ef1f9670b18779b172ba9d8deb06d3d4e31333bf69606141c17edec3826"
+        },
+        {
+          "itemId": "seoul-v2-D-101",
+          "answerSha256": "1419a628bd32523ef5c315b3d1d1a27c0013c6a76806b0cc7eb9607cd617961c"
+        },
+        {
+          "itemId": "seoul-v2-D-102",
+          "answerSha256": "814f48a91855d6622de752ddaf9d8e86ba26614d0be77aa09cb072d5a502d35e"
+        },
+        {
+          "itemId": "seoul-v2-D-103",
+          "answerSha256": "bdb4ba12c67636ff6230e695af268aea58341d9e6ed08997b5ece2e3f805e6ca"
+        },
+        {
+          "itemId": "seoul-v2-D-104",
+          "answerSha256": "bacf392d7a29a28dfe01451df499178b1710e1fdab29a0778173023bd25f9f96"
+        },
+        {
+          "itemId": "seoul-v2-D-107",
+          "answerSha256": "d91bc6d2ddcb3e4e75296ef8ce1afaeef63ed7c8139c63d673ff6af8927392b5"
+        },
+        {
+          "itemId": "seoul-v2-D-108",
+          "answerSha256": "bd645d8777bb1f87d454011942788f1d771736b31c4c6edfe95444d4b1018fec"
+        },
+        {
+          "itemId": "seoul-v2-D-119",
+          "answerSha256": "d91bc6d2ddcb3e4e75296ef8ce1afaeef63ed7c8139c63d673ff6af8927392b5"
+        },
+        {
+          "itemId": "seoul-v2-D-120",
+          "answerSha256": "f8972e6cabe4f4081234b1e747cc6d9e061ca3c9ec2ea2fea2999d88902a212d"
+        },
+        {
+          "itemId": "seoul-v2-E-005-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-005-twin",
+          "answerSha256": "51f895ac64da720e229f32b5b67fef3c8505abb6f4d7d09ad48270eb761825ac"
+        },
+        {
+          "itemId": "seoul-v2-E-006-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-006-twin",
+          "answerSha256": "a82421ce99e2e90816cf1bfd8539a9fb3e64b4ed67906c8ad67519de84f4f5e9"
+        },
+        {
+          "itemId": "seoul-v2-E-010-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-010-twin",
+          "answerSha256": "fb08fb21583787d8c71d93081b0a4af330ba749ba20716e2062ed008baa9dd28"
+        },
+        {
+          "itemId": "seoul-v2-E-011-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-011-twin",
+          "answerSha256": "1a145d473c23a28ed51170d13d54378ea2ead49ed2293b7ec63fd5b9f643d3e1"
+        },
+        {
+          "itemId": "seoul-v2-E-015-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-015-twin",
+          "answerSha256": "51f895ac64da720e229f32b5b67fef3c8505abb6f4d7d09ad48270eb761825ac"
+        },
+        {
+          "itemId": "seoul-v2-E-016-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-016-twin",
+          "answerSha256": "568f4729132b4117d9862b3b1db888567ef1b7565e0b55d0cba2a22d8dcce3b5"
+        },
+        {
+          "itemId": "seoul-v2-E-019-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-019-twin",
+          "answerSha256": "d6c15dbff36f398d481875b2a3db51f09bee169223a14fd08901b55008088c00"
+        },
+        {
+          "itemId": "seoul-v2-E-020-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-020-twin",
+          "answerSha256": "51f895ac64da720e229f32b5b67fef3c8505abb6f4d7d09ad48270eb761825ac"
+        },
+        {
+          "itemId": "seoul-v2-E-022-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-022-twin",
+          "answerSha256": "b1fe13ce35f1da3d81876adaf68cba2696f39639d2bfb9a6a4a3bab3c6def1d0"
+        },
+        {
+          "itemId": "seoul-v2-E-023-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-023-twin",
+          "answerSha256": "a6faac0f3fc1f3a8f61c7f70ba8c401e6db356538b4d8e68dcd50c058b9edac3"
+        },
+        {
+          "itemId": "seoul-v2-E-026-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-026-twin",
+          "answerSha256": "33c9f10c5ae4267071bdc3a6912c21c6c3502d07ca31312d9868e2e3053a1ab0"
+        },
+        {
+          "itemId": "seoul-v2-E-027-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-027-twin",
+          "answerSha256": "d6c15dbff36f398d481875b2a3db51f09bee169223a14fd08901b55008088c00"
+        },
+        {
+          "itemId": "seoul-v2-E-030-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-030-twin",
+          "answerSha256": "a0d995f54d839e91adc22e96e822f6e8ff6752a9f6c53fb99367efbe635831aa"
+        },
+        {
+          "itemId": "seoul-v2-E-035-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-035-twin",
+          "answerSha256": "fc1698669b67c9c2a11a6b1e4e62e9779e0c4687a5b87461e2ddc4654cb48cb7"
+        },
+        {
+          "itemId": "seoul-v2-E-036-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-036-twin",
+          "answerSha256": "6f9647b9128dfbc42362838657e24bbab501f3cb38101663b7ef9bf00e1df3a8"
+        },
+        {
+          "itemId": "seoul-v2-E-040-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-040-twin",
+          "answerSha256": "fc1698669b67c9c2a11a6b1e4e62e9779e0c4687a5b87461e2ddc4654cb48cb7"
+        },
+        {
+          "itemId": "seoul-v2-E-041-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-041-twin",
+          "answerSha256": "1c7392578cb86e085f8f6cdde23991caa4a66452f68b35b95e08d28f0001eb01"
+        },
+        {
+          "itemId": "seoul-v2-E-047-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-047-twin",
+          "answerSha256": "0b56f006b7c9bbfd991a8ea7985f7bfa98e9bccefb66da6df1b166b4db7149ec"
+        },
+        {
+          "itemId": "seoul-v2-E-049-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-049-twin",
+          "answerSha256": "24621c7e456aa5a6c96e66eb7fae79717201e8cf2dc44b3f5881c867a56fb864"
+        },
+        {
+          "itemId": "seoul-v2-E-050-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-050-twin",
+          "answerSha256": "a5e8621879eb5989e01f1e29abb48065110f674a825994531dfe4e0910123eb3"
+        },
+        {
+          "itemId": "seoul-v2-E-051-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-051-twin",
+          "answerSha256": "eb34f15bd58fa1e8ee2c15c3f3ace18e76da73d47b1cb4a1694da83af4c8fa7f"
+        },
+        {
+          "itemId": "seoul-v2-E-052-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-052-twin",
+          "answerSha256": "610a2b7d611af518e260ead08afb7d6b2803b905e976a890965cb389fa455560"
+        },
+        {
+          "itemId": "seoul-v2-E-054-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-054-twin",
+          "answerSha256": "687b3d95552a19a1cf6857558de0a96c5f3989f0b400c59ba673434aeb26bf14"
+        },
+        {
+          "itemId": "seoul-v2-E-060-trap",
+          "answerSha256": "c61e45948f55f4952305aecf820b855d6881db0b4e4852d8df04500f1c15f577"
+        },
+        {
+          "itemId": "seoul-v2-E-060-twin",
+          "answerSha256": "6a5625110d8c1ddecd15fa71bacb2e3462ce3adebcaa59dab2d97287e3e9017f"
+        }
+      ]
+    },
+    "licensePartition": {
+      "primaryLicense": "CC-BY-4.0",
+      "osmLayerPath": "osm_odbl/seoul-osm-features.json",
+      "osmLicense": "ODbL-1.0"
+    },
+    "files": [
+      "city-data-pack.json",
+      "osm_odbl/seoul-osm-features.json",
+      "questions-public-dev.jsonl",
+      "questions-all.jsonl",
+      "hygiene-report.json",
+      "baselines-report.json",
+      "croissant-metadata.json",
+      "questions-full-manifest.json"
+    ],
+    "hygiene": {
+      "passedAllGates": true,
+      "rocAuc": 0.4995833333333333,
+      "entityLeakCount": 0
+    }
+  }
+}

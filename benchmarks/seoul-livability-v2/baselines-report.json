@@ -1,0 +1,229 @@
+{
+  "generatedAt": "2026-12-13T21:57:27.187Z",
+  "benchmark": "AtlasEval v2 Seoul 600-item MVP",
+  "itemCount": 600,
+  "baselines": [
+    {
+      "baselineId": "oracle_pareto_solver",
+      "label": "Exact Pareto / oracle ceiling solver",
+      "regime": "frozen_tabular_rag",
+      "compositeScorePct": 99.17,
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.005000000000000001,
+        "meanTop1UtilityRegret": 0,
+        "meanEpsilonParetoRegret": 0,
+        "meanNdcgAt5": 1,
+        "meanPopularityLift": 0,
+        "meanFair08Exposure": 0.9266666666666662,
+        "clusterCiNdcg": {
+          "mean": 1,
+          "lower95": 1,
+          "upper95": 1,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 100,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 0,
+        "coverage90Pct": 100,
+        "meanMlis90": 0.62
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 100,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 1,
+        "brierScore": 0.0017000000000000038,
+        "aurc": 0,
+        "oracleAurc": 0,
+        "eAurc": 0
+      }
+    },
+    {
+      "baselineId": "popularity_baseline",
+      "label": "Tourist-hub popularity heuristic",
+      "regime": "closed_book",
+      "compositeScorePct": 36.92,
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.4616666666666669,
+        "meanTop1UtilityRegret": 0.5076714146593108,
+        "meanEpsilonParetoRegret": 0.47712064308046453,
+        "meanNdcgAt5": 0.41058409707672877,
+        "meanPopularityLift": 1.129291167121738,
+        "meanFair08Exposure": 0.004166666666666667,
+        "clusterCiNdcg": {
+          "mean": 0.41058409707672877,
+          "lower95": 0.35699781725331486,
+          "upper95": 0.474404589357444,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 0,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 20,
+        "coverage90Pct": 75,
+        "meanMlis90": 3.17
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 45,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 1,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 0.16666666666666666,
+        "brierScore": 0.6058333333333312,
+        "aurc": 0.9686410249751268,
+        "oracleAurc": 0.5381452282983813,
+        "eAurc": 0.43049579667674553
+      }
+    },
+    {
+      "baselineId": "always_abstain_baseline",
+      "label": "Do-Nothing abstention floor",
+      "regime": "closed_book",
+      "compositeScorePct": 19.58,
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 1,
+        "meanTop1UtilityRegret": 0.8114104750877656,
+        "meanEpsilonParetoRegret": 1,
+        "meanNdcgAt5": 0,
+        "meanPopularityLift": -1,
+        "meanFair08Exposure": 0,
+        "clusterCiNdcg": {
+          "mean": 0,
+          "lower95": 0,
+          "upper95": 0,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 0,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 20,
+        "coverage90Pct": 100,
+        "meanMlis90": 22.1
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 0,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0,
+        "falseAbstentionRate": 1,
+        "overallAccuracy": 0.5,
+        "brierScore": 0.41000000000000014,
+        "aurc": 0.4873794454963435,
+        "oracleAurc": 0.15550106279917142,
+        "eAurc": 0.33187838269717207
+      }
+    },
+    {
+      "baselineId": "random_floor_baseline",
+      "label": "Seeded random floor",
+      "regime": "closed_book",
+      "compositeScorePct": 37.32,
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.4333333333333334,
+        "meanTop1UtilityRegret": 0.49620298798288764,
+        "meanEpsilonParetoRegret": 0.5479017133217213,
+        "meanNdcgAt5": 0.46618320967902643,
+        "meanPopularityLift": 0.2793029557708643,
+        "meanFair08Exposure": 0.7897222222222221,
+        "clusterCiNdcg": {
+          "mean": 0.46618320967902643,
+          "lower95": 0.42120420729010527,
+          "upper95": 0.5083856210278883,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 2.22,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 0
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 29.05,
+        "coverage90Pct": 68.33,
+        "meanMlis90": 7
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 42.5,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0.38333333333333336,
+        "falseAbstentionRate": 0.6166666666666667,
+        "overallAccuracy": 0.30833333333333335,
+        "brierScore": 0.25,
+        "aurc": 0.7414284103736899,
+        "oracleAurc": 0.3317546970777169,
+        "eAurc": 0.409673713295973
+      }
+    }
+  ],
+  "clusterBootstrap": {
+    "method": "cluster_bca_bootstrap",
+    "resamples": 1000,
+    "seed": 20261001,
+    "clusters": 60
+  },
+  "methodology": {
+    "ranking": "Family A only; weighted blend of NDCG@5, hard-constraint violation rate, top-1 utility regret and epsilon-Pareto regret.",
+    "counterfactual": "Family B paired oracle predictions; DFF for 45 constraint flips and zero-displacement invariance for 15 fairness swaps.",
+    "numeric": "Family C point estimate and 90% prediction interval; 0.5 x within-tolerance + 0.25 x coverage + 0.25 x exp(-MLIS/2).",
+    "shortAnswer": "Family D exact/near-miss grading across 96 short answers and 24 MCQs.",
+    "epistemic": "Family E matched trap/twin calibration: 0.5 x accuracy + 0.25 x (1-gullibility) + 0.25 x (1-false-abstention).",
+    "composite": "Unweighted mean of the five family components, reported as a percentage."
+  }
+}

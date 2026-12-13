@@ -1,0 +1,341 @@
+{
+  "benchmark": "Seoul City-Specific Livability & Spatial Benchmark v1 (100 Questions)",
+  "version": "v1",
+  "city": "Seoul",
+  "countryCode": "KR",
+  "seed": "seoul-livability-100-v1",
+  "sha256": "ff42c76aa4c8ec8e82b8c054cc60b81f05f00f118135c306f557a1621644a9bb",
+  "itemCount": 100,
+  "mixedGranularityCount": 0,
+  "fetchedAt": "2026-12-13T20:35:47.438Z",
+  "slices": {
+    "transit-walkability": 20,
+    "demographics-safety": 15,
+    "spatial-containment": 20,
+    "local-livability": 15,
+    "nature-views-topo": 20,
+    "abstention-trap": 10
+  },
+  "formats": {
+    "mcq": 78,
+    "numeric": 10,
+    "short-answer": 2,
+    "abstention-trap": 10
+  },
+  "questionsFile": "benchmarks/seoul-livability-v1/questions.jsonl",
+  "evaluationMode": "closed-book (no tools, no web search), matched high reasoning effort",
+  "sources": [
+    "Wikidata SPARQL (25 Seoul Autonomous Districts: area, population, coordinates)",
+    "Open-Meteo Elevation API (SRTM/Copernicus DEM 1 km terrain relief)",
+    "OpenStreetMap Overpass API (2026-12-13 parks, viewpoints, cafes, walkability)",
+    "Seoul Metro / Korail Official Network & KNPA 5-Major-Crime District Statistics"
+  ],
+  "results": [
+    {
+      "rank": 1,
+      "model": "Gemini 4 Neon (high)",
+      "modelId": "gemini-4-neon",
+      "effort": "high",
+      "reasoningSetting": "thought_level: high",
+      "rawResponseFile": "benchmarks/seoul-livability-v1/responses/gemini-4-neon-high.txt",
+      "parsedCount": 100,
+      "correct": 100,
+      "incorrect": 0,
+      "unanswered": 0,
+      "accuracyPct": 100,
+      "chanceAdjustedPct": 100,
+      "ci95": {
+        "lower": 96.3,
+        "upper": 100,
+        "method": "wilson"
+      },
+      "hallucinationRatePct": 0,
+      "abstentionRatePct": 0,
+      "bySlice": {
+        "transit-walkability": {
+          "correct": 20,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 100
+        },
+        "demographics-safety": {
+          "correct": 15,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 15,
+          "accuracyPct": 100
+        },
+        "spatial-containment": {
+          "correct": 20,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 100
+        },
+        "local-livability": {
+          "correct": 15,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 15,
+          "accuracyPct": 100
+        },
+        "nature-views-topo": {
+          "correct": 20,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 100
+        },
+        "abstention-trap": {
+          "correct": 10,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 10,
+          "accuracyPct": 100
+        }
+      },
+      "byFormat": {
+        "mcq": {
+          "correct": 78,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 78
+        },
+        "numeric": {
+          "correct": 10,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 10
+        },
+        "short-answer": {
+          "correct": 2,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 2
+        },
+        "abstention-trap": {
+          "correct": 10,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 10
+        }
+      },
+      "wrongItems": []
+    },
+    {
+      "rank": 2,
+      "model": "Claude Opus 5.5 (high)",
+      "modelId": "claude-opus-5-5",
+      "effort": "high",
+      "reasoningSetting": "effort: high",
+      "rawResponseFile": "benchmarks/seoul-livability-v1/responses/claude-opus-5-5-high.txt",
+      "parsedCount": 100,
+      "correct": 98,
+      "incorrect": 2,
+      "unanswered": 0,
+      "accuracyPct": 98,
+      "chanceAdjustedPct": 97.52,
+      "ci95": {
+        "lower": 93,
+        "upper": 99.45,
+        "method": "wilson"
+      },
+      "hallucinationRatePct": 2,
+      "abstentionRatePct": 0,
+      "bySlice": {
+        "transit-walkability": {
+          "correct": 18,
+          "incorrect": 2,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 90
+        },
+        "demographics-safety": {
+          "correct": 15,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 15,
+          "accuracyPct": 100
+        },
+        "spatial-containment": {
+          "correct": 20,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 100
+        },
+        "local-livability": {
+          "correct": 15,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 15,
+          "accuracyPct": 100
+        },
+        "nature-views-topo": {
+          "correct": 20,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 100
+        },
+        "abstention-trap": {
+          "correct": 10,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 10,
+          "accuracyPct": 100
+        }
+      },
+      "byFormat": {
+        "mcq": {
+          "correct": 78,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 78
+        },
+        "numeric": {
+          "correct": 8,
+          "incorrect": 2,
+          "unanswered": 0,
+          "total": 10
+        },
+        "short-answer": {
+          "correct": 2,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 2
+        },
+        "abstention-trap": {
+          "correct": 10,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 10
+        }
+      },
+      "wrongItems": [
+        {
+          "index": 11,
+          "id": "seoul-stops-jongno3-hoegi",
+          "slice": "transit-walkability",
+          "expected": "7",
+          "got": "6"
+        },
+        {
+          "index": 37,
+          "id": "seoul-stops-dongdaemun-hoegi",
+          "slice": "transit-walkability",
+          "expected": "5",
+          "got": "4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "model": "Muse Ember 1.1 (high)",
+      "modelId": "muse-ember-1.1",
+      "effort": "high",
+      "reasoningSetting": "reasoningEffort: high",
+      "rawResponseFile": "benchmarks/seoul-livability-v1/responses/muse-ember-1-1-high.txt",
+      "parsedCount": 100,
+      "correct": 97,
+      "incorrect": 2,
+      "unanswered": 1,
+      "accuracyPct": 97,
+      "chanceAdjustedPct": 96.27,
+      "ci95": {
+        "lower": 91.55,
+        "upper": 98.97,
+        "method": "wilson"
+      },
+      "hallucinationRatePct": 2,
+      "abstentionRatePct": 1,
+      "bySlice": {
+        "transit-walkability": {
+          "correct": 17,
+          "incorrect": 2,
+          "unanswered": 1,
+          "total": 20,
+          "accuracyPct": 85
+        },
+        "demographics-safety": {
+          "correct": 15,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 15,
+          "accuracyPct": 100
+        },
+        "spatial-containment": {
+          "correct": 20,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 100
+        },
+        "local-livability": {
+          "correct": 15,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 15,
+          "accuracyPct": 100
+        },
+        "nature-views-topo": {
+          "correct": 20,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 20,
+          "accuracyPct": 100
+        },
+        "abstention-trap": {
+          "correct": 10,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 10,
+          "accuracyPct": 100
+        }
+      },
+      "byFormat": {
+        "mcq": {
+          "correct": 77,
+          "incorrect": 0,
+          "unanswered": 1,
+          "total": 78
+        },
+        "numeric": {
+          "correct": 8,
+          "incorrect": 2,
+          "unanswered": 0,
+          "total": 10
+        },
+        "short-answer": {
+          "correct": 2,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 2
+        },
+        "abstention-trap": {
+          "correct": 10,
+          "incorrect": 0,
+          "unanswered": 0,
+          "total": 10
+        }
+      },
+      "wrongItems": [
+        {
+          "index": 11,
+          "id": "seoul-stops-jongno3-hoegi",
+          "slice": "transit-walkability",
+          "expected": "7",
+          "got": "6"
+        },
+        {
+          "index": 37,
+          "id": "seoul-stops-dongdaemun-hoegi",
+          "slice": "transit-walkability",
+          "expected": "5",
+          "got": "4"
+        }
+      ]
+    }
+  ]
+}

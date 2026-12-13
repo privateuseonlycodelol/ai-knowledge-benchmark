@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-13T21:57:27.106Z",
+  "datasetSha256": "25941988dc91bb9fcbcdbf9a7c217610b0addfad9fc0ab06ae1267a24588e9e4",
+  "canaryGuid": "ATLASEVAL-V2-CANARY-SEOUL-2026-Q4",
+  "passedAllGates": true,
+  "gate1StatelessAndGlossary": {
+    "passed": true,
+    "totalItems": 600,
+    "missingGlossaryCount": 0,
+    "duplicateIdCount": 0
+  },
+  "gate2EntityLeakageLinter": {
+    "passed": true,
+    "checkedPairs": 179700,
+    "leakCount": 0,
+    "leaks": []
+  },
+  "gate3ShortcutProbeTfIdf": {
+    "passed": true,
+    "trapCount": 60,
+    "twinCount": 60,
+    "cvFolds": 5,
+    "rocAuc": 0.4995833333333333,
+    "maxAllowedAuc": 0.55
+  },
+  "gate4CanaryAndChecksum": {
+    "passed": true,
+    "canaryPresent": true,
+    "splitCounts": {
+      "public_dev": 360,
+      "private_holdout": 240
+    },
+    "taskFamilyCounts": {
+      "A_constrained_ranking": 120,
+      "B_counterfactual_flip": 120,
+      "C_numeric_interval": 120,
+      "D_short_answer_or_nearmiss": 120,
+      "E_false_premise_twin": 120
+    },
+    "clusterCount": 60
+  }
+}

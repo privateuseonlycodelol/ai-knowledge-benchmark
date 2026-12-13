@@ -1,0 +1,1756 @@
+{
+  "fetchedAt": "2026-12-13T20:35:47.438Z",
+  "sources": {
+    "wikidata": "https://query.wikidata.org/sparql (wd:Q8684 wdt:P150)",
+    "openMeteoElevation": "https://api.open-meteo.com/v1/elevation (SRTM/Copernicus 9-point 1 km grid)",
+    "overpassOsm": "https://maps.mail.ru/osm/tools/overpass/api/interpreter (OpenStreetMap ODbL)"
+  },
+  "districts": [
+    {
+      "qid": "Q50374",
+      "label": "Dobong District",
+      "gu": "Dobong-gu",
+      "areaKm2": 20.8,
+      "population": 348625,
+      "densityPerKm2": 16761,
+      "lat": 37.679564518,
+      "lon": 127.045442407
+    },
+    {
+      "qid": "Q50382",
+      "label": "Dongdaemun District",
+      "gu": "Dongdaemun-gu",
+      "areaKm2": 14.22,
+      "population": 364787,
+      "densityPerKm2": 25653,
+      "lat": 37.57418,
+      "lon": 127.03988
+    },
+    {
+      "qid": "Q50385",
+      "label": "Dongjak District",
+      "gu": "Dongjak-gu",
+      "areaKm2": 16.35,
+      "population": 397317,
+      "densityPerKm2": 24301,
+      "lat": 37.512402777,
+      "lon": 126.939252777
+    },
+    {
+      "qid": "Q50432",
+      "label": "Eunpyeong District",
+      "gu": "Eunpyeong-gu",
+      "areaKm2": 29.7,
+      "population": 466968,
+      "densityPerKm2": 15723,
+      "lat": 37.602697222,
+      "lon": 126.929111111
+    },
+    {
+      "qid": "Q50349",
+      "label": "Gangbuk District",
+      "gu": "Gangbuk-gu",
+      "areaKm2": 23.6,
+      "population": 465958,
+      "densityPerKm2": 19744,
+      "lat": 37.639611111,
+      "lon": 127.025655555
+    },
+    {
+      "qid": "Q50348",
+      "label": "Gangdong District",
+      "gu": "Gangdong-gu",
+      "areaKm2": 24.59,
+      "population": 465958,
+      "densityPerKm2": 18951,
+      "lat": 37.530127,
+      "lon": 127.123751
+    },
+    {
+      "qid": "Q20398",
+      "label": "Gangnam District",
+      "gu": "Gangnam-gu",
+      "areaKm2": 39.55,
+      "population": 546291,
+      "densityPerKm2": 13813,
+      "lat": 37.496666666,
+      "lon": 127.0275
+    },
+    {
+      "qid": "Q50192",
+      "label": "Gangseo District",
+      "gu": "Gangseo-gu",
+      "areaKm2": 41.4,
+      "population": 546938,
+      "densityPerKm2": 13211,
+      "lat": 37.550983,
+      "lon": 126.849548
+    },
+    {
+      "qid": "Q50359",
+      "label": "Geumcheon District",
+      "gu": "Geumcheon-gu",
+      "areaKm2": 13.01,
+      "population": 242510,
+      "densityPerKm2": 18640,
+      "lat": 37.451852777,
+      "lon": 126.902036111
+    },
+    {
+      "qid": "Q50356",
+      "label": "Guro District",
+      "gu": "Guro-gu",
+      "areaKm2": 20.12,
+      "population": 417339,
+      "densityPerKm2": 20742,
+      "lat": 37.502587805,
+      "lon": 126.883883395
+    },
+    {
+      "qid": "Q50353",
+      "label": "Gwanak District",
+      "gu": "Gwanak-gu",
+      "areaKm2": 29.57,
+      "population": 502089,
+      "densityPerKm2": 16980,
+      "lat": 37.47843,
+      "lon": 126.951596
+    },
+    {
+      "qid": "Q50355",
+      "label": "Gwangjin District",
+      "gu": "Gwangjin-gu",
+      "areaKm2": 23.92,
+      "population": 368021,
+      "densityPerKm2": 15385,
+      "lat": 37.537908,
+      "lon": 127.082086
+    },
+    {
+      "qid": "Q36929",
+      "label": "Jongno District",
+      "gu": "Jongno-gu",
+      "areaKm2": 23.91,
+      "population": 139497,
+      "densityPerKm2": 5834,
+      "lat": 37.572916,
+      "lon": 126.979378
+    },
+    {
+      "qid": "Q50441",
+      "label": "Jung District",
+      "gu": "Jung-gu",
+      "areaKm2": 9.96,
+      "population": 128160,
+      "densityPerKm2": 12867,
+      "lat": 37.555922222,
+      "lon": 126.970347222
+    },
+    {
+      "qid": "Q50444",
+      "label": "Jungnang District",
+      "gu": "Jungnang-gu",
+      "areaKm2": 18.5,
+      "population": 403105,
+      "densityPerKm2": 21789,
+      "lat": 37.606395,
+      "lon": 127.09263
+    },
+    {
+      "qid": "Q50388",
+      "label": "Mapo District",
+      "gu": "Mapo-gu",
+      "areaKm2": 23.87,
+      "population": 371890,
+      "densityPerKm2": 15580,
+      "lat": 37.563813,
+      "lon": 126.908408
+    },
+    {
+      "qid": "Q50368",
+      "label": "Nowon District",
+      "gu": "Nowon-gu",
+      "areaKm2": 35.44,
+      "population": 587248,
+      "densityPerKm2": 16570,
+      "lat": 37.654191666,
+      "lon": 127.056794444
+    },
+    {
+      "qid": "Q20395",
+      "label": "Seocho District",
+      "gu": "Seocho-gu",
+      "areaKm2": 47.14,
+      "population": 408098,
+      "densityPerKm2": 8657,
+      "lat": 37.48373,
+      "lon": 127.032441
+    },
+    {
+      "qid": "Q50408",
+      "label": "Seodaemun District",
+      "gu": "Seodaemun-gu",
+      "areaKm2": 17.61,
+      "population": 313814,
+      "densityPerKm2": 17820,
+      "lat": 37.579217,
+      "lon": 126.936666
+    },
+    {
+      "qid": "Q50412",
+      "label": "Seongbuk District",
+      "gu": "Seongbuk-gu",
+      "areaKm2": 24.57,
+      "population": 457570,
+      "densityPerKm2": 18623,
+      "lat": 37.589181,
+      "lon": 127.018206
+    },
+    {
+      "qid": "Q50411",
+      "label": "Seongdong District",
+      "gu": "Seongdong-gu",
+      "areaKm2": 16.85,
+      "population": 296135,
+      "densityPerKm2": 17575,
+      "lat": 37.563375,
+      "lon": 127.037033
+    },
+    {
+      "qid": "Q50415",
+      "label": "Songpa District",
+      "gu": "Songpa-gu",
+      "areaKm2": 33.89,
+      "population": 661515,
+      "densityPerKm2": 19519,
+      "lat": 37.514166666,
+      "lon": 127.106666666
+    },
+    {
+      "qid": "Q50420",
+      "label": "Yangcheon District",
+      "gu": "Yangcheon-gu",
+      "areaKm2": 17.4,
+      "population": 469434,
+      "densityPerKm2": 26979,
+      "lat": 37.516872222,
+      "lon": 126.866397222
+    },
+    {
+      "qid": "Q50190",
+      "label": "Yeongdeungpo District",
+      "gu": "Yeongdeungpo-gu",
+      "areaKm2": 24.56,
+      "population": 396243,
+      "densityPerKm2": 16134,
+      "lat": 37.526337,
+      "lon": 126.896271
+    },
+    {
+      "qid": "Q50429",
+      "label": "Yongsan District",
+      "gu": "Yongsan-gu",
+      "areaKm2": 21.87,
+      "population": 231685,
+      "densityPerKm2": 10594,
+      "lat": 37.538333333,
+      "lon": 126.965555555
+    }
+  ],
+  "dongs": [
+    {
+      "id": "hoegi",
+      "name": "Hoegi-dong",
+      "koreanName": "회기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 1,
+      "lat": 37.5897,
+      "lon": 127.0576,
+      "nearestStation": "Hoegi Station",
+      "subwayLines": [
+        "Line 1",
+        "Gyeongui-Jungang"
+      ],
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Hongneung Arboretum",
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan ridge",
+        "Kyung Hee Peace Hall hill"
+      ],
+      "communityHighlights": [
+        "Kyung Hee Univ.",
+        "Pajeon Alley",
+        "Hoegi Station eateries"
+      ],
+      "notes": "5-10 min walk to Kyung Hee main gate; working university street.",
+      "elevation": {
+        "centerM": 28,
+        "minM": 19,
+        "maxM": 86,
+        "relief1kmM": 67
+      },
+      "osm": {
+        "parksAndForests1km": 43,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 65,
+        "bookshopsLibrariesMarkets1km": 14,
+        "pedestrianAndCycleways1km": 27,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "id": "imun",
+      "name": "Imun-dong",
+      "koreanName": "이문동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 2,
+      "lat": 37.5968,
+      "lon": 127.0631,
+      "nearestStation": "Hankuk Univ. of Foreign Studies Station",
+      "subwayLines": [
+        "Line 1"
+      ],
+      "rentRangeKrwK": [
+        310,
+        600
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Cheonjangsan",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Cheonjangsan trail"
+      ],
+      "communityHighlights": [
+        "HUFS Seoul Campus",
+        "Imun-ro eateries",
+        "student alleys"
+      ],
+      "notes": "1 stop north of Hoegi on Line 1; smaller-scale residential student area.",
+      "elevation": {
+        "centerM": 23,
+        "minM": 12,
+        "maxM": 58,
+        "relief1kmM": 46
+      },
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 39,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 37,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "hyehwa",
+      "name": "Hyehwa-dong / Daehangno",
+      "koreanName": "혜화동 / 대학로",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 3,
+      "lat": 37.5821,
+      "lon": 127.0019,
+      "nearestStation": "Hyehwa Station",
+      "subwayLines": [
+        "Line 4"
+      ],
+      "rentRangeKrwK": [
+        300,
+        600
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "lively",
+      "nearbyNature": [
+        "Naksan Park",
+        "Marronnier Park",
+        "Changgyeonggung"
+      ],
+      "nearbyViews": [
+        "Naksan Park city wall sunset",
+        "Ihwa Mural Village ridge"
+      ],
+      "communityHighlights": [
+        "Daehangno theatres",
+        "SKKU / SNU Yeongeon",
+        "bookshops & cafes"
+      ],
+      "notes": "Theatre-and-student boulevard with immediate Naksan city wall trail access.",
+      "elevation": {
+        "centerM": 32,
+        "minM": 30,
+        "maxM": 81,
+        "relief1kmM": 51
+      },
+      "osm": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 18,
+        "cafes800m": 59,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 18,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "jegi",
+      "name": "Jegi-dong",
+      "koreanName": "제기동",
+      "gu": "Dongdaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 4,
+      "lat": 37.5782,
+      "lon": 127.0348,
+      "nearestStation": "Jegi-dong Station",
+      "subwayLines": [
+        "Line 1"
+      ],
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "high",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Jeongneungcheon",
+        "Cheonggyecheon"
+      ],
+      "nearbyViews": [
+        "Cheongnyangni skyline"
+      ],
+      "communityHighlights": [
+        "Gyeongdong Market",
+        "Seoul Yangnyeongsi",
+        "Cheongnyangni KTX hub"
+      ],
+      "notes": "2 stops from Hoegi on Line 1; working traditional market & Cheongnyangni hub.",
+      "elevation": {
+        "centerM": 19,
+        "minM": 16,
+        "maxM": 35,
+        "relief1kmM": 19
+      },
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 23,
+        "bookshopsLibrariesMarkets1km": 9,
+        "pedestrianAndCycleways1km": 40,
+        "subwayStations1km": 5
+      }
+    },
+    {
+      "id": "anam",
+      "name": "Anam-dong",
+      "koreanName": "안암동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 5,
+      "lat": 37.5863,
+      "lon": 127.0291,
+      "nearestStation": "Anam Station",
+      "subwayLines": [
+        "Line 6"
+      ],
+      "rentRangeKrwK": [
+        320,
+        680
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "lively",
+      "nearbyNature": [
+        "Seongbukcheon",
+        "Gaewunsan Park"
+      ],
+      "nearbyViews": [
+        "Gaewunsan ridge"
+      ],
+      "communityHighlights": [
+        "Korea University",
+        "Anam 5-geori food strip",
+        "student bakeries"
+      ],
+      "notes": "Dense Korea University student district; requires Line 6 -> Line 1 transfer to Hoegi.",
+      "elevation": {
+        "centerM": 42,
+        "minM": 18,
+        "maxM": 118,
+        "relief1kmM": 100
+      },
+      "osm": {
+        "parksAndForests1km": 55,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 28,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 9,
+        "subwayStations1km": 4
+      }
+    },
+    {
+      "id": "samseon",
+      "name": "Samseon-dong / Seongbuk-dong edge",
+      "koreanName": "삼선동 / 성북동",
+      "gu": "Seongbuk-gu",
+      "inUserGuide": true,
+      "guideRank": 6,
+      "lat": 37.5885,
+      "lon": 127.0063,
+      "nearestStation": "Hansung Univ. Station",
+      "subwayLines": [
+        "Line 4"
+      ],
+      "rentRangeKrwK": [
+        330,
+        550
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Bugaksan / Bukhansan foothills",
+        "Seongbukcheon",
+        "Naksan ridge",
+        "Gilsangsa Valley"
+      ],
+      "nearbyViews": [
+        "Hanyangdoseong Naksan-Hyehwamun wall",
+        "Bukhansan backdrop along Seongbuk-ro"
+      ],
+      "communityHighlights": [
+        "Samseon-gyo cafes",
+        "Hansung Univ.",
+        "Gilsangsa & Choi Sunu House"
+      ],
+      "notes": "Student-friendly station base with direct uphill walks into Seongbuk-dong nature & city wall.",
+      "elevation": {
+        "centerM": 46,
+        "minM": 34,
+        "maxM": 152,
+        "relief1kmM": 118
+      },
+      "osm": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 9,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 13,
+        "pedestrianAndCycleways1km": 12,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "jongno-euljiro",
+      "name": "Jongno / Euljiro",
+      "koreanName": "종로 / 을지로",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 7,
+      "lat": 37.5663,
+      "lon": 126.991,
+      "nearestStation": "Euljiro 3-ga / Jongno 3-ga",
+      "subwayLines": [
+        "Line 1",
+        "Line 2",
+        "Line 3",
+        "Line 5"
+      ],
+      "rentRangeKrwK": [
+        250,
+        500
+      ],
+      "supplyTier": "low",
+      "studentHub": false,
+      "nightNoise": "loud",
+      "nearbyNature": [
+        "Cheonggyecheon",
+        "Jongmyo Shrine forest"
+      ],
+      "nearbyViews": [
+        "Sewoon Sangga rooftop",
+        "Namsan vistas"
+      ],
+      "communityHighlights": [
+        "Euljiro printing & craft alleys",
+        "Nogari alley",
+        "Cheonggyecheon"
+      ],
+      "notes": "Direct Line 1 to Hoegi; huge historic/industrial character but scarce student housing.",
+      "elevation": {
+        "centerM": 29,
+        "minM": 28,
+        "maxM": 86,
+        "relief1kmM": 58
+      },
+      "osm": {
+        "parksAndForests1km": 239,
+        "viewpointsAndPeaks1500m": 17,
+        "cafes800m": 183,
+        "bookshopsLibrariesMarkets1km": 45,
+        "pedestrianAndCycleways1km": 140,
+        "subwayStations1km": 11
+      }
+    },
+    {
+      "id": "hwayang-kondae",
+      "name": "Hwayang-dong / Kondae",
+      "koreanName": "화양동 / 건대",
+      "gu": "Gwangjin-gu",
+      "inUserGuide": true,
+      "guideRank": 8,
+      "lat": 37.5404,
+      "lon": 127.0692,
+      "nearestStation": "Konkuk Univ. Station",
+      "subwayLines": [
+        "Line 2",
+        "Line 7"
+      ],
+      "rentRangeKrwK": [
+        370,
+        550
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "loud",
+      "nearbyNature": [
+        "Ilgamho Lake",
+        "Children's Grand Park",
+        "Ttukseom Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset at Ttukseom"
+      ],
+      "communityHighlights": [
+        "Konkuk Univ. food & bar alleys",
+        "Common Ground",
+        "late-night student scene"
+      ],
+      "notes": "High-energy student nightlife hub; flat and walkable near Ttukseom Hangang Park.",
+      "elevation": {
+        "centerM": 16,
+        "minM": 16,
+        "maxM": 27,
+        "relief1kmM": 11
+      },
+      "osm": {
+        "parksAndForests1km": 34,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 60,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 46,
+        "subwayStations1km": 3
+      }
+    },
+    {
+      "id": "jangchung-pildong",
+      "name": "Jangchung-dong / Pildong",
+      "koreanName": "장충동 / 필동",
+      "gu": "Jung-gu",
+      "inUserGuide": true,
+      "guideRank": 9,
+      "lat": 37.5592,
+      "lon": 127.0053,
+      "nearestStation": "Dongguk Univ. Station",
+      "subwayLines": [
+        "Line 3"
+      ],
+      "rentRangeKrwK": [
+        370,
+        520
+      ],
+      "supplyTier": "medium",
+      "studentHub": true,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Namsan Park",
+        "Jangchungdan Park"
+      ],
+      "nearbyViews": [
+        "Namsan Seoul City Wall",
+        "N Seoul Tower trail"
+      ],
+      "communityHighlights": [
+        "Dongguk Univ.",
+        "Kyungdong Church",
+        "Jangchung jokbal street"
+      ],
+      "notes": "Eastern foot of Namsan; quiet residential & architecture streets with Dongguk student supply.",
+      "elevation": {
+        "centerM": 35,
+        "minM": 25,
+        "maxM": 97,
+        "relief1kmM": 72
+      },
+      "osm": {
+        "parksAndForests1km": 134,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 62,
+        "subwayStations1km": 7
+      }
+    },
+    {
+      "id": "yeonnam-mangwon",
+      "name": "Yeonnam-dong / Mangwon",
+      "koreanName": "연남동 / 망원동",
+      "gu": "Mapo-gu",
+      "inUserGuide": true,
+      "guideRank": 10,
+      "lat": 37.5618,
+      "lon": 126.9242,
+      "nearestStation": "Hongik Univ. / Mangwon Station",
+      "subwayLines": [
+        "Line 2",
+        "Line 6",
+        "Gyeongui-Jungang",
+        "AREX"
+      ],
+      "rentRangeKrwK": [
+        340,
+        520
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Gyeongui Line Forest Park",
+        "Mangwon Hangang Park"
+      ],
+      "nearbyViews": [
+        "Han River sunset from Mangwon Park"
+      ],
+      "communityHighlights": [
+        "Yeonnam indie cafes",
+        "Mangwon Market",
+        "Hongdae creative community"
+      ],
+      "notes": "Flat, walkable linear park + riverside + indie cafe culture; longer commute to Hoegi.",
+      "elevation": {
+        "centerM": 17,
+        "minM": 14,
+        "maxM": 67,
+        "relief1kmM": 53
+      },
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 142,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 24,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "id": "changsin",
+      "name": "Changsin-dong",
+      "koreanName": "창신동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 11,
+      "lat": 37.5738,
+      "lon": 127.0152,
+      "nearestStation": "Dongdaemun / Changsin Station",
+      "subwayLines": [
+        "Line 1",
+        "Line 4",
+        "Line 6"
+      ],
+      "rentRangeKrwK": [
+        350,
+        550
+      ],
+      "supplyTier": "low",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Naksan Park",
+        "Sungin Neighborhood Park"
+      ],
+      "nearbyViews": [
+        "Changsin Cliff / Quarry Observatory",
+        "Naksan sunset"
+      ],
+      "communityHighlights": [
+        "Sewing Street Museum",
+        "Dongdaemun markets",
+        "hillside cafes"
+      ],
+      "notes": "Working garment-district hillside below Naksan; dramatic views but steep slopes & quiet nights.",
+      "elevation": {
+        "centerM": 23,
+        "minM": 23,
+        "maxM": 87,
+        "relief1kmM": 64
+      },
+      "osm": {
+        "parksAndForests1km": 30,
+        "viewpointsAndPeaks1500m": 11,
+        "cafes800m": 32,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 35,
+        "subwayStations1km": 9
+      }
+    },
+    {
+      "id": "seongsu",
+      "name": "Seongsu-dong",
+      "koreanName": "성수동",
+      "gu": "Seongdong-gu",
+      "inUserGuide": true,
+      "guideRank": 12,
+      "lat": 37.5446,
+      "lon": 127.0559,
+      "nearestStation": "Seongsu / Ttukseom Station",
+      "subwayLines": [
+        "Line 2",
+        "Suin-Bundang"
+      ],
+      "rentRangeKrwK": [
+        370,
+        580
+      ],
+      "supplyTier": "medium",
+      "studentHub": false,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Seoul Forest",
+        "Ttukseom Hangang Park",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Seoul Forest wetland & Han River bridges",
+        "Eungbongsan across river"
+      ],
+      "communityHighlights": [
+        "Warehouse cafes & design studios",
+        "Seoul Forest",
+        "Seongsu bakeries"
+      ],
+      "notes": "Flat, ultra-walkable creative hub beside Seoul Forest; pricier and fewer budget student rooms.",
+      "elevation": {
+        "centerM": 16,
+        "minM": 9,
+        "maxM": 18,
+        "relief1kmM": 9
+      },
+      "osm": {
+        "parksAndForests1km": 32,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 44,
+        "bookshopsLibrariesMarkets1km": 1,
+        "pedestrianAndCycleways1km": 23,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "huam-hbc",
+      "name": "Huam-dong / Haebangchon",
+      "koreanName": "후암동 / 해방촌",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 13,
+      "lat": 37.5453,
+      "lon": 126.9838,
+      "nearestStation": "Sookmyung Women's Univ. / Noksapyeong",
+      "subwayLines": [
+        "Line 4",
+        "Line 6"
+      ],
+      "rentRangeKrwK": [
+        380,
+        500
+      ],
+      "supplyTier": "low",
+      "studentHub": false,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Namsan Park",
+        "Namsan Sowol-gil",
+        "Yongsan Park"
+      ],
+      "nearbyViews": [
+        "Namsan & Yongsan panoramic rooftops",
+        "Sinheung Market rooftop views"
+      ],
+      "communityHighlights": [
+        "International expat community",
+        "Sinheung Market cafes",
+        "bookshops"
+      ],
+      "notes": "Iconic Namsan southern slope views & international community, but steep climbs to transit.",
+      "elevation": {
+        "centerM": 67,
+        "minM": 25,
+        "maxM": 241,
+        "relief1kmM": 216
+      },
+      "osm": {
+        "parksAndForests1km": 14,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 37,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 0
+      }
+    },
+    {
+      "id": "yeonhui",
+      "name": "Yeonhui-dong",
+      "koreanName": "연희동",
+      "gu": "Seodaemun-gu",
+      "inUserGuide": true,
+      "guideRank": 14,
+      "lat": 37.5678,
+      "lon": 126.9306,
+      "nearestStation": "Hongik Univ. / Gajwa Station (bus)",
+      "subwayLines": [
+        "Gyeongui-Jungang"
+      ],
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "low",
+      "studentHub": true,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Ansan Jarak-gil",
+        "Hongjecheon",
+        "Gungdong Park"
+      ],
+      "nearbyViews": [
+        "Ansan Beacon Mound panoramic view"
+      ],
+      "communityHighlights": [
+        "Yeonhui-mat-ro cafes & bakeries",
+        "Yonsei Univ. edge",
+        "low-rise village feel"
+      ],
+      "notes": "Calm, leafy low-rise neighbourhood beside Ansan's wooden trail; bus needed for subway.",
+      "elevation": {
+        "centerM": 22,
+        "minM": 18,
+        "maxM": 78,
+        "relief1kmM": 60
+      },
+      "osm": {
+        "parksAndForests1km": 59,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 57,
+        "bookshopsLibrariesMarkets1km": 21,
+        "pedestrianAndCycleways1km": 30,
+        "subwayStations1km": 0
+      }
+    },
+    {
+      "id": "seochon",
+      "name": "Seochon",
+      "koreanName": "서촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 15,
+      "lat": 37.5796,
+      "lon": 126.9708,
+      "nearestStation": "Gyeongbokgung Station",
+      "subwayLines": [
+        "Line 3"
+      ],
+      "rentRangeKrwK": [
+        390,
+        540
+      ],
+      "supplyTier": "low",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Inwangsan",
+        "Suseongdong Valley",
+        "Gyeongbokgung grounds"
+      ],
+      "nearbyViews": [
+        "Inwangsan granite ridge",
+        "Suseongdong valley trail"
+      ],
+      "communityHighlights": [
+        "Tongin Market",
+        "indie bookshops",
+        "hanok galleries & cafes"
+      ],
+      "notes": "Historic hanok alleys right under Inwangsan's granite cliffs; quiet nights, scarce rooms.",
+      "elevation": {
+        "centerM": 44,
+        "minM": 33,
+        "maxM": 184,
+        "relief1kmM": 151
+      },
+      "osm": {
+        "parksAndForests1km": 125,
+        "viewpointsAndPeaks1500m": 38,
+        "cafes800m": 98,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 61,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "id": "wonseo-bukchon",
+      "name": "Wonseo-dong / Bukchon edge",
+      "koreanName": "원서동 / 북촌",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 16,
+      "lat": 37.5818,
+      "lon": 126.9889,
+      "nearestStation": "Anguk Station",
+      "subwayLines": [
+        "Line 3"
+      ],
+      "rentRangeKrwK": [
+        400,
+        600
+      ],
+      "supplyTier": "very-low",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Changdeokgung Secret Garden edge",
+        "Bugaksan foothills"
+      ],
+      "nearbyViews": [
+        "Palace wall & Bukchon hanok roofs"
+      ],
+      "communityHighlights": [
+        "Changdeokgung-gil craft studios",
+        "Arario Museum in Space",
+        "Anguk cafes"
+      ],
+      "notes": "Serene palace-wall heritage lane with almost no budget rental supply.",
+      "elevation": {
+        "centerM": 61,
+        "minM": 33,
+        "maxM": 162,
+        "relief1kmM": 129
+      },
+      "osm": {
+        "parksAndForests1km": 158,
+        "viewpointsAndPeaks1500m": 20,
+        "cafes800m": 136,
+        "bookshopsLibrariesMarkets1km": 18,
+        "pedestrianAndCycleways1km": 36,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "id": "hannam",
+      "name": "Hannam-dong",
+      "koreanName": "한남동",
+      "gu": "Yongsan-gu",
+      "inUserGuide": true,
+      "guideRank": 17,
+      "lat": 37.5348,
+      "lon": 127.0024,
+      "nearestStation": "Hangangjin / Hannam Station",
+      "subwayLines": [
+        "Line 6",
+        "Gyeongui-Jungang"
+      ],
+      "rentRangeKrwK": [
+        320,
+        580
+      ],
+      "supplyTier": "very-low",
+      "studentHub": false,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Namsan Park",
+        "Maebongsan",
+        "Han River"
+      ],
+      "nearbyViews": [
+        "Han River & Namsan hillside vistas"
+      ],
+      "communityHighlights": [
+        "Leeum Museum",
+        "design flagships",
+        "international dining"
+      ],
+      "notes": "Affluent design & museum hillside; steep walk to Hannam Station and very scarce budget rooms.",
+      "elevation": {
+        "centerM": 35,
+        "minM": 18,
+        "maxM": 98,
+        "relief1kmM": 80
+      },
+      "osm": {
+        "parksAndForests1km": 20,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 25,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "buam",
+      "name": "Buam-dong",
+      "koreanName": "부암동",
+      "gu": "Jongno-gu",
+      "inUserGuide": true,
+      "guideRank": 18,
+      "lat": 37.5944,
+      "lon": 126.9652,
+      "nearestStation": "Gyeongbokgung Station (bus only)",
+      "subwayLines": [],
+      "rentRangeKrwK": [
+        450,
+        700
+      ],
+      "supplyTier": "very-low",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Bugaksan",
+        "Inwangsan",
+        "Baeksasil Valley"
+      ],
+      "nearbyViews": [
+        "Bugak Skyway",
+        "Changuimun city wall",
+        "Inwangsan cliffs"
+      ],
+      "communityHighlights": [
+        "Whanki Museum",
+        "hillside cafes",
+        "art galleries"
+      ],
+      "notes": "Mountain village inside Seoul with extraordinary nature & views, but no subway and isolated.",
+      "elevation": {
+        "centerM": 103,
+        "minM": 78,
+        "maxM": 282,
+        "relief1kmM": 204
+      },
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 32,
+        "cafes800m": 9,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 5,
+        "subwayStations1km": 0
+      }
+    },
+    {
+      "id": "sinchon",
+      "name": "Sinchon-dong",
+      "koreanName": "신촌동",
+      "gu": "Seodaemun-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.5598,
+      "lon": 126.9423,
+      "nearestStation": "Sinchon Station",
+      "subwayLines": [
+        "Line 2",
+        "Gyeongui-Jungang"
+      ],
+      "rentRangeKrwK": [
+        380,
+        620
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "loud",
+      "nearbyNature": [
+        "Ansan Park",
+        "Gyeongui Line Forest Park"
+      ],
+      "nearbyViews": [
+        "Ansan Jarak-gil"
+      ],
+      "communityHighlights": [
+        "Yonsei / Ewha / Sogang campuses",
+        "student cafes",
+        "bookshops"
+      ],
+      "notes": "Classic 3-university student hub in western Seoul.",
+      "elevation": {
+        "centerM": 30,
+        "minM": 24,
+        "maxM": 118,
+        "relief1kmM": 94
+      },
+      "osm": {
+        "parksAndForests1km": 72,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 137,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 67,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "jamsil",
+      "name": "Jamsil-dong",
+      "koreanName": "잠실동",
+      "gu": "Songpa-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.5133,
+      "lon": 127.1001,
+      "nearestStation": "Jamsil Station",
+      "subwayLines": [
+        "Line 2",
+        "Line 8"
+      ],
+      "rentRangeKrwK": [
+        450,
+        750
+      ],
+      "supplyTier": "medium",
+      "studentHub": false,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Seokchon Lake",
+        "Olympic Park",
+        "Jamsil Hangang Park"
+      ],
+      "nearbyViews": [
+        "Seokchon Lake cherry blossoms",
+        "Lotte World Tower skyline"
+      ],
+      "communityHighlights": [
+        "Songnidan-gil cafes",
+        "lakeside running paths",
+        "major malls"
+      ],
+      "notes": "Flat, super-safe, lakeside residential & commercial hub in Songpa-gu.",
+      "elevation": {
+        "centerM": 16,
+        "minM": 14,
+        "maxM": 27,
+        "relief1kmM": 13
+      },
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 53,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 178,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "yeouido",
+      "name": "Yeouido-dong",
+      "koreanName": "여의도동",
+      "gu": "Yeongdeungpo-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.5219,
+      "lon": 126.9245,
+      "nearestStation": "Yeouido Station",
+      "subwayLines": [
+        "Line 5",
+        "Line 9"
+      ],
+      "rentRangeKrwK": [
+        500,
+        850
+      ],
+      "supplyTier": "low",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Yeouido Park",
+        "Yeouido Hangang Park",
+        "Saetgang Ecological Park"
+      ],
+      "nearbyViews": [
+        "Han River island panorama",
+        "63 Building & riverside sunsets"
+      ],
+      "communityHighlights": [
+        "Financial district",
+        "The Hyundai Seoul",
+        "riverside picnic culture"
+      ],
+      "notes": "Han River island financial/civic hub; dead flat with huge riverfront parks.",
+      "elevation": {
+        "centerM": 15,
+        "minM": 10,
+        "maxM": 26,
+        "relief1kmM": 16
+      },
+      "osm": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 38,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 59,
+        "subwayStations1km": 7
+      }
+    },
+    {
+      "id": "gangnam-yeoksam",
+      "name": "Yeoksam-dong (Gangnam)",
+      "koreanName": "역삼동",
+      "gu": "Gangnam-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.5007,
+      "lon": 127.0365,
+      "nearestStation": "Gangnam / Yeoksam Station",
+      "subwayLines": [
+        "Line 2",
+        "Shinbundang"
+      ],
+      "rentRangeKrwK": [
+        500,
+        900
+      ],
+      "supplyTier": "high",
+      "studentHub": false,
+      "nightNoise": "loud",
+      "nearbyNature": [
+        "Seonjeongneung Royal Tombs"
+      ],
+      "nearbyViews": [
+        "Teheran-ro skyline"
+      ],
+      "communityHighlights": [
+        "Tech & startup offices",
+        "hagwon & coworking",
+        "dense dining"
+      ],
+      "notes": "Commercial core of Gangnam-gu; dense transit & amenities, low nature.",
+      "elevation": {
+        "centerM": 43,
+        "minM": 22,
+        "maxM": 53,
+        "relief1kmM": 31
+      },
+      "osm": {
+        "parksAndForests1km": 35,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 14,
+        "subwayStations1km": 3
+      }
+    },
+    {
+      "id": "sinsa-apgujeong",
+      "name": "Sinsa-dong / Garosugil",
+      "koreanName": "신사동",
+      "gu": "Gangnam-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.5208,
+      "lon": 127.0227,
+      "nearestStation": "Sinsa Station",
+      "subwayLines": [
+        "Line 3",
+        "Shinbundang"
+      ],
+      "rentRangeKrwK": [
+        500,
+        900
+      ],
+      "supplyTier": "medium",
+      "studentHub": false,
+      "nightNoise": "lively",
+      "nearbyNature": [
+        "Jamwon Hangang Park",
+        "Dosan Park"
+      ],
+      "nearbyViews": [
+        "Han River at Jamwon"
+      ],
+      "communityHighlights": [
+        "Garosugil & Serosugil cafes",
+        "design boutiques",
+        "galleries"
+      ],
+      "notes": "Upscale walkable boutique & cafe grid near Jamwon Hangang Park.",
+      "elevation": {
+        "centerM": 23,
+        "minM": 4,
+        "maxM": 47,
+        "relief1kmM": 43
+      },
+      "osm": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 61,
+        "bookshopsLibrariesMarkets1km": 2,
+        "pedestrianAndCycleways1km": 19,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "itaewon",
+      "name": "Itaewon-dong",
+      "koreanName": "이태원동",
+      "gu": "Yongsan-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.5345,
+      "lon": 126.9946,
+      "nearestStation": "Itaewon Station",
+      "subwayLines": [
+        "Line 6"
+      ],
+      "rentRangeKrwK": [
+        420,
+        750
+      ],
+      "supplyTier": "medium",
+      "studentHub": false,
+      "nightNoise": "loud",
+      "nearbyNature": [
+        "Namsan Park",
+        "Yongsan Park"
+      ],
+      "nearbyViews": [
+        "Namsan hillside"
+      ],
+      "communityHighlights": [
+        "Global dining",
+        "expat & international community",
+        "nightlife"
+      ],
+      "notes": "Seoul's primary international district on Namsan's southern slope.",
+      "elevation": {
+        "centerM": 59,
+        "minM": 17,
+        "maxM": 115,
+        "relief1kmM": 98
+      },
+      "osm": {
+        "parksAndForests1km": 23,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 41,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 22,
+        "subwayStations1km": 3
+      }
+    },
+    {
+      "id": "sillim-nakseongdae",
+      "name": "Nakseongdae / Sillim",
+      "koreanName": "낙성대동 / 신림동",
+      "gu": "Gwanak-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.4769,
+      "lon": 126.9636,
+      "nearestStation": "Nakseongdae / Seoul Nat'l Univ. Station",
+      "subwayLines": [
+        "Line 2"
+      ],
+      "rentRangeKrwK": [
+        320,
+        550
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "moderate",
+      "nearbyNature": [
+        "Gwanaksan",
+        "Nakseongdae Park",
+        "Dorimcheon"
+      ],
+      "nearbyViews": [
+        "Gwanaksan mountain trails"
+      ],
+      "communityHighlights": [
+        "SNU Gwanak Campus",
+        "Sharosugil restaurants",
+        "dense solo-student housing"
+      ],
+      "notes": "Direct Gwanaksan trailhead + Sharosugil student food strip on Line 2.",
+      "elevation": {
+        "centerM": 56,
+        "minM": 31,
+        "maxM": 120,
+        "relief1kmM": 89
+      },
+      "osm": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 4,
+        "bookshopsLibrariesMarkets1km": 6,
+        "pedestrianAndCycleways1km": 4,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "id": "jingwan-eunpyeong",
+      "name": "Jingwan-dong (Eunpyeong Hanok)",
+      "koreanName": "진관동",
+      "gu": "Eunpyeong-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.6412,
+      "lon": 126.9383,
+      "nearestStation": "Gupabal Station (bus)",
+      "subwayLines": [
+        "Line 3"
+      ],
+      "rentRangeKrwK": [
+        400,
+        650
+      ],
+      "supplyTier": "low",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Bukhansan National Park",
+        "Jingwansa Valley",
+        "Eunpyeong Dulle-gil"
+      ],
+      "nearbyViews": [
+        "Bukhansan granite peaks above Hanok roofs"
+      ],
+      "communityHighlights": [
+        "Eunpyeong Hanok Village",
+        "Jingwansa Temple",
+        "mountain cafes"
+      ],
+      "notes": "Dramatic Bukhansan mountain backdrop; peaceful outer-northwest valley.",
+      "elevation": {
+        "centerM": 72,
+        "minM": 37,
+        "maxM": 147,
+        "relief1kmM": 110
+      },
+      "osm": {
+        "parksAndForests1km": 3,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 0,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 0,
+        "subwayStations1km": 0
+      }
+    },
+    {
+      "id": "gongneung-nowon",
+      "name": "Gongneung-dong",
+      "koreanName": "공릉동",
+      "gu": "Nowon-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.6258,
+      "lon": 127.0729,
+      "nearestStation": "Gongneung / Taereung Station",
+      "subwayLines": [
+        "Line 6",
+        "Line 7"
+      ],
+      "rentRangeKrwK": [
+        300,
+        520
+      ],
+      "supplyTier": "high",
+      "studentHub": true,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Gyeongchun Line Forest Park",
+        "Bulamsan",
+        "Taereung Royal Tomb forest",
+        "Jungnangcheon"
+      ],
+      "nearbyViews": [
+        "Bulamsan trail",
+        "Gyeongchun forest walk"
+      ],
+      "communityHighlights": [
+        "Gongnidan-gil indie cafes",
+        "SeoulTech Univ.",
+        "quiet student community"
+      ],
+      "notes": "Underrated northeast cafe-trail neighbourhood along Gyeongchun Line Forest Park.",
+      "elevation": {
+        "centerM": 22,
+        "minM": 22,
+        "maxM": 46,
+        "relief1kmM": 24
+      },
+      "osm": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "id": "bangbae-seocho",
+      "name": "Bangbae-dong / Seorae Village",
+      "koreanName": "방배동 / 서래마을",
+      "gu": "Seocho-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.4945,
+      "lon": 126.9968,
+      "nearestStation": "Naebang / Express Bus Terminal",
+      "subwayLines": [
+        "Line 7",
+        "Line 3",
+        "Line 9"
+      ],
+      "rentRangeKrwK": [
+        450,
+        750
+      ],
+      "supplyTier": "medium",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Seoripul Park",
+        "Montmartre Park",
+        "Umyeonsan",
+        "Banpo Hangang Park"
+      ],
+      "nearbyViews": [
+        "Seoripul ridge",
+        "Banpo Bridge"
+      ],
+      "communityHighlights": [
+        "Seorae Village French-Korean bakeries",
+        "quiet leafy residential streets"
+      ],
+      "notes": "Leafy, safe, park-rich residential neighbourhood in Seocho-gu.",
+      "elevation": {
+        "centerM": 43,
+        "minM": 17,
+        "maxM": 43,
+        "relief1kmM": 26
+      },
+      "osm": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 47,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 8,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "id": "mokdong",
+      "name": "Mok-dong",
+      "koreanName": "목동",
+      "gu": "Yangcheon-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.5261,
+      "lon": 126.8752,
+      "nearestStation": "Omokgyo / Mok-dong Station",
+      "subwayLines": [
+        "Line 5"
+      ],
+      "rentRangeKrwK": [
+        380,
+        600
+      ],
+      "supplyTier": "medium",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Anyangcheon",
+        "Paris Park",
+        "Yongwangsan"
+      ],
+      "nearbyViews": [
+        "Yongwangsan pavilion view of Han River"
+      ],
+      "communityHighlights": [
+        "Planned family apartments",
+        "libraries",
+        "Anyangcheon cherry-blossom bikeway"
+      ],
+      "notes": "Master-planned, very safe residential district along Anyangcheon.",
+      "elevation": {
+        "centerM": 5,
+        "minM": 5,
+        "maxM": 17,
+        "relief1kmM": 12
+      },
+      "osm": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 58,
+        "subwayStations1km": 3
+      }
+    },
+    {
+      "id": "dobong-changdong",
+      "name": "Chang-dong / Dobong",
+      "koreanName": "창동 / 도봉동",
+      "gu": "Dobong-gu",
+      "inUserGuide": false,
+      "guideRank": null,
+      "lat": 37.6532,
+      "lon": 127.0477,
+      "nearestStation": "Chang-dong Station",
+      "subwayLines": [
+        "Line 1",
+        "Line 4"
+      ],
+      "rentRangeKrwK": [
+        280,
+        480
+      ],
+      "supplyTier": "medium",
+      "studentHub": false,
+      "nightNoise": "quiet",
+      "nearbyNature": [
+        "Dobongsan (Bukhansan NP)",
+        "Jungnangcheon",
+        "Choansan"
+      ],
+      "nearbyViews": [
+        "Dobongsan granite spires"
+      ],
+      "communityHighlights": [
+        "Chang-dong cultural hub",
+        "direct Line 1 to Hoegi",
+        "lowest crime volume gu"
+      ],
+      "notes": "Direct Line 1 access to Hoegi, Dobongsan hiking, and Seoul's lowest 5-major-crime volume gu.",
+      "elevation": {
+        "centerM": 29,
+        "minM": 26,
+        "maxM": 43,
+        "relief1kmM": 17
+      },
+      "osm": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 2,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 17,
+        "subwayStations1km": 2
+      }
+    }
+  ]
+}

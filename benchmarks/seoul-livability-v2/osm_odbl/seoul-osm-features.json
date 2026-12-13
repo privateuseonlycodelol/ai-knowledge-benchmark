@@ -1,0 +1,444 @@
+{
+  "layerId": "seoul-osm-features",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-13T00:00:00.000Z",
+  "license": {
+    "name": "ODbL-1.0",
+    "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "(c) OpenStreetMap contributors",
+    "shareAlike": true
+  },
+  "source": {
+    "name": "OpenStreetMap via Overpass API (v1 live snapshot)",
+    "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter (OpenStreetMap ODbL)",
+    "fetchedAt": "2026-12-13T20:35:47.438Z"
+  },
+  "boundary": "Isolated ODbL layer. These counts are not merged into the CC-BY-4.0 primary city pack; downstream users must attribute OpenStreetMap and share adapted databases under ODbL.",
+  "manifest": {
+    "featureCount": 25,
+    "coveredDongs": [
+      "anam",
+      "buam",
+      "chang",
+      "changsin",
+      "euljiro",
+      "eungam",
+      "gongneung",
+      "hannam",
+      "hoegi",
+      "huam",
+      "hyehwa",
+      "imun",
+      "itaewon",
+      "jamsil",
+      "jegi",
+      "mok",
+      "seocho",
+      "seongbuk",
+      "seongsu",
+      "sillim",
+      "sinchon",
+      "sinsa",
+      "yeoksam",
+      "yeonnam",
+      "yeouido"
+    ],
+    "missingDongs": [
+      "seogyo",
+      "myeongdong",
+      "samcheong",
+      "ikseon",
+      "apgujeong",
+      "cheongdam",
+      "mangwon",
+      "hangangno",
+      "gongdeok",
+      "hapjeong",
+      "sadang",
+      "nakseongdae",
+      "bongcheon",
+      "haengdang",
+      "oksu",
+      "hwayang",
+      "magok",
+      "sangam",
+      "jongam",
+      "guro",
+      "jangan",
+      "myeonmok",
+      "sangbong",
+      "mia",
+      "suyu",
+      "dobong",
+      "sanggye",
+      "bulgwang",
+      "gasan",
+      "doksan",
+      "singil",
+      "daerim",
+      "cheonho",
+      "amsa",
+      "garak"
+    ],
+    "fields": [
+      "parksAndForests1km",
+      "viewpointsAndPeaks1500m",
+      "cafes800m",
+      "bookshopsLibrariesMarkets1km",
+      "pedestrianAndCycleways1km",
+      "subwayStations1km"
+    ]
+  },
+  "features": [
+    {
+      "dongId": "hoegi",
+      "sourceDongId": "hoegi",
+      "name": "Hoegi-dong",
+      "gu": "Dongdaemun-gu",
+      "counts": {
+        "parksAndForests1km": 43,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 65,
+        "bookshopsLibrariesMarkets1km": 14,
+        "pedestrianAndCycleways1km": 27,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "dongId": "imun",
+      "sourceDongId": "imun",
+      "name": "Imun-dong",
+      "gu": "Dongdaemun-gu",
+      "counts": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 39,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 37,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "hyehwa",
+      "sourceDongId": "hyehwa",
+      "name": "Hyehwa-dong",
+      "gu": "Jongno-gu",
+      "counts": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 18,
+        "cafes800m": 59,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 18,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "jegi",
+      "sourceDongId": "jegi",
+      "name": "Jegi-dong",
+      "gu": "Dongdaemun-gu",
+      "counts": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 23,
+        "bookshopsLibrariesMarkets1km": 9,
+        "pedestrianAndCycleways1km": 40,
+        "subwayStations1km": 5
+      }
+    },
+    {
+      "dongId": "anam",
+      "sourceDongId": "anam",
+      "name": "Anam-dong",
+      "gu": "Seongbuk-gu",
+      "counts": {
+        "parksAndForests1km": 55,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 28,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 9,
+        "subwayStations1km": 4
+      }
+    },
+    {
+      "dongId": "seongbuk",
+      "sourceDongId": "samseon",
+      "name": "Seongbuk-dong",
+      "gu": "Seongbuk-gu",
+      "counts": {
+        "parksAndForests1km": 25,
+        "viewpointsAndPeaks1500m": 9,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 13,
+        "pedestrianAndCycleways1km": 12,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "euljiro",
+      "sourceDongId": "jongno-euljiro",
+      "name": "Euljiro-dong",
+      "gu": "Jung-gu",
+      "counts": {
+        "parksAndForests1km": 239,
+        "viewpointsAndPeaks1500m": 17,
+        "cafes800m": 183,
+        "bookshopsLibrariesMarkets1km": 45,
+        "pedestrianAndCycleways1km": 140,
+        "subwayStations1km": 11
+      }
+    },
+    {
+      "dongId": "yeonnam",
+      "sourceDongId": "yeonnam-mangwon",
+      "name": "Yeonnam-dong",
+      "gu": "Mapo-gu",
+      "counts": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 142,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 24,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "dongId": "changsin",
+      "sourceDongId": "changsin",
+      "name": "Changsin-dong",
+      "gu": "Jongno-gu",
+      "counts": {
+        "parksAndForests1km": 30,
+        "viewpointsAndPeaks1500m": 11,
+        "cafes800m": 32,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 35,
+        "subwayStations1km": 9
+      }
+    },
+    {
+      "dongId": "seongsu",
+      "sourceDongId": "seongsu",
+      "name": "Seongsu-dong",
+      "gu": "Seongdong-gu",
+      "counts": {
+        "parksAndForests1km": 32,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 44,
+        "bookshopsLibrariesMarkets1km": 1,
+        "pedestrianAndCycleways1km": 23,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "huam",
+      "sourceDongId": "huam-hbc",
+      "name": "Huam-dong (Haebangchon)",
+      "gu": "Yongsan-gu",
+      "counts": {
+        "parksAndForests1km": 14,
+        "viewpointsAndPeaks1500m": 14,
+        "cafes800m": 37,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 0
+      }
+    },
+    {
+      "dongId": "hannam",
+      "sourceDongId": "hannam",
+      "name": "Hannam-dong",
+      "gu": "Yongsan-gu",
+      "counts": {
+        "parksAndForests1km": 20,
+        "viewpointsAndPeaks1500m": 6,
+        "cafes800m": 25,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 25,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "buam",
+      "sourceDongId": "buam",
+      "name": "Buam-dong",
+      "gu": "Jongno-gu",
+      "counts": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 32,
+        "cafes800m": 9,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 5,
+        "subwayStations1km": 0
+      }
+    },
+    {
+      "dongId": "sinchon",
+      "sourceDongId": "sinchon",
+      "name": "Sinchon-dong",
+      "gu": "Seodaemun-gu",
+      "counts": {
+        "parksAndForests1km": 72,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 137,
+        "bookshopsLibrariesMarkets1km": 29,
+        "pedestrianAndCycleways1km": 67,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "jamsil",
+      "sourceDongId": "jamsil",
+      "name": "Jamsil-dong",
+      "gu": "Songpa-gu",
+      "counts": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 53,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 178,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "yeouido",
+      "sourceDongId": "yeouido",
+      "name": "Yeouido-dong",
+      "gu": "Yeongdeungpo-gu",
+      "counts": {
+        "parksAndForests1km": 21,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 38,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 59,
+        "subwayStations1km": 7
+      }
+    },
+    {
+      "dongId": "yeoksam",
+      "sourceDongId": "gangnam-yeoksam",
+      "name": "Yeoksam-dong",
+      "gu": "Gangnam-gu",
+      "counts": {
+        "parksAndForests1km": 35,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 36,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 14,
+        "subwayStations1km": 3
+      }
+    },
+    {
+      "dongId": "sinsa",
+      "sourceDongId": "sinsa-apgujeong",
+      "name": "Sinsa-dong",
+      "gu": "Gangnam-gu",
+      "counts": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 61,
+        "bookshopsLibrariesMarkets1km": 2,
+        "pedestrianAndCycleways1km": 19,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "itaewon",
+      "sourceDongId": "itaewon",
+      "name": "Itaewon-dong",
+      "gu": "Yongsan-gu",
+      "counts": {
+        "parksAndForests1km": 23,
+        "viewpointsAndPeaks1500m": 4,
+        "cafes800m": 41,
+        "bookshopsLibrariesMarkets1km": 4,
+        "pedestrianAndCycleways1km": 22,
+        "subwayStations1km": 3
+      }
+    },
+    {
+      "dongId": "sillim",
+      "sourceDongId": "sillim-nakseongdae",
+      "name": "Sillim-dong",
+      "gu": "Gwanak-gu",
+      "counts": {
+        "parksAndForests1km": 16,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 4,
+        "bookshopsLibrariesMarkets1km": 6,
+        "pedestrianAndCycleways1km": 4,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "dongId": "eungam",
+      "sourceDongId": "jingwan-eunpyeong",
+      "name": "Eungam-dong",
+      "gu": "Eunpyeong-gu",
+      "counts": {
+        "parksAndForests1km": 3,
+        "viewpointsAndPeaks1500m": 3,
+        "cafes800m": 0,
+        "bookshopsLibrariesMarkets1km": 3,
+        "pedestrianAndCycleways1km": 0,
+        "subwayStations1km": 0
+      }
+    },
+    {
+      "dongId": "gongneung",
+      "sourceDongId": "gongneung-nowon",
+      "name": "Gongneung-dong",
+      "gu": "Nowon-gu",
+      "counts": {
+        "parksAndForests1km": 29,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 15,
+        "pedestrianAndCycleways1km": 7,
+        "subwayStations1km": 2
+      }
+    },
+    {
+      "dongId": "seocho",
+      "sourceDongId": "bangbae-seocho",
+      "name": "Seocho-dong",
+      "gu": "Seocho-gu",
+      "counts": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 2,
+        "cafes800m": 47,
+        "bookshopsLibrariesMarkets1km": 11,
+        "pedestrianAndCycleways1km": 8,
+        "subwayStations1km": 1
+      }
+    },
+    {
+      "dongId": "mok",
+      "sourceDongId": "mokdong",
+      "name": "Mok-dong",
+      "gu": "Yangcheon-gu",
+      "counts": {
+        "parksAndForests1km": 13,
+        "viewpointsAndPeaks1500m": 0,
+        "cafes800m": 14,
+        "bookshopsLibrariesMarkets1km": 8,
+        "pedestrianAndCycleways1km": 58,
+        "subwayStations1km": 3
+      }
+    },
+    {
+      "dongId": "chang",
+      "sourceDongId": "dobong-changdong",
+      "name": "Chang-dong",
+      "gu": "Dobong-gu",
+      "counts": {
+        "parksAndForests1km": 22,
+        "viewpointsAndPeaks1500m": 1,
+        "cafes800m": 2,
+        "bookshopsLibrariesMarkets1km": 7,
+        "pedestrianAndCycleways1km": 17,
+        "subwayStations1km": 2
+      }
+    }
+  ]
+}

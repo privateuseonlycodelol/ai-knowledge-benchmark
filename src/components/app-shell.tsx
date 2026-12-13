@@ -24,6 +24,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "Overview" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/benchmarks", label: "Benchmarks" },
+  { href: "/v2", label: "AtlasEval v2" },
   { href: "/compare", label: "Compare" },
   { href: "/quizzes", label: "Quizzes" },
   { href: "/reports", label: "Reports" },

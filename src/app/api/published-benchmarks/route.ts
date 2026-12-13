@@ -175,10 +175,82 @@ function loadKoreaV2(benchmarksDir: string): PublishedBenchmarkPack | null {
   };
 }
 
+function loadSeoulLivabilityV1(benchmarksDir: string): PublishedBenchmarkPack | null {
+  const filePath = path.join(benchmarksDir, "seoul-livability-v1.json");
+  if (!existsSync(filePath)) return null;
+  const raw = JSON.parse(readFileSync(filePath, "utf8")) as {
+    version: string;
+    sha256: string;
+    itemCount: number;
+    results: Array<{
+      rank: number;
+      model: string;
+      modelId: string;
+      effort: string;
+      reasoningSetting: string;
+      correct: number;
+      accuracyPct: number;
+      ci95: { lower: number; upper: number };
+      hallucinationRatePct: number;
+      bySlice: Record<string, { correct: number; total: number }>;
+    }>;
+  };
+
+  return {
+    id: "seoul-livability-v1",
+    title: "Seoul City-Specific Livability & Spatial v1",
+    shortTitle: "Seoul Livability v1",
+    description:
+      "Closed-book 100-question Seoul city-specific benchmark across all 25 gu and 30 dongs (live Wikidata, Open-Meteo SRTM/Copernicus DEM relief, OpenStreetMap Overpass, Seoul Metro routing, KNPA safety & 10 Seoul relocation false-premise traps).",
+    version: raw.version,
+    sha256: raw.sha256,
+    totalQuestions: raw.itemCount,
+    runCount: raw.results.length,
+    evidenceBadge: "Measured Index",
+    secondaryHeader: "Hallucination",
+    sliceHeaders: ["Spatial (20)", "Nature/DEM (20)", "Transit (20)", "Demo/Safety (15)", "Traps (10)"],
+    models: raw.results.map((r) => ({
+      rank: r.rank,
+      label: r.model.replace(/\s*\([^)]*\)\s*$/, ""),
+      modelId: r.modelId,
+      effort: r.effort || r.reasoningSetting.split(":").pop()?.trim() || "high",
+      correct: r.correct,
+      total: raw.itemCount,
+      accuracyPct: r.accuracyPct,
+      ci95: r.ci95,
+      secondaryMetricLabel: "Hallucination",
+      secondaryMetricValue: `${r.hallucinationRatePct.toFixed(1)}%`,
+      slices: [
+        {
+          label: "Spatial",
+          value: `${r.bySlice["spatial-containment"]?.correct ?? 0}/${r.bySlice["spatial-containment"]?.total ?? 0}`,
+        },
+        {
+          label: "Nature/DEM",
+          value: `${r.bySlice["nature-views-topo"]?.correct ?? 0}/${r.bySlice["nature-views-topo"]?.total ?? 0}`,
+        },
+        {
+          label: "Transit",
+          value: `${r.bySlice["transit-walkability"]?.correct ?? 0}/${r.bySlice["transit-walkability"]?.total ?? 0}`,
+        },
+        {
+          label: "Demo/Safety",
+          value: `${r.bySlice["demographics-safety"]?.correct ?? 0}/${r.bySlice["demographics-safety"]?.total ?? 0}`,
+        },
+        {
+          label: "Traps",
+          value: `${r.bySlice["abstention-trap"]?.correct ?? 0}/${r.bySlice["abstention-trap"]?.total ?? 0}`,
+        },
+      ],
+    })),
+  };
+}
+
 export async function GET(): Promise<NextResponse> {
   try {
     const benchmarksDir = path.join(process.cwd(), "benchmarks");
     const packs = [
+      loadSeoulLivabilityV1(benchmarksDir),
       loadRilahV2(benchmarksDir),
       loadKoreaV2(benchmarksDir),
     ].filter((p): p is PublishedBenchmarkPack => p !== null);
