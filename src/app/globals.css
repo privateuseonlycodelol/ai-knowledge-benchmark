@@ -3,18 +3,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-system, system-ui, -apple-system,
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman",
+    Times, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular,
     Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-brand-plum: var(--brand-plum);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-dark: var(--brand-purple-dark);
+  --color-brand-purple-light: var(--brand-purple-light);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-green-dark: var(--brand-green-dark);
 }
 
 :root {
   color-scheme: light;
+  --brand-plum: #43003a;
+  --brand-purple: #7c42fe;
+  --brand-purple-dark: #741a67;
+  --brand-purple-light: #cca3ff;
+  --brand-blue: #5c1cfe;
+  --brand-yellow: #facc15;
+  --brand-orange: #ff7734;
+  --brand-green-dark: #004c43;
+  --surface-hairline: #e2e2e5;
 }
 
 .dark {
   color-scheme: dark;
+  --brand-plum: #f5d0fe;
+  --brand-purple: #a78bfa;
+  --brand-purple-dark: #9333ea;
+  --brand-purple-light: #260d28;
+  --brand-blue: #818cf8;
+  --brand-yellow: #facc15;
+  --brand-orange: #fb923c;
+  --brand-green-dark: #064e3b;
+  --surface-hairline: #27272a;
 }
 
 html {
@@ -22,13 +51,19 @@ html {
 }
 
 body {
-  @apply bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+  @apply bg-white text-neutral-950 antialiased dark:bg-[#0a0a0c] dark:text-neutral-100;
   font-feature-settings: "cv11", "ss01";
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  @apply bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900;
+  background: #43003a;
+  color: #ffffff;
+}
+
+.dark ::selection {
+  background: #a78bfa;
+  color: #0a0a0c;
 }
 
 /* Tabular numbers for metrics, tables, and scores. */
@@ -37,7 +72,18 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Thin, unobtrusive scrollbars that suit a research surface. */
+/* Signature angled-cut top edge for the brand footer */
+.aa-footer-clip {
+  clip-path: polygon(0 0, 34% 0, 38% 36px, 100% 36px, 100% 100%, 0 100%);
+}
+
+@media (max-width: 767px) {
+  .aa-footer-clip {
+    clip-path: polygon(0 0, 52% 0, 60% 24px, 100% 24px, 100% 100%, 0 100%);
+  }
+}
+
+/* Thin, unobtrusive scrollbars that suit an editorial research surface. */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgb(163 163 163 / 0.45) transparent;
@@ -64,5 +110,5 @@ body {
 }
 
 .recharts-cartesian-axis-tick text {
-  font-size: 12px;
+  font-size: 11px;
 }
