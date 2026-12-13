@@ -160,7 +160,15 @@ export default function AtlasEvalV2Page() {
     );
   }
 
-  const { hygieneReport, baselines, manifest, cityDataPack, sampleItemsByFamily } = data;
+  const {
+    hygieneReport,
+    baselines,
+    modelResults = [],
+    modelResultsGeneratedAt,
+    manifest,
+    cityDataPack,
+    sampleItemsByFamily,
+  } = data;
   const activeSamples = sampleItemsByFamily[activeFamily] ?? [];
 
   return (
@@ -215,6 +223,118 @@ export default function AtlasEvalV2Page() {
           icon={<Database className="h-4 w-4" aria-hidden />}
         />
       </div>
+
+      {/* Frontier Model Leaderboard (Closed-Book) */}
+      {modelResults.length > 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-indigo-600 dark:text-indigo-400" aria-hidden />
+              Frontier Model Leaderboard (Closed-Book · 600 Items · 60-Dong Cluster BCa CI)
+            </CardTitle>
+            <CardDescription>
+              Strict closed-book runs across all 600 Seoul v2 items (blinded IDs, separated
+              counterfactual and trap/twin pairs). Graded deterministically with the exact same
+              composite and BCa cluster-bootstrap pipeline as the reference baselines.
+              {modelResultsGeneratedAt
+                ? ` Updated ${new Date(modelResultsGeneratedAt).toLocaleString()}.`
+                : ""}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-neutral-200 dark:border-neutral-800">
+                    <th className="px-3 py-2 text-left text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      #
+                    </th>
+                    <th className="px-3 py-2 text-left text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      Model & Effort
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      Composite
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      Dev / Holdout
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      A · Rank
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      B · DFF
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      C · Num
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      D · Short
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      E · Epist
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      HCVR@5
+                    </th>
+                    <th className="tnum px-3 py-2 text-right text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                      Gullibility
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {modelResults.map((m, idx) => (
+                    <tr
+                      key={m.runId}
+                      className="border-b border-neutral-100 last:border-0 dark:border-neutral-800/60"
+                    >
+                      <td className="tnum px-3 py-2.5 font-mono text-xs text-neutral-400">
+                        {idx + 1}
+                      </td>
+                      <td className="px-3 py-2.5 font-medium text-neutral-900 dark:text-neutral-100">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span>{m.label}</span>
+                          <Badge variant="neutral">{m.effort}</Badge>
+                        </div>
+                        <div className="font-mono text-[11px] text-neutral-400">
+                          {m.provider} · {m.answeredCount}/{m.totalItems} parsed
+                        </div>
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-base font-bold text-neutral-900 dark:text-neutral-50">
+                        {m.compositeScorePct.toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-xs text-neutral-600 dark:text-neutral-400">
+                        {m.splitCompositePct.public_dev.toFixed(1)}% /{" "}
+                        {m.splitCompositePct.private_holdout.toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-neutral-700 dark:text-neutral-300">
+                        {m.familyScoresPct.A_constrained_ranking.toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-neutral-700 dark:text-neutral-300">
+                        {m.familyScoresPct.B_counterfactual_flip.toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-neutral-700 dark:text-neutral-300">
+                        {m.familyScoresPct.C_numeric_interval.toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-neutral-700 dark:text-neutral-300">
+                        {m.familyScoresPct.D_short_answer_or_nearmiss.toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-neutral-700 dark:text-neutral-300">
+                        {m.familyScoresPct.E_false_premise_twin.toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-neutral-700 dark:text-neutral-300">
+                        {(m.ranking.meanHcvrAt5 * 100).toFixed(1)}%
+                      </td>
+                      <td className="tnum px-3 py-2.5 text-right text-neutral-700 dark:text-neutral-300">
+                        {(m.epistemic.gullibilityRate * 100).toFixed(1)}%
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+      ) : null}
 
       {/* Reference Baselines */}
       <Card>

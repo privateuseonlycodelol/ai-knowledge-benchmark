@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-13T22:18:27.838Z",
+  "benchmark": "AtlasEval v2 Seoul 600-item MVP",
+  "itemCount": 600,
+  "models": [
+    {
+      "runId": "muse-ember-1-1-max",
+      "baselineId": "muse-ember-1-1-max",
+      "label": "Muse Ember 1.1 (Max)",
+      "provider": "Muse Code",
+      "modelId": "muse-ember-1.1",
+      "effort": "max",
+      "regime": "closed_book",
+      "answeredCount": 600,
+      "totalItems": 600,
+      "compositeScorePct": 51.13,
+      "familyScoresPct": {
+        "A_constrained_ranking": 64.3,
+        "B_counterfactual_flip": 13.33,
+        "C_numeric_interval": 25.08,
+        "D_short_answer_or_nearmiss": 58.33,
+        "E_false_premise_twin": 94.58
+      },
+      "splitCompositePct": {
+        "public_dev": 50.45,
+        "private_holdout": 52.22
+      },
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.34999999999999987,
+        "meanTop1UtilityRegret": 0.3510111434583655,
+        "meanEpsilonParetoRegret": 0.3815965074072099,
+        "meanNdcgAt5": 0.5833907386111462,
+        "meanPopularityLift": 0.3440181624516639,
+        "meanFair08Exposure": 0.8227777777777777,
+        "clusterCiNdcg": {
+          "mean": 0.5833907386111462,
+          "lower95": 0.5362552167742467,
+          "upper95": 0.62438706861049,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 13.33,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 0
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 55.74,
+        "coverage90Pct": 45,
+        "meanMlis90": 9.14
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 58.33,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0.05,
+        "falseAbstentionRate": 0.016666666666666666,
+        "overallAccuracy": 0.925,
+        "brierScore": 0.07799083333333337,
+        "aurc": 0.018995178924526766,
+        "oracleAurc": 0.003197170907122305,
+        "eAurc": 0.015798008017404462
+      }
+    }
+  ]
+}

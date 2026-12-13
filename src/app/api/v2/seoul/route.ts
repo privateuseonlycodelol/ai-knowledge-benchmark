@@ -11,11 +11,33 @@ import { FAILURE_MODES, OPERATIONAL_GLOSSARY } from "@/lib/v2/types";
 
 export const dynamic = "force-dynamic";
 
+export interface V2ModelEvaluationResult extends BaselineEvaluationSummary {
+  runId: string;
+  provider: string;
+  modelId: string;
+  effort: string;
+  answeredCount: number;
+  totalItems: number;
+  familyScoresPct: {
+    A_constrained_ranking: number;
+    B_counterfactual_flip: number;
+    C_numeric_interval: number;
+    D_short_answer_or_nearmiss: number;
+    E_false_premise_twin: number;
+  };
+  splitCompositePct: {
+    public_dev: number;
+    private_holdout: number;
+  };
+}
+
 export interface V2SeoulPayload {
   available: boolean;
   cityDataPack: CityDataPack;
   hygieneReport: HygieneReport;
   baselines: BaselineEvaluationSummary[];
+  modelResults: V2ModelEvaluationResult[];
+  modelResultsGeneratedAt: string | null;
   manifest: {
     version: string;
     totalItems: number;
@@ -57,6 +79,7 @@ export async function GET(): Promise<NextResponse> {
     const manifestPath = path.join(dir, "questions-full-manifest.json");
     const publicDevPath = path.join(dir, "questions-public-dev.jsonl");
     const croissantPath = path.join(dir, "croissant-metadata.json");
+    const modelResultsPath = path.join(dir, "model-results.json");
 
     if (
       !existsSync(packPath) ||
@@ -95,11 +118,24 @@ export async function GET(): Promise<NextResponse> {
       }
     }
 
+    let modelResults: V2ModelEvaluationResult[] = [];
+    let modelResultsGeneratedAt: string | null = null;
+    if (existsSync(modelResultsPath)) {
+      const parsedModels = JSON.parse(readFileSync(modelResultsPath, "utf8")) as {
+        generatedAt?: string;
+        models?: V2ModelEvaluationResult[];
+      };
+      modelResults = Array.isArray(parsedModels.models) ? parsedModels.models : [];
+      modelResultsGeneratedAt = parsedModels.generatedAt ?? null;
+    }
+
     const payload: V2SeoulPayload = {
       available: true,
       cityDataPack,
       hygieneReport,
       baselines,
+      modelResults,
+      modelResultsGeneratedAt,
       manifest: {
         version: rawManifest.version ?? "2.0.0",
         totalItems: rawManifest.itemCount ?? hygieneReport.gate1StatelessAndGlossary.totalItems,
