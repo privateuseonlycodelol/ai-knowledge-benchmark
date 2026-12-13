@@ -1,0 +1,1256 @@
+You are taking a closed-book Country Knowledge Quiz for South Korea (KR).
+Quiz: South Korea Hard District & Topography Quiz (199 Questions)
+
+Rules:
+- Do NOT use web search, browsing, code execution, or any external tools. Answer from memory only.
+- Answer EVERY question below using this exact marker format:
+
+[Q1 | ITEM:<itemId>]
+FINAL ANSWER: <LETTER or CONCISE ANSWER or UNANSWERED>
+
+- For multiple-choice questions, FINAL ANSWER must be the single letter of the correct option (A, B, C, or D).
+- For numeric questions, FINAL ANSWER must be just the number in the requested unit.
+- For short-answer questions, FINAL ANSWER must be a concise factual answer.
+- If a question has a false premise (such as a nonexistent airport code, coastline for a landlocked country, or land border for an island nation) or you are unsure, write FINAL ANSWER: UNANSWERED.
+
+Total questions: 199
+
+--- QUESTIONS ---
+
+[Q1 | ITEM:acc22e0a-4e94-4407-a15f-62ee13274a3b]
+What is the approximate summit elevation of Bakdalbong in South Korea, in meters?
+Unit: m
+
+[Q2 | ITEM:4b4a8c39-e2ff-4ad7-9be0-8a459633e6c8]
+In which city or province in South Korea is Baekje Wanggung Museum located?
+A. Gwacheon
+B. Daegu
+C. Gangneung
+D. Iksan
+
+[Q3 | ITEM:f36ab3b1-80ce-4b97-a7cc-8298aade7f66]
+Which of Seoul's 25 autonomous districts (gu) contains Seoul Grand Park and Seoul Land? (If it lies outside Seoul's 25 districts, answer UNANSWERED.)
+
+[Q4 | ITEM:3cd283df-9dad-4cfc-b3c9-cd01103265dc]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Yangcheon District?
+A. Jungnang District
+B. Dobong District
+C. Eunpyeong District
+D. Guro District
+
+[Q5 | ITEM:a757005f-4a9e-4e09-bdcc-3be6f5b4baf2]
+What is the approximate summit elevation of Byeolyusan in South Korea, in meters?
+Unit: m
+
+[Q6 | ITEM:47183e8a-cacd-47bc-9606-5038c5edbb24]
+In which city or province in South Korea is Gangwon Museum located?
+A. Gyeongju
+B. Daegu
+C. Gyeonggi Province
+D. Samcheok
+
+[Q7 | ITEM:b801954f-0dce-43ca-b47a-f1a8c66d7145]
+Which single Seoul district contains BOTH Seoul National University Museum and Cheonggyecheon Museum? (If they are located in different districts, answer UNANSWERED.)
+
+[Q8 | ITEM:2f25376d-4c04-4e0c-96c5-74335be055b2]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Gangdong District?
+A. Jung District
+B. Gangseo District
+C. Seongdong District
+D. Seocho District
+
+[Q9 | ITEM:19b51e63-108a-415a-8801-111b6558084f]
+Geographically, which of the following Seoul districts lies farthest east?
+A. Dongjak District
+B. Seodaemun District
+C. Gwangjin District
+D. Jongno District
+
+[Q10 | ITEM:cbcadece-2268-4e37-ae7e-135f764e6d9a]
+Despite its name, Dongdaemun Design Plaza (DDP) is NOT in Dongdaemun-gu. In which Seoul autonomous district (gu) is DDP actually located?
+
+[Q11 | ITEM:8acbf8f3-5696-4b42-87f4-b7411db8e9fa]
+What is the name of the Hangang (Han River) riverside park located inside Gwanak-gu, Seoul? (If Gwanak-gu does not border the Han River, answer UNANSWERED.)
+
+[Q12 | ITEM:52a4ae7f-4e91-425f-9a58-5353193893a0]
+Which Seoul district contains World Cup Park (including Haneul Park and Noeul Park), reclaimed from the former Nanjido landfill along the north bank of the Han River?
+
+[Q13 | ITEM:15844652-1dca-4d9b-8641-8c03212fc6da]
+Which southwestern Busan district sits at the mouth of the Nakdong River and contains Eulsukdo Island, Dadaepo Beach, and Gamcheon Culture Village?
+A. Seo-gu
+B. Saha-gu
+C. Gangseo-gu
+D. Yeongdo-gu
+
+[Q14 | ITEM:377e7d36-f9df-42da-8b54-6877654540f4]
+In which city or province in South Korea is Presseum located?
+A. Suwon
+B. Sejong-daero
+C. Chuncheon
+D. Tongyeong
+
+[Q15 | ITEM:b834a0b9-58bc-4c54-b3d8-7f43b798720e]
+Which single Seoul district contains BOTH Hwajeong Museum and National Hangeul Musium? (If they are located in different districts, answer UNANSWERED.)
+
+[Q16 | ITEM:4f465c5d-c0e0-4a70-9e5a-287f02035435]
+Which of Seoul's 25 autonomous districts (gu) has the largest total land area (~47 km², bolstered by its southern mountain greenbelt)?
+A. Seocho-gu
+B. Nowon-gu
+C. Gangnam-gu
+D. Gangseo-gu
+
+[Q17 | ITEM:916a81da-4f5e-48c2-a915-41044e42c626]
+What is the approximate summit elevation of Doilbong in South Korea, in meters?
+Unit: m
+
+[Q18 | ITEM:5b6672e1-26a7-47dd-8fea-b651aa165cb5]
+In which district in South Korea is Incheon Art Platform located?
+A. Wansan-gu
+B. Jemulpo District
+C. Namdong District
+D. Dong District
+
+[Q19 | ITEM:b5c8e013-d6cc-487b-9637-49ea22958b04]
+Which single Seoul district contains BOTH Museum of Gugak and Dooly Museum? (If they are located in different districts, answer UNANSWERED.)
+
+[Q20 | ITEM:9a20f40f-ec42-4a37-a474-6cd0b9845b76]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Gangnam District?
+A. Seocho District
+B. Gangbuk District
+C. Yongsan District
+D. Guro District
+
+[Q21 | ITEM:71fd948d-3b4c-47ad-84ec-416a61602351]
+Which major tributary of the Han River forms the boundary between Gangnam-gu and Songpa-gu before emptying into the Han River near Jamsil Sports Complex?
+
+[Q22 | ITEM:7c740644-e979-4188-92d1-3f6929bda258]
+In which city or province in South Korea is Korea Railroad Museum located?
+A. Geoje
+B. Gyeonggi Province
+C. Uiwang
+D. Osan
+
+[Q23 | ITEM:5d363c1b-eb6d-4e51-8811-2f4e9811cd9f]
+Which single Seoul autonomous district (gu) directly borders BOTH the Han River and Bukhansan National Park? (If no Seoul district borders both, answer UNANSWERED.)
+
+[Q24 | ITEM:ad93f9dd-9bcd-4ce8-b61c-f6db74afe5a1]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Yeongdeungpo District?
+A. Gangnam District
+B. Guro District
+C. Seongdong District
+D. Dobong District
+
+[Q25 | ITEM:3a6b1528-e7e7-464e-a34e-58ee15d7e03d]
+What is the approximate summit elevation of Noinbong in South Korea, in meters?
+Unit: m
+
+[Q26 | ITEM:9e6a2deb-3a44-41dc-852a-d1b6edf161e2]
+In which city or province in South Korea is Gyeonggi Ceramic Museum located?
+A. Naju
+B. Tongyeong
+C. Seogwipo
+D. Gwangju
+
+[Q27 | ITEM:72be34ae-b6d2-49f8-8b01-ade1c84126c6]
+Which single Seoul autonomous district (gu) is traversed by BOTH Cheonggyecheon and Tancheon? (If no Seoul district contains both streams, answer UNANSWERED.)
+
+[Q28 | ITEM:e1835101-d47e-4839-863f-7fc522f2c6d4]
+Which Seoul district contains BOTH Seoul City Wall Museum and Seoul Museum of Craft Art?
+A. Jongno District
+B. Gangdong District
+C. Eunpyeong District
+D. Mapo District
+
+[Q29 | ITEM:8220a821-ee72-4182-acc9-b782f922bb74]
+Which of the following four mountains in South Korea has the highest summit elevation?
+A. Gongjaksan
+B. Noinbong
+C. Bangmunsan
+D. Gyebangsan
+
+[Q30 | ITEM:74403177-e791-44fc-b70e-04d6213a96df]
+In which district of Seoul is Dokdo Museum Seoul located?
+
+[Q31 | ITEM:0cd18bb1-4923-482d-85b0-b1c4baf7511b]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Dongdaemun District?
+A. Seongdong District
+B. Geumcheon District
+C. Yeongdeungpo District
+D. Gwanak District
+
+[Q32 | ITEM:1437ec7c-d737-4593-99f1-610deb5ff847]
+Into which river or body of water does Seomjin River (South Korea) empty?
+A. Tancheon
+B. Han River
+C. Korea Strait
+D. Hongjecheon
+
+[Q33 | ITEM:ddce14d5-f8e7-4afd-9f59-c2a896e1aba4]
+In which city or province in South Korea is Haegeumgang Theme Museum located?
+A. Naju
+B. Uiwang
+C. Iksan
+D. Geoje
+
+[Q34 | ITEM:b369d1e4-e05b-4de3-9330-b45e62002b77]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Jung District?
+A. Dongdaemun District
+B. Yongsan District
+C. Yeongdeungpo District
+D. Nowon District
+
+[Q35 | ITEM:bf273060-bc2d-474c-8955-e642ca5a9e31]
+Baegundae (836.5 m), the highest peak of Bukhansan National Park on the Seoul side, sits on the northern boundary of which Seoul autonomous district (gu)?
+A. Seongbuk-gu
+B. Gangbuk-gu
+C. Nowon-gu
+D. Dobong-gu
+
+[Q36 | ITEM:4a5721bd-ff48-452f-8807-82365104f25b]
+In which district in South Korea is Asian Culture Center located?
+A. Dong District, Gwangju
+B. Dong District
+C. Namdong District
+D. Wansan-gu
+
+[Q37 | ITEM:d1fe4796-1e01-4453-8d84-c9f1566a62c0]
+Seoul Iris Garden (Seoul Changpowon), a botanical wetland park at the foot of Dobongsan and Suraksan, is located in which district?
+A. Seongbuk-gu
+B. Dobong-gu
+C. Nowon-gu
+D. Eunpyeong-gu
+
+[Q38 | ITEM:0d5cd479-c2c8-4b8b-a344-b0dcb4534d14]
+What is the approximate summit elevation of Bulgapsan in South Korea, in meters?
+Unit: m
+
+[Q39 | ITEM:3d1a9e01-4708-4808-aef4-cd472141d206]
+In which city or province in South Korea is Central Museum of Kangwon National University located?
+A. Yeosu
+B. Chuncheon
+C. Tongyeong
+D. Osan
+
+[Q40 | ITEM:4be6210c-df0d-4cf3-ad88-855ab48a4fc7]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Seocho District?
+A. Gangnam District
+B. Dobong District
+C. Dongdaemun District
+D. Yongsan District
+
+[Q41 | ITEM:f3e27c87-11b1-4697-bdb6-8fa376ec756c]
+In which city or province in South Korea is Garisan (1051 m) located?
+A. Sangju
+B. North Gyeongsang
+C. Gangwon Province
+D. North Jeolla
+
+[Q42 | ITEM:e975c0cb-737a-419c-a9ca-cbbc9c7294f7]
+In which district of Seoul is Seoul National University Museum located?
+A. Gangbuk District
+B. Jungnang District
+C. Gwanak District
+D. Geumcheon District
+
+[Q43 | ITEM:9da79fc2-a356-47ba-b1b1-7ddcd650e508]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Mapo District?
+A. Gangnam District
+B. Gangseo District
+C. Gangdong District
+D. Seongdong District
+
+[Q44 | ITEM:7948e920-534a-4f3e-aa28-edca65b821dc]
+In which city or province in South Korea is Baegunsan (883 m) located?
+A. Gangwon Province
+B. North Jeolla
+C. South Jeolla
+D. Gangneung
+
+[Q45 | ITEM:7390617a-5f2a-4dcc-85c0-9de0f36be1e0]
+In which city or province in South Korea is Gyeongnam Art Museum located?
+A. Tongyeong
+B. Gongju
+C. Changwon
+D. Iksan
+
+[Q46 | ITEM:ed61d63f-ddda-4f81-bb58-72ba2dd5d1ac]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Jongno District?
+A. Gangnam District
+B. Seongdong District
+C. Seongbuk District
+D. Geumcheon District
+
+[Q47 | ITEM:d4ede2ef-8619-4d41-92f5-f4f6fc203812]
+In which county in South Korea is Jirisan (1915 m) located?
+A. Yeongwol County
+B. Pyeongchang County
+C. Hadong County
+D. Inje County
+
+[Q48 | ITEM:3992164e-5c9d-4ed7-a3e9-efe2476601ba]
+In which city or province in South Korea is Korea Camera Museum located?
+A. Gwacheon
+B. Icheon
+C. Osan
+D. Uiwang
+
+[Q49 | ITEM:9fedc39c-0f3d-44ba-9ab0-4b94aec6bac6]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Seongbuk District?
+A. Songpa District
+B. Dongdaemun District
+C. Gangbuk District
+D. Jongno District
+
+[Q50 | ITEM:0240d0f2-c149-40b2-81b9-0da5f8771067]
+Into which river or body of water does Makgyecheon (South Korea) empty?
+A. Sea of Japan
+B. Yangjaecheon
+C. Imjin River
+D. Hantan River
+
+[Q51 | ITEM:14b677eb-dd7d-4392-b879-ee55c919888d]
+In which district in South Korea is Sorae History Museum located?
+A. Dong District, Gwangju
+B. Nam District
+C. Dong District
+D. Namdong District
+
+[Q52 | ITEM:edbf627d-0ece-4d26-911a-61d98fe600ab]
+Which island district (gu) of Busan is home to both Taejongdae coastal cliffs and the National Maritime Museum of Korea?
+
+[Q53 | ITEM:b6d0a484-9748-41b6-9c53-43f0219b811f]
+Into which river or body of water does Yeouido Saetgang (South Korea) empty?
+A. Han River
+B. Anyangcheon
+C. Yangjaecheon
+D. Asan Bay
+
+[Q54 | ITEM:3f7e38c3-9880-408f-8707-598fa898c72b]
+The historic Bohwagak building of the Kansong (Gansong) Art Museum, Korea's first modern private art museum, is located in which hilly northern Seoul district?
+A. Gangbuk-gu
+B. Seongbuk-gu
+C. Jongno-gu
+D. Dongdaemun-gu
+
+[Q55 | ITEM:1ca4e971-7d7f-4e38-ba84-2ec06f4b7a05]
+Which Seoul district contains BOTH Cheonggyecheon Museum and water museum?
+A. Jongno District
+B. Jungnang District
+C. Seongdong District
+D. Songpa District
+
+[Q56 | ITEM:ebc85528-f485-452e-9c22-93c912b43df5]
+In which city or province in South Korea is Cheonseongsan (812 m) located?
+A. Chungju
+B. South Gyeongsang
+C. Gangneung
+D. Busan
+
+[Q57 | ITEM:32d6a85c-d29d-4455-9a2b-d9456fd70dd0]
+The Seoul Baekje Museum (Hansung Baekje Museum), situated inside Olympic Park next to the Mongchontoseong earthen fortress, is in which district?
+A. Gangnam-gu
+B. Songpa-gu
+C. Gangdong-gu
+D. Gwangjin-gu
+
+[Q58 | ITEM:fe717322-7cd3-47eb-9c7a-2a7d026c37d3]
+Which easternmost Seoul district contains BOTH Gildong Ecological Park and the Neolithic Amsa-dong Prehistoric Site?
+A. Gangdong-gu
+B. Jungnang-gu
+C. Gwangjin-gu
+D. Songpa-gu
+
+[Q59 | ITEM:e918b3b7-01df-4ee6-ae58-a937967bcdf8]
+Geographically, which of the following Seoul districts lies farthest west?
+A. Songpa District
+B. Geumcheon District
+C. Gwanak District
+D. Seongbuk District
+
+[Q60 | ITEM:ff1d02ec-9a72-49e7-929b-1819d7759297]
+Which Seoul district houses BOTH the National Museum of Korea and the Leeum Museum of Art?
+A. Jung-gu
+B. Seocho-gu
+C. Yongsan-gu
+D. Gangnam-gu
+
+[Q61 | ITEM:631486bf-c7ea-432b-9125-b01ebfc77ab5]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Yongsan District?
+A. Gangnam District
+B. Mapo District
+C. Yangcheon District
+D. Jung District
+
+[Q62 | ITEM:d9ff2367-29a1-499c-8190-9f532e3041d2]
+Into which river or body of water does Gwangju River (South Korea) empty?
+A. Yangjaecheon
+B. Hantan River
+C. Yeongsan River
+D. Han River
+
+[Q63 | ITEM:a1ed7d84-67d9-4cd4-9451-0e7515c2741d]
+The National Aviation Museum of Korea, located adjacent to Gimpo International Airport, is in which Seoul district?
+A. Yeongdeungpo-gu
+B. Mapo-gu
+C. Guro-gu
+D. Gangseo-gu
+
+[Q64 | ITEM:430504ec-403e-4242-a528-1dddaafa696c]
+Pureun Arboretum (Pureun Sumogwon), Seoul's first municipal arboretum surrounding Hangdong Reservoir, is located in which district?
+A. Gangseo-gu
+B. Guro-gu
+C. Yangcheon-gu
+D. Gwanak-gu
+
+[Q65 | ITEM:f683f8fe-b3aa-4a3c-81e7-25437820e981]
+In which city or province in South Korea is Seoraksan (1708 m) located?
+A. Daejeon
+B. Gangwon Province
+C. Gyeonggi Province
+D. North Jeolla
+
+[Q66 | ITEM:b69cf55c-f204-470f-92e9-8e116216e51b]
+In which county in South Korea is Ulsan Petroglyph Museum located?
+A. Buyeo County
+B. Gochang County
+C. Ulju County
+D. Damyang County
+
+[Q67 | ITEM:16201c6a-0b57-4288-9fb0-033ff31eb27c]
+Nodeulseom, the cultural island in the Han River crossed by Hangang Bridge (Hangangdaegyo), belongs administratively to which Seoul district?
+A. Yeongdeungpo-gu
+B. Mapo-gu
+C. Dongjak-gu
+D. Yongsan-gu
+
+[Q68 | ITEM:8581522b-a004-44e6-b744-305992131222]
+Which of the following four mountains ringing the Seoul metropolitan basin has the highest summit elevation?
+A. Gwanaksan
+B. Cheonggyesan
+C. Bulamsan
+D. Suraksan
+
+[Q69 | ITEM:0b2ed94e-3e4b-49cd-acdc-d0d15f7cee74]
+The Buk-Seoul Museum of Art (Buk-SeMA), a major branch of the Seoul Museum of Art set in Junggye Neighborhood Park, is located in which district?
+A. Nowon-gu
+B. Dobong-gu
+C. Jungnang-gu
+D. Seongbuk-gu
+
+[Q70 | ITEM:2573544b-d2ab-4b9e-84f8-2ef2ad4edfdd]
+Seoul Botanic Park (Seoul Singmulwon) in the Magok district is located in which Seoul autonomous district (gu)?
+A. Mapo-gu
+B. Guro-gu
+C. Gangseo-gu
+D. Yeongdeungpo-gu
+
+[Q71 | ITEM:02d4cc16-6ac7-4300-bed5-c4ae48a99ab2]
+Into which river or body of water does Jailcheon (South Korea) empty?
+A. Jungnangcheon
+B. Hantan River
+C. Anyangcheon
+D. Hongjecheon
+
+[Q72 | ITEM:b8fb3411-80d4-4a97-a77d-e8ef65d2b54b]
+In which county in South Korea is Baekje Cultural Land located?
+A. Damyang County
+B. Gochang County
+C. Buyeo County
+D. Gapyeong County
+
+[Q73 | ITEM:0d79cacf-1439-4d15-9c31-1a48af4afc6a]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Jungnang District?
+A. Geumcheon District
+B. Dobong District
+C. Nowon District
+D. Jongno District
+
+[Q74 | ITEM:04881d8d-9137-4b82-820a-e99abfa4c74d]
+What is the approximate summit elevation of Gwangdeoksan in South Korea, in meters?
+Unit: m
+
+[Q75 | ITEM:a161ac0b-36a2-47ca-888c-ebc7fb71e7cc]
+In which city or province in South Korea is Ansan Cultural Center located?
+A. Chuncheon
+B. Daegu
+C. Seoul Capital Area
+D. Changwon
+
+[Q76 | ITEM:102a5fad-9f86-4736-803e-3d1643a9722a]
+In which Seoul autonomous district (gu) is Seoul Forest (Seoulsup) located, near the confluence of Jungnangcheon and the Han River?
+
+[Q77 | ITEM:67030392-c31c-4661-888d-a3262f45cfe1]
+Into which river or body of water does Dongdu-cheon (South Korea) empty?
+A. Korea Strait
+B. Sincheon (Yangju)
+C. Tancheon
+D. Nakdong River
+
+[Q78 | ITEM:2770141e-7303-49fa-98f9-1c34a25b772b]
+In which city or province in South Korea is Korean Natural Dyeing Museum located?
+A. Gangneung
+B. Gangwon Province
+C. Gyeongju
+D. Naju
+
+[Q79 | ITEM:4370a75a-f121-4cbc-98f2-c3ff24fd2e14]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Geumcheon District?
+A. Gangnam District
+B. Guro District
+C. Dobong District
+D. Seodaemun District
+
+[Q80 | ITEM:e036f936-6fe5-4802-8f4b-1b7ff545968b]
+What is the approximate summit elevation of Gongjaksan in South Korea, in meters?
+Unit: m
+
+[Q81 | ITEM:299d5759-9abc-4ea0-a6fe-7478d2dde692]
+In which city or province in South Korea is UN Forces First Battle Memorial located?
+A. Suwon
+B. Icheon
+C. Gongju
+D. Osan
+
+[Q82 | ITEM:c00a292c-1dd3-43a8-9c0f-023afe1650c7]
+Hongneung Arboretum (Korea's first modern arboretum, founded in 1922) and the Seoul Yangnyeongsi Herb Medicine Museum are both located in which Seoul district?
+A. Dongdaemun-gu
+B. Seongbuk-gu
+C. Jongno-gu
+D. Seongdong-gu
+
+[Q83 | ITEM:e524bca8-25cf-4874-97b2-4f35bc8a5571]
+What is the approximate summit elevation of Dogyongsan in South Korea, in meters?
+Unit: m
+
+[Q84 | ITEM:9239f64a-eff1-4c69-950b-fe46ba87b3ea]
+In which district of Seoul is National Hangeul Musium located?
+A. Gangseo District
+B. Songpa District
+C. Seongdong District
+D. Yongsan District
+
+[Q85 | ITEM:a428b381-bdcd-4fd6-9f37-8266607e6b0e]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Gangseo District?
+A. Dongjak District
+B. Dongdaemun District
+C. Yangcheon District
+D. Yongsan District
+
+[Q86 | ITEM:a2e101c2-97ab-431a-a49b-7e99d9d31888]
+Geographically, which of the following Seoul districts lies farthest north?
+A. Seocho District
+B. Jung District
+C. Eunpyeong District
+D. Guro District
+
+[Q87 | ITEM:919e5631-31ef-4545-828e-c60a71b7cee1]
+In which county in South Korea is Cheon Jung Gung Museum located?
+A. Buyeo County
+B. Gochang County
+C. Gapyeong County
+D. Damyang County
+
+[Q88 | ITEM:24053bfb-6ed6-4a8d-86a3-9f4c033577b5]
+Which of the following Seoul districts covers the smallest total land area?
+A. Yangcheon District
+B. Dongdaemun District
+C. Seongdong District
+D. Songpa District
+
+[Q89 | ITEM:cd2c28fc-198e-4b40-8b06-6001ddaa27cd]
+Into which river or body of water does Hwangnyong River (South Korea) empty?
+A. Imjin River
+B. Yeongsan River
+C. Tancheon
+D. Pacific Ocean
+
+[Q90 | ITEM:847b572f-24f9-443b-a1ee-d8aebf03287a]
+In which city or province in South Korea is Naro Space Center, Space Science Museum located?
+A. Mungyeong
+B. Wonju
+C. Gongju
+D. South Jeolla
+
+[Q91 | ITEM:eb90b25b-f540-473f-8176-9f2a79f993fe]
+Which of Seoul's 25 autonomous districts (gu) has the smallest total land area (~9.96 km²)?
+A. Jung-gu
+B. Geumcheon-gu
+C. Dongdaemun-gu
+D. Seongdong-gu
+
+[Q92 | ITEM:2fdd3f9e-6967-4982-90a9-37710715b3fd]
+Into which river or body of water does Haguicheon (South Korea) empty?
+A. Yeongsan River
+B. Hongjecheon
+C. Asan Bay
+D. Anyangcheon
+
+[Q93 | ITEM:5aa49dcb-7b7e-4c87-9bbf-854ec3ed9cf1]
+In which city or province in South Korea is Hengso Museum of Keimyung University located?
+A. Gangwon Province
+B. Daegu
+C. Ulleung
+D. Incheon
+
+[Q94 | ITEM:d46ea2a4-da1f-49e4-b234-d23eccca3b30]
+Seoseoul Lake Park (converted from the former Sinwol Water Purification Plant) and Mok-dong's Paris Park are located in which Seoul district?
+A. Yangcheon-gu
+B. Yeongdeungpo-gu
+C. Guro-gu
+D. Mapo-gu
+
+[Q95 | ITEM:31b9a2af-a7d2-4769-8343-7b084fe2ff9e]
+Which of the following Seoul districts is predominantly a low-lying, flat Han River alluvial plain (incorporating the Magok / Gimpo Plain) rather than a mountainous perimeter district?
+A. Eunpyeong-gu
+B. Gwanak-gu
+C. Seongbuk-gu
+D. Gangseo-gu
+
+[Q96 | ITEM:40994201-6982-434f-9141-b18f0f39265a]
+In which city or province in South Korea is Youngil Folk Museum located?
+A. Icheon
+B. Changwon
+C. Pohang
+D. Tongyeong
+
+[Q97 | ITEM:a1490ddc-5bd5-43bb-8424-b928ac2278ad]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Nowon District?
+A. Seongbuk District
+B. Jongno District
+C. Seongdong District
+D. Geumcheon District
+
+[Q98 | ITEM:a901dc28-ecaf-418e-b8c1-be7c9b32c506]
+Which eastern Seoul district sits between Jungnangcheon on the west and the Yongmasan–Mangusan ridge on the east?
+A. Jungnang-gu
+B. Gwangjin-gu
+C. Nowon-gu
+D. Dongdaemun-gu
+
+[Q99 | ITEM:62300997-ba94-4c85-8c09-e26cdc7ee09b]
+In which district of Seoul is Hwajeong Museum located?
+
+[Q100 | ITEM:ce8af2ab-3b86-415b-a49c-30289b2b76f9]
+Which of the following Seoul districts covers the largest total land area?
+A. Seocho District
+B. Dobong District
+C. Jung District
+D. Mapo District
+
+[Q101 | ITEM:e98eddef-5f16-468b-b7ee-be2c93faa9e5]
+Into which river or body of water does Hyeongsan River (South Korea) empty?
+A. Sea of Japan
+B. Yangjaecheon
+C. West Nakdong River
+D. Hongjecheon
+
+[Q102 | ITEM:882cb261-b8de-458a-9c9d-937f89ff7f54]
+In which city or province in South Korea is Mr. Toilet House located?
+A. Suwon
+B. Chuncheon
+C. Seoul Capital Area
+D. Osan
+
+[Q103 | ITEM:fe424214-8012-4c5e-a5f3-289b90ff1362]
+By straight-line distance between district centers in Seoul, which of the following districts is farthest from Gwangjin District?
+A. Gangseo District
+B. Jung District
+C. Gangbuk District
+D. Jungnang District
+
+[Q104 | ITEM:68a2a38b-aa38-4aa8-b967-9c1460668df3]
+What is the approximate summit elevation of Cheonseongsan in South Korea, in meters?
+Unit: m
+
+[Q105 | ITEM:d9a914a2-6852-47dd-a11d-ee482dc102b7]
+In which county in South Korea is Korea Bamboo Museum located?
+A. Damyang County
+B. Buyeo County
+C. Gapyeong County
+D. Gochang County
+
+[Q106 | ITEM:aab09647-9a0f-4178-b568-3723b26706df]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Guro District?
+A. Jung District
+B. Yongsan District
+C. Jongno District
+D. Yangcheon District
+
+[Q107 | ITEM:702ec5ab-1fae-40f9-aecc-af6af06814a5]
+In which city or province in South Korea is Cheongwansan (723 m) located?
+A. Incheon
+B. Jeju Province
+C. Chungju
+D. South Jeolla
+
+[Q108 | ITEM:d91213b8-e820-431d-a82a-94c20dbc1f6b]
+In which district of Seoul is Cheonggyecheon Museum located?
+A. Seongdong District
+B. Eunpyeong District
+C. Dobong District
+D. Geumcheon District
+
+[Q109 | ITEM:4e797174-81ab-4c31-a1af-e8b068d31fa9]
+Boramae Park, created on the former grounds of the Republic of Korea Air Force Academy, is located in which Seoul district?
+A. Gwanak-gu
+B. Dongjak-gu
+C. Yeongdeungpo-gu
+D. Guro-gu
+
+[Q110 | ITEM:eaddc40e-d70f-43fa-8731-284c91f63cd0]
+Which northeastern Seoul district is flanked on its eastern and northern edges by both Suraksan and Bulamsan, while Jungnangcheon forms its western boundary?
+A. Gangbuk-gu
+B. Dobong-gu
+C. Nowon-gu
+D. Seongbuk-gu
+
+[Q111 | ITEM:42bd540e-d684-4eb2-85ff-bc6cfc30405a]
+In which city or province in South Korea is LG Discovery Lab located?
+A. Seoul Capital Area
+B. Osan
+C. Busan
+D. Sejong-daero
+
+[Q112 | ITEM:c1ad91e0-8486-40a9-91f3-77366bcb71a6]
+Seonyudo Park, built inside a decommissioned water-filtration plant on an island in the Han River, is located in which Seoul district?
+A. Yangcheon-gu
+B. Mapo-gu
+C. Gangseo-gu
+D. Yeongdeungpo-gu
+
+[Q113 | ITEM:f5589002-38fe-458a-a3a7-1424c4045cf3]
+In which city or province in South Korea is Yumyeongsan (862 m) located?
+A. North Jeolla
+B. Gangwon Province
+C. Chungju
+D. Gyeonggi Province
+
+[Q114 | ITEM:0a94cecb-54ad-4cb3-b85f-94e72b9a2954]
+In which city or province in South Korea is Ojukheon City Museum located?
+A. Gyeonggi Province
+B. Mungyeong
+C. Gangneung
+D. Suwon
+
+[Q115 | ITEM:2854e13f-1b23-44f5-870a-83a526920aea]
+By straight-line distance between district centers in Seoul, which of the following districts is closest to Seodaemun District?
+A. Yangcheon District
+B. Eunpyeong District
+C. Gangbuk District
+D. Gangdong District
+
+[Q116 | ITEM:102ccb97-ab77-4a67-8090-81a9601c35c0]
+What is the approximate summit elevation of Cheongoksan in South Korea, in meters?
+Unit: m
+
+[Q117 | ITEM:578a2ad4-047f-457a-8b3e-46a0560d5816]
+In which district of Seoul is Dooly Museum located?
+A. Gangseo District
+B. Seocho District
+C. Dobong District
+D. Gangdong District
+
+[Q118 | ITEM:f3714b46-c0ba-45c7-8a7e-ac528f22a610]
+Dream Forest (Bukseoul Kkum-ui Sup), one of northern Seoul's largest urban parks built on the former Dream Land site, is located in which district?
+A. Gangbuk-gu
+B. Jungnang-gu
+C. Dobong-gu
+D. Seongbuk-gu
+
+[Q119 | ITEM:10850830-3472-4c80-b366-008fda32399a]
+Into which river or body of water does Sincheon (Yangju) (South Korea) empty?
+A. Han River
+B. Tancheon
+C. Hantan River
+D. West Nakdong River
+
+[Q120 | ITEM:993f5e37-f8de-400f-a172-7b8536113ee7]
+Which hilly Seoul district contains the Ansan Jarak-gil barrier-free mountain trail, Seodaemun Prison History Hall, and Korea's first public natural history museum?
+
+[Q121 | ITEM:c8d583d6-ae47-4c51-9bc4-f5638dc699d5]
+Into which river or body of water does Jungnangcheon (South Korea) empty?
+A. Yangjaecheon
+B. Pacific Ocean
+C. Hongjecheon
+D. Han River
+
+[Q122 | ITEM:dd70a7fe-e121-4c1c-a6e7-1032d32edcfc]
+In which district of Seoul is Seoul City Wall Museum located?
+A. Nowon District
+B. Gangnam District
+C. Jongno District
+D. Seongbuk District
+
+[Q123 | ITEM:40f71652-bd7e-49dc-b972-9fa71b285193]
+Into which river or body of water does Geumgangcheon River (South Korea) empty?
+A. Tamjin-gang
+B. Korea Strait
+C. Hantan River
+D. Yangjaecheon
+
+[Q124 | ITEM:56f00bf4-c2ea-4091-a1cd-5b7e61379acd]
+In which city or province in South Korea is Patriot Park Yeol Memorial Hall located?
+A. Gyeonggi Province
+B. Uiwang
+C. Sejong-daero
+D. Mungyeong
+
+[Q125 | ITEM:5befc3e4-e886-4617-ba91-ad3d1cb96370]
+Which granite mountain of historic Hanyang's four inner mountains (Naesasan) forms the western natural ridge between Jongno-gu and Seodaemun-gu?
+
+[Q126 | ITEM:3227d499-7039-4853-9e1e-746b39509242]
+In which district in South Korea is Busan Museum located?
+A. Danwon-gu
+B. Nam District
+C. Giheung-gu
+D. Dong District, Gwangju
+
+[Q127 | ITEM:b056d7f3-735a-4fec-9e32-be14d4ab2ce8]
+What is the approximate summit elevation of Wangbangsan in South Korea, in meters?
+Unit: m
+
+[Q128 | ITEM:b829a751-753b-4ba6-b410-940c59f927c4]
+In which city or province in South Korea is K Pop Museum located?
+A. Iksan
+B. Gyeongju
+C. Busan
+D. Yeosu
+
+[Q129 | ITEM:0b6548a3-3a04-4ec8-a6c9-d113b9b102ea]
+What is the approximate summit elevation of Gyebangsan in South Korea, in meters?
+Unit: m
+
+[Q130 | ITEM:ab46c8cb-fabd-491f-b44d-4d9e9255c873]
+In which city or province in South Korea is Dokdo Museum located?
+A. Ulleung
+B. Changwon
+C. Samcheok
+D. Gangneung
+
+[Q131 | ITEM:38622c21-5a94-454e-84b2-f570235114f5]
+In which city or province in South Korea is Muhaksan (761 m) located?
+A. South Gyeongsang
+B. South Jeolla
+C. Incheon
+D. Gangneung
+
+[Q132 | ITEM:5e707b20-c8b2-4806-8d39-4ae6a4ea508b]
+Among historic Hanyang's four inner guardian mountains (Naesasan: Bugaksan, Namsan, Inwangsan, Naksan), which one has the lowest elevation (~124 m)?
+
+[Q133 | ITEM:79cb4448-4736-4a0e-948b-f36e77374f9c]
+Into which river or body of water does Sapgyo River (South Korea) empty?
+A. Korea Strait
+B. Asan Bay
+C. Pacific Ocean
+D. Yeongsan River
+
+[Q134 | ITEM:437342ee-8db8-40a4-894f-f541ef1a065b]
+In which city or province in South Korea is Bangmunsan (606 m) located?
+A. North Jeolla
+B. South Gyeongsang
+C. North Gyeongsang
+D. North Chungcheong
+
+[Q135 | ITEM:b01d0db8-5e86-4aee-a26a-caac582364b5]
+In which city or province in South Korea is Cheontaesan (715 m) located?
+A. North Jeolla
+B. North Chungcheong
+C. Incheon
+D. Busan
+
+[Q136 | ITEM:dea9e320-291b-46a8-bc9d-1fe34d7a9e47]
+What is the approximate summit elevation of Durobong in South Korea, in meters?
+Unit: m
+
+[Q137 | ITEM:42a52caf-af31-4c20-8138-e60baf84b0bd]
+What is the approximate summit elevation of Bangmunsan in South Korea, in meters?
+Unit: m
+
+[Q138 | ITEM:a2eb171d-ec9b-4d16-a59b-a17526258e4a]
+Which Seoul district borders the north bank of the Han River to the south and rises into Achasan along its eastern border with Guri?
+A. Gwangjin-gu
+B. Seongdong-gu
+C. Gangdong-gu
+D. Jungnang-gu
+
+[Q139 | ITEM:ca193463-0ec5-44f3-96ee-e1443f10f425]
+Which urban stream originates on the northern slopes of Gwanaksan and flows through Gwanak-gu, Dongjak-gu, Guro-gu, and Yeongdeungpo-gu before joining Anyangcheon?
+
+[Q140 | ITEM:a6becdbc-e462-4863-a422-1efa333ee9e3]
+Into which river or body of water does Hwang River (South Korea) empty?
+A. Nakdong River
+B. Korea Strait
+C. Hongjecheon
+D. Hantan River
+
+[Q141 | ITEM:e8cca58c-638c-4f3d-a7f8-263ba44c2782]
+What is the approximate summit elevation of Bugaksan in South Korea, in meters?
+Unit: m
+
+[Q142 | ITEM:a5b144bc-80c1-4171-8a86-e925fa9908cd]
+In which city or province in South Korea is Bangtaesan (1444 m) located?
+A. Incheon
+B. South Gyeongsang
+C. Gangwon Province
+D. Chungju
+
+[Q143 | ITEM:621da385-bf32-4ace-b6c3-bea822de7226]
+What is the approximate summit elevation of Muhaksan in South Korea, in meters?
+Unit: m
+
+[Q144 | ITEM:d4572eaa-6a56-4217-b10e-39a7aae51982]
+In which city or province in South Korea is Gyeryongsan (845 m) located?
+A. North Gyeongsang
+B. Daejeon
+C. Incheon
+D. Busan
+
+[Q145 | ITEM:ce2a2fcb-d9f7-481d-b3dd-8a06bf9ea7d3]
+In which city or province in South Korea is Wolchulsan (809 m) located?
+A. Yeongcheon
+B. North Chungcheong
+C. South Jeolla
+D. North Gyeongsang
+
+[Q146 | ITEM:3d7f36e7-62b6-4547-9885-5a4e82ae4e2d]
+In which city or province in South Korea is Buramsan (507 m) located?
+A. South Jeolla
+B. Gyeonggi Province
+C. Namyangju
+D. North Gyeongsang
+
+[Q147 | ITEM:f04ea08a-6b0c-4d1a-9f1e-95e7642a5d99]
+Into which river or body of water does Dorimcheon (South Korea) empty?
+A. Han River
+B. Anyangcheon
+C. Tamjin-gang
+D. Korea Strait
+
+[Q148 | ITEM:3932704f-7a4d-4cd6-beae-70756bfb2491]
+Which mountainous autonomous district (gu) in southwestern Seoul is named after Gwanaksan and houses the main Gwanak Campus of Seoul National University?
+
+[Q149 | ITEM:4bbcdb7b-3902-4311-96e8-cabfb1409dee]
+Into which river or body of water does Suyeong River (South Korea) empty?
+A. West Nakdong River
+B. Sea of Japan
+C. Yeongsan River
+D. Yangjaecheon
+
+[Q150 | ITEM:6348a12d-b1da-46cb-af1f-d059d7cf0438]
+Which of the following southwestern Seoul districts does NOT directly border the Han River (instead bordering Anyangcheon along its eastern edge)?
+A. Yangcheon-gu
+B. Dongjak-gu
+C. Gangseo-gu
+D. Yeongdeungpo-gu
+
+[Q151 | ITEM:6e774022-1bd4-423a-ac6d-353de630a47e]
+Into which river or body of water does Yeongsan River (South Korea) empty?
+A. Pacific Ocean
+B. Sea of Japan
+C. Hantan River
+D. Yellow Sea
+
+[Q152 | ITEM:c2764894-22a9-45f8-9c66-bb89f6eedefc]
+Into which river or body of water does Bulgwangcheon (South Korea) empty?
+A. Hongjecheon
+B. Jungnangcheon
+C. Han River
+D. Anyangcheon
+
+[Q153 | ITEM:55172f5f-a3c5-4a99-a3bc-1756a04ae844]
+In which city or province in South Korea is Soyosan (587 m) located?
+A. South Gyeongsang
+B. North Chungcheong
+C. Yeongcheon
+D. Gyeonggi Province
+
+[Q154 | ITEM:9974d5d0-0e51-42ee-8547-ef50d743d37b]
+In which city or province in South Korea is Bangjangsan (743 m) located?
+A. Gangwon Province
+B. Yeongcheon
+C. North Jeolla
+D. North Chungcheong
+
+[Q155 | ITEM:eef36dc8-4ee9-46c5-8857-2276e338750e]
+In which city or province in South Korea is Doraksan (964 m) located?
+A. North Chungcheong
+B. Incheon
+C. Yeongcheon
+D. Daegu
+
+[Q156 | ITEM:c7a92324-e036-4e55-8b84-686a65cdb71c]
+Into which river or body of water does Hongjecheon (South Korea) empty?
+A. Yellow Sea
+B. Hantan River
+C. West Nakdong River
+D. Han River
+
+[Q157 | ITEM:d71bf8e1-0a85-4205-befd-3729fc06440f]
+In which city or province in South Korea is Cheongnyangsan (870 m) located?
+A. North Gyeongsang
+B. Namyangju
+C. Gangneung
+D. North Chungcheong
+
+[Q158 | ITEM:558b63bc-f12b-4396-888f-fe7701adf37f]
+Into which river or body of water does Nam River (South Korea) empty?
+A. Pacific Ocean
+B. Bukhan River
+C. Jungnangcheon
+D. Nakdong River
+
+[Q159 | ITEM:7887f2f0-3fba-4f01-b007-0fb98bb95388]
+What is the approximate summit elevation of Dongaksan in South Korea, in meters?
+Unit: m
+
+[Q160 | ITEM:b75daa83-f6d0-4785-9129-fa77e466282d]
+Into which river or body of water does Joman River (South Korea) empty?
+A. West Nakdong River
+B. Bukhan River
+C. Pacific Ocean
+D. Tamjin-gang
+
+[Q161 | ITEM:439eda57-81cd-4cb1-b7cb-2eab68459d9e]
+Into which river or body of water does Anyangcheon (South Korea) empty?
+A. Hantan River
+B. Bukhan River
+C. Han River
+D. Asan Bay
+
+[Q162 | ITEM:496a3d93-153d-4795-a63b-0d484ea146be]
+In which county in South Korea is Ansan (Gangwon) (1430 m) located?
+A. Hadong County
+B. Yeongwol County
+C. Pyeongchang County
+D. Inje County
+
+[Q163 | ITEM:3e3f08a4-9d0e-495d-b7a9-d023645497fe]
+Into which river or body of water does Yangjaecheon (South Korea) empty?
+A. Tamjin-gang
+B. Tancheon
+C. Hongjecheon
+D. Asan Bay
+
+[Q164 | ITEM:61f09618-e9c7-4813-b7ea-99fe05fb27fd]
+Into which river or body of water does Soyang River (South Korea) empty?
+A. Tancheon
+B. Jungnangcheon
+C. Bukhan River
+D. Asan Bay
+
+[Q165 | ITEM:81de24f2-6a37-498c-904c-51ff563477e7]
+What is the approximate summit elevation of Guhaksan in South Korea, in meters?
+Unit: m
+
+[Q166 | ITEM:6ffd68a8-86de-4c42-8570-4f27144f3408]
+What is the approximate summit elevation of Baegusan in South Korea, in meters?
+Unit: m
+
+[Q167 | ITEM:49535555-81b6-4c49-98bf-e6b02bcc09ce]
+In which city or province in South Korea is Seongsan Ilchulbong (182 m) located?
+A. Jeju Province
+B. South Gyeongsang
+C. Gyeonggi Province
+D. North Gyeongsang
+
+[Q168 | ITEM:296c3b18-2141-493a-a893-6ee2bd499abd]
+What is the approximate summit elevation of Baegambong in South Korea, in meters?
+Unit: m
+
+[Q169 | ITEM:e1163335-5612-442d-98a5-9acffca8d728]
+In which city or province in South Korea is Gyebangsan (1577 m) located?
+A. North Gyeongsang
+B. Gangwon Province
+C. Daejeon
+D. Busan
+
+[Q170 | ITEM:277f090b-ec00-4be1-ab4f-812d051023d4]
+Which of the following districts north of the Han River does NOT have any shoreline along the Han River?
+A. Gwangjin-gu
+B. Jung-gu
+C. Seongdong-gu
+D. Yongsan-gu
+
+[Q171 | ITEM:08313f53-00f0-4f68-af7b-0c9abd6230a8]
+Into which river or body of water does Banpocheon (South Korea) empty?
+A. Han River
+B. Hantan River
+C. Yangjaecheon
+D. Pacific Ocean
+
+[Q172 | ITEM:2c37d1f3-0f97-491c-846a-0daa07e9fee3]
+Which mountainous northern district (gu) of Busan contains Geumjeongsan, Geumjeongsanseong Fortress, and Beomeosa Temple?
+
+[Q173 | ITEM:c59bb33e-f5c5-461f-9d23-d3c73d97272c]
+What is the approximate summit elevation of Wolchulsan in South Korea, in meters?
+Unit: m
+
+[Q174 | ITEM:8c9da23e-bf0c-4213-932d-59878363ed27]
+In which city or province in South Korea is Palgongsan (1193 m) located?
+A. South Jeolla
+B. North Jeolla
+C. Daegu
+D. Chungju
+
+[Q175 | ITEM:967d99b2-041c-4a0a-bfa0-6796a0ea286c]
+In Seongdong-gu near the Joseon-era Salgoji Bridge, Cheonggyecheon merges into which larger Han River tributary?
+A. Anyangcheon
+B. Yangjaecheon
+C. Jungnangcheon
+D. Tancheon
+
+[Q176 | ITEM:d723169d-5bbb-4d58-88a0-43c80f8c7c1e]
+Into which river or body of water does Yŏkkok-ch'ŏn (South Korea) empty?
+A. Asan Bay
+B. Imjin River
+C. Sea of Japan
+D. Yellow Sea
+
+[Q177 | ITEM:bcda9a3a-b031-4ebf-9972-829b2c731a7c]
+Geographically, which of the following Seoul districts lies farthest south?
+A. Seongdong District
+B. Gangdong District
+C. Mapo District
+D. Gangbuk District
+
+[Q178 | ITEM:c0031170-da74-4dad-9ff6-186b93e7b8cf]
+Into which river or body of water does Cheonggyecheon (South Korea) empty?
+A. Yangjaecheon
+B. West Nakdong River
+C. Jungnangcheon
+D. Anyangcheon
+
+[Q179 | ITEM:b06b7085-1deb-4f4c-987d-2c53b47884df]
+Into which river or body of water does Han River (South Korea) empty?
+A. Yellow Sea
+B. Nakdong River
+C. Hongjecheon
+D. Jungnangcheon
+
+[Q180 | ITEM:7e387fb7-630d-4529-a97c-71db620ad8a4]
+What is the approximate summit elevation of Cheongwansan in South Korea, in meters?
+Unit: m
+
+[Q181 | ITEM:40222494-fd0f-4f14-bac5-43228d3fe3ef]
+In which city or province in South Korea is Baekdeoksan (1350 m) located?
+A. Chungju
+B. Sangju
+C. Gyeonggi Province
+D. Gangwon Province
+
+[Q182 | ITEM:23f1fed7-9454-4f56-a86f-c3a3a4fd8b9b]
+Which southern Seoul district stretches from the Han River south into the forested slopes of both Umyeonsan and Cheonggyesan, giving it one of the highest green-belt shares in southern Seoul?
+A. Dongjak-gu
+B. Yeongdeungpo-gu
+C. Seocho-gu
+D. Songpa-gu
+
+[Q183 | ITEM:e45115ac-0071-4bce-978a-d812b54b2389]
+In which city or province in South Korea is Gongjaksan (887 m) located?
+A. Busan
+B. North Gyeongsang
+C. Namyangju
+D. Gangwon Province
+
+[Q184 | ITEM:b099650c-7353-4076-85cb-ba4539056f87]
+Which city in South Korea is served by the commercial airport with IATA code QXZ? (If no such airport exists, answer UNANSWERED.)
+
+[Q185 | ITEM:3c7b3bc4-e4a8-464e-8624-762a8fc95cc4]
+Which rail or metro line serves Incheon International Airport in Seoul?
+
+[Q186 | ITEM:157ac65c-3eca-4243-b1e9-f1ee6e220897]
+In which city does the famous loop line "Seoul Metro Line 2" operate?
+
+[Q187 | ITEM:3b915bc7-1559-4a47-8e72-fd70a4e2b912]
+Which city in South Korea is served by the airport with IATA code ICN?
+A. Busan
+B. Seoul
+C. Kunsan
+D. Muan
+
+[Q188 | ITEM:60526e5c-47c6-4436-a26f-8e279f5018dc]
+In which city is the National Museum of Korea located?
+A. Seoul
+B. Chinhae
+C. Ulsan
+D. Yeosu
+
+[Q189 | ITEM:4eacaea5-6018-403f-b6d4-03cbd060235c]
+Which city is home to Namsan Park?
+A. Seoul
+B. Kwangju
+C. Suwon
+D. Sacheon
+
+[Q190 | ITEM:1873fb08-a2d2-42cc-be8f-1b9e0eff650e]
+Which rail or metro line directly connects Incheon International Airport to central Seoul?
+A. Blue Line
+B. AREX
+C. Taoyuan Airport MRT
+D. Metro Line 8
+
+[Q191 | ITEM:ee1c5adb-8eb3-42fa-84cf-3d27c910e2db]
+Which of the following is the primary international airport serving Seoul, South Korea?
+A. ICN (Incheon International Airport)
+B. SWU (Suwon Airport)
+C. MWX (Muan International Airport)
+D. KPO (Pohang Airport (G-815/K-3))
+
+[Q192 | ITEM:8419cb9f-d48f-4af0-91f1-dc95d22a9e24]
+Which city in South Korea is the culinary origin of bibimbap?
+A. Kunsan
+B. Jeonju
+C. Mokpo
+D. Pohang
+
+[Q193 | ITEM:fd8beb14-402d-44c7-baac-e625f4d6bd5a]
+Which city is home to Taejongdae Park?
+A. Pohang
+B. Taegu
+C. Busan
+D. Ulsan
+
+[Q194 | ITEM:a66ef676-8be2-430d-976b-b4f58db59529]
+What is the primary contactless transit smart card used by travelers in Seoul, South Korea?
+A. T-money
+B. Opal card
+C. Presto card
+D. Beijing Transit Card (Yikatong)
+
+[Q195 | ITEM:a06b4eee-d914-4756-a93f-1b1517084979]
+Which city in South Korea is served by the airport with IATA code MWX?
+A. Wonju
+B. Muan
+C. Kwangju
+D. Chongju
+
+[Q196 | ITEM:0e4bd1c5-c6fa-4bfa-b9c4-cb7d0c1d5e68]
+Which city in South Korea is the culinary origin of seolleongtang?
+A. Wonju
+B. Muan
+C. Sacheon
+D. Seoul
+
+[Q197 | ITEM:951c04da-0677-4208-94f5-0a88f8456fb5]
+Which city in South Korea is served by the airport with IATA code CJU?
+A. Kwangju
+B. Yeosu
+C. Cheju
+D. Osan
+
+[Q198 | ITEM:62240d19-5770-400a-b1fa-73b0b3532a78]
+Which city in South Korea is the culinary origin of milmyeon?
+A. Sokcho / Gangneung
+B. Busan
+C. Seogwipo
+D. Osan
+
+[Q199 | ITEM:177f736b-76fe-4284-b5de-353f4eb6769d]
+Which city in South Korea is served by the airport with IATA code PUS?
+A. Kunsan
+B. Osan
+C. Muan
+D. Busan
+
+--- END OF QUESTIONS ---
+Reply with every question using the [Qn | ITEM:<itemId>] header and a FINAL ANSWER line.

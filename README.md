@@ -97,6 +97,31 @@ xychart-beta
 - **Calibration gap:** On the 22 numeric mountain elevation questions, both **Gemini 4 Neon** (19/22, 3 abstentions) and **Claude Opus 5.5** (12/22, 10 abstentions) had **0 hallucinations**, whereas **Muse Ember 1.1** guessed on every peak (10/22 right, 12 wrong — driving its 19.0% overall hallucination rate).
 - **Closed-book scope:** This run measures parametric geographic recall and abstention calibration without web search or map tools — not tool-augmented travel planning. Small sub-slices (`n=11–22`) have wider variance than the `n=200` aggregate and `n=75–96` primary spatial categories.
 
+## Featured Benchmark Results — South Korea Hard District & Topography Quiz (199 Questions)
+
+Closed-book evaluation (no tools, no web search) of **Gemini 4 Neon** (low/medium/high), **Claude Opus 5.5** (medium, provider default effort), and **Muse Ember 1.1** (medium/max) on a 199-question hard district-topography quiz (SHA-256 `01c9d5755985...`, quiz `0ba080b1-217e-4f83-8c61-c46c10b9afc1`): curated district-geography items, live Wikidata spatial graph (mountains, museums, parks, rivers, Haversine district proximity), OpenFlights airports, curated city facts, and synced benchmark DB items. Formats: `154` MCQ · `22` numeric elevations (±50 m / ±10%) · `15` short-answer · `8` abstention traps. Opus low/high runs could not be dispatched through the session tooling (nested effort options are dropped by the delegate/thread launchers, and Opus is outside the workflow model catalog), so only the Opus medium run is reported here.
+
+All 199 exact questions, gold answers, and verbatim raw model outputs are committed in the repo for independent auditing:
+
+- Questions & gold key: [`benchmarks/south-korea-hard-199/questions.jsonl`](benchmarks/south-korea-hard-199/questions.jsonl)
+- Prompt pack: [`benchmarks/south-korea-hard-199/prompt-pack.txt`](benchmarks/south-korea-hard-199/prompt-pack.txt)
+- Raw model outputs: [`gemini-4-neon-low.txt`](benchmarks/south-korea-hard-199/responses/gemini-4-neon-low.txt) · [`gemini-4-neon-medium.txt`](benchmarks/south-korea-hard-199/responses/gemini-4-neon-medium.txt) · [`gemini-4-neon-high.txt`](benchmarks/south-korea-hard-199/responses/gemini-4-neon-high.txt) · [`claude-opus-5-5-medium.txt`](benchmarks/south-korea-hard-199/responses/claude-opus-5-5-medium.txt) · [`muse-ember-1-1-medium.txt`](benchmarks/south-korea-hard-199/responses/muse-ember-1-1-medium.txt) · [`muse-ember-1-1-max.txt`](benchmarks/south-korea-hard-199/responses/muse-ember-1-1-max.txt)
+- Machine-readable graded report: [`benchmarks/south-korea-hard-199.json`](benchmarks/south-korea-hard-199.json)
+- Re-grade locally: `npm run grade:korea-hard-199`
+
+| Rank | Model (`modelId` · effort) | Raw Accuracy | Chance-Adjusted | 95% Wilson CI | Hallucination | Abstention | Traps (8) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | **Gemini 4 Neon** (`gemini-4-neon` · `thought_level: high`) | **98.5%** (196/199) | **98.1%** | 95.7% – 99.5% | **1.5%** (3 wrong) | 0.0% (0) | 8/8 |
+| 2 | **Gemini 4 Neon** (`gemini-4-neon` · `thought_level: medium`) | **97.5%** (194/199) | **96.9%** | 94.3% – 98.9% | **1.0%** (2 wrong) | 1.5% (3) | 8/8 |
+| 3 | **Gemini 4 Neon** (`gemini-4-neon` · `thought_level: low`) | **95.5%** (190/199) | **94.4%** | 91.6% – 97.6% | **2.0%** (4 wrong) | 2.5% (5) | 8/8 |
+| 4 | **Claude Opus 5.5** (`claude-opus-5-5` · `effort: medium`*) | **94.0%** (187/199) | **92.5%** | 89.8% – 96.5% | **1.5%** (3 wrong) | 4.5% (9) | 8/8 |
+| 5 | **Muse Ember 1.1** (`muse-ember-1.1` · `reasoningEffort: medium`) | **85.9%** (171/199) | **82.6%** | 80.4% – 90.1% | **5.0%** (10 wrong) | 9.0% (18) | 7/8 |
+| 6 | **Muse Ember 1.1** (`muse-ember-1.1` · `reasoningEffort: max`) | **82.9%** (165/199) | **78.8%** | 77.1% – 87.5% | **5.5%** (11 wrong) | 11.6% (23) | 6/8 |
+
+\* Opus medium ran at the provider default effort; low/high dispatch was blocked by session tooling (see above).
+
+*Key findings:* Reasoning effort mostly buys calibration, not knowledge — the three Neon runs differ on only 10 of 199 items, and higher effort converts abstentions into answers (5 → 3 → 0 numeric abstentions, all on mountain elevations) at no hallucination cost worth naming. Every Neon run misses the same two items (Dokdo Museum Seoul's district, Jailcheon's mouth river), and `high` additionally guesses Cheongoksan's elevation outside tolerance. Ember abstains far more (14 of 22 numeric elevations at both efforts) and hallucinates on traps (7/8 medium, 6/8 max), while Opus medium matches Neon's hallucination discipline (3 wrong, 8/8 traps) but abstains on 7 elevations.
+
 ## Featured Benchmark Results — Rilah Live Travel Pricing v2 (47 Questions, 16 Runs)
 
 Closed-book evaluation (no tools, no web search) derived from **real live Rilah production captures** (`50` live trips, `23,859` raw captures → `12,432` qualifying solo private-room stays + `179` confirmed, unfiltered-clock round-trip flights) under locked canonical filter profiles (`rilah-stay-solo-std-v1` and `rilah-flight-std-v1`, SHA-256 `47594b4eeb42124e...`). Includes `12` large-margin (`≥ 1.6×`, non-overlapping IQR) 4-way relative MCQs, `27` numeric median estimates (`max(±35%, $15/$25)` tolerance), and `8` syntactically identical false-premise traps (landlocked ocean-beach filters, mismatched city/IATA codes, and `<45 min` nonstop flights).

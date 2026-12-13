@@ -1,8 +1,353 @@
 {
-  "generatedAt": "2026-12-13T22:18:27.838Z",
+  "generatedAt": "2026-12-13T22:34:32.849Z",
   "benchmark": "AtlasEval v2 Seoul 600-item MVP",
   "itemCount": 600,
   "models": [
+    {
+      "runId": "gemini-4-neon-medium",
+      "baselineId": "gemini-4-neon-medium",
+      "label": "Gemini 4 Neon (Medium)",
+      "provider": "Antigravity (ndrelay)",
+      "modelId": "gemini-4-neon",
+      "effort": "medium",
+      "regime": "closed_book",
+      "answeredCount": 600,
+      "totalItems": 600,
+      "compositeScorePct": 64.27,
+      "familyScoresPct": {
+        "A_constrained_ranking": 82.11,
+        "B_counterfactual_flip": 6.67,
+        "C_numeric_interval": 60.9,
+        "D_short_answer_or_nearmiss": 76.67,
+        "E_false_premise_twin": 95
+      },
+      "splitCompositePct": {
+        "public_dev": 62.69,
+        "private_holdout": 66.84
+      },
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.13999999999999993,
+        "meanTop1UtilityRegret": 0.2196009181295406,
+        "meanEpsilonParetoRegret": 0.21400701749750262,
+        "meanNdcgAt5": 0.779965558945589,
+        "meanPopularityLift": 0.26009242437705676,
+        "meanFair08Exposure": 0.8254166666666662,
+        "clusterCiNdcg": {
+          "mean": 0.779965558945589,
+          "lower95": 0.7466954924998734,
+          "upper95": 0.80934200875675,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 6.67,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 18.3,
+        "coverage90Pct": 84.17,
+        "meanMlis90": 2.34
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 76.67,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0.016666666666666666,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 0.9083333333333333,
+        "brierScore": 0.0841016666666665,
+        "aurc": 0.06069249127879035,
+        "oracleAurc": 0.00471682330137017,
+        "eAurc": 0.05597566797742018
+      }
+    },
+    {
+      "runId": "gemini-4-neon-low",
+      "baselineId": "gemini-4-neon-low",
+      "label": "Gemini 4 Neon (Low)",
+      "provider": "Antigravity (ndrelay)",
+      "modelId": "gemini-4-neon",
+      "effort": "low",
+      "regime": "closed_book",
+      "answeredCount": 600,
+      "totalItems": 600,
+      "compositeScorePct": 61.03,
+      "familyScoresPct": {
+        "A_constrained_ranking": 76.13,
+        "B_counterfactual_flip": 11.11,
+        "C_numeric_interval": 60.4,
+        "D_short_answer_or_nearmiss": 63.33,
+        "E_false_premise_twin": 94.17
+      },
+      "splitCompositePct": {
+        "public_dev": 60.3,
+        "private_holdout": 62.23
+      },
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.23166666666666647,
+        "meanTop1UtilityRegret": 0.22411974118419067,
+        "meanEpsilonParetoRegret": 0.2041568744402595,
+        "meanNdcgAt5": 0.7067913131716889,
+        "meanPopularityLift": 0.31056679647539337,
+        "meanFair08Exposure": 0.8188888888888887,
+        "clusterCiNdcg": {
+          "mean": 0.7067913131716889,
+          "lower95": 0.669234536479194,
+          "upper95": 0.7424562307695044,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 11.11,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 15.89,
+        "coverage90Pct": 85.83,
+        "meanMlis90": 2.28
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 63.33,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0.03333333333333333,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 0.9,
+        "brierScore": 0.09020166666666657,
+        "aurc": 0.054734336551431374,
+        "oracleAurc": 0.005590980885761268,
+        "eAurc": 0.04914335566567011
+      }
+    },
+    {
+      "runId": "claude-opus-5-5-high",
+      "baselineId": "claude-opus-5-5-high",
+      "label": "Claude Opus 5.5 (High)",
+      "provider": "Claude (claudeAgent)",
+      "modelId": "claude-opus-5-5",
+      "effort": "high",
+      "regime": "closed_book",
+      "answeredCount": 598,
+      "totalItems": 600,
+      "compositeScorePct": 58.05,
+      "familyScoresPct": {
+        "A_constrained_ranking": 79.25,
+        "B_counterfactual_flip": 11.11,
+        "C_numeric_interval": 48.24,
+        "D_short_answer_or_nearmiss": 57.5,
+        "E_false_premise_twin": 94.17
+      },
+      "splitCompositePct": {
+        "public_dev": 57.9,
+        "private_holdout": 58.4
+      },
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.20166666666666647,
+        "meanTop1UtilityRegret": 0.19031321271228158,
+        "meanEpsilonParetoRegret": 0.1349545190664423,
+        "meanNdcgAt5": 0.7382399588054952,
+        "meanPopularityLift": 0.16083361110638203,
+        "meanFair08Exposure": 0.8409722222222221,
+        "clusterCiNdcg": {
+          "mean": 0.7382399588054952,
+          "lower95": 0.70166056134519,
+          "upper95": 0.7732526677974352,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 11.11,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 29.58,
+        "coverage90Pct": 82.5,
+        "meanMlis90": 2.32
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 57.5,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0.03333333333333333,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 0.9,
+        "brierScore": 0.11122916666666657,
+        "aurc": 0.05928273888575151,
+        "oracleAurc": 0.005590980885761268,
+        "eAurc": 0.05369175799999024
+      }
+    },
+    {
+      "runId": "claude-opus-5-5-medium",
+      "baselineId": "claude-opus-5-5-medium",
+      "label": "Claude Opus 5.5 (Medium)",
+      "provider": "Claude (claudeAgent)",
+      "modelId": "claude-opus-5-5",
+      "effort": "medium",
+      "regime": "closed_book",
+      "answeredCount": 600,
+      "totalItems": 600,
+      "compositeScorePct": 57.86,
+      "familyScoresPct": {
+        "A_constrained_ranking": 71.95,
+        "B_counterfactual_flip": 6.67,
+        "C_numeric_interval": 56.1,
+        "D_short_answer_or_nearmiss": 60.83,
+        "E_false_premise_twin": 93.75
+      },
+      "splitCompositePct": {
+        "public_dev": 59.41,
+        "private_holdout": 55.52
+      },
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.2733333333333332,
+        "meanTop1UtilityRegret": 0.28201691156261327,
+        "meanEpsilonParetoRegret": 0.27783356451796765,
+        "meanNdcgAt5": 0.6677162200105172,
+        "meanPopularityLift": 0.13170324279268739,
+        "meanFair08Exposure": 0.8729166666666667,
+        "clusterCiNdcg": {
+          "mean": 0.6677162200105172,
+          "lower95": 0.6246146762591099,
+          "upper95": 0.7051377828582815,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 6.67,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 25.37,
+        "coverage90Pct": 87.5,
+        "meanMlis90": 2.04
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 60.83,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0.03333333333333333,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 0.8916666666666667,
+        "brierScore": 0.12114583333333341,
+        "aurc": 0.03597356512454004,
+        "oracleAurc": 0.0065422989639795275,
+        "eAurc": 0.02943126616056051
+      }
+    },
+    {
+      "runId": "claude-opus-5-5-low",
+      "baselineId": "claude-opus-5-5-low",
+      "label": "Claude Opus 5.5 (Low)",
+      "provider": "Claude (claudeAgent)",
+      "modelId": "claude-opus-5-5",
+      "effort": "low",
+      "regime": "closed_book",
+      "answeredCount": 600,
+      "totalItems": 600,
+      "compositeScorePct": 57.63,
+      "familyScoresPct": {
+        "A_constrained_ranking": 73.96,
+        "B_counterfactual_flip": 6.67,
+        "C_numeric_interval": 53.35,
+        "D_short_answer_or_nearmiss": 59.17,
+        "E_false_premise_twin": 95
+      },
+      "splitCompositePct": {
+        "public_dev": 57.68,
+        "private_holdout": 57.54
+      },
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.2633333333333331,
+        "meanTop1UtilityRegret": 0.25520338962776673,
+        "meanEpsilonParetoRegret": 0.25476174497699094,
+        "meanNdcgAt5": 0.6960281592608232,
+        "meanPopularityLift": 0.20265933489187157,
+        "meanFair08Exposure": 0.864722222222222,
+        "clusterCiNdcg": {
+          "mean": 0.6960281592608232,
+          "lower95": 0.6626779137865023,
+          "upper95": 0.7315463700859726,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 6.67,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 28.35,
+        "coverage90Pct": 85.83,
+        "meanMlis90": 2.19
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 59.17,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0.016666666666666666,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 0.9083333333333333,
+        "brierScore": 0.10564583333333338,
+        "aurc": 0.009509132252638877,
+        "oracleAurc": 0.00471682330137017,
+        "eAurc": 0.0047923089512687065
+      }
+    },
     {
       "runId": "muse-ember-1-1-max",
       "baselineId": "muse-ember-1-1-max",

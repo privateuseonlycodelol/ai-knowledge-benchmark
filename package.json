@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "export:rilah": "vite-node scripts/export-rilah-benchmark.ts",
-    "build:seoul-v2": "node --experimental-strip-types scripts/build-seoul-v2-benchmark.ts"
+    "build:seoul-v2": "node --experimental-strip-types scripts/build-seoul-v2-benchmark.ts",
+    "grade:korea-hard-199": "vite-node scripts/grade-south-korea-hard-199.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

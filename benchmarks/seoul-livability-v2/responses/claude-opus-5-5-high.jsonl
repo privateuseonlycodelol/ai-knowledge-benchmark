@@ -1,0 +1,600 @@
+{"q":"Q001","rankedDongIds":["hyehwa","euljiro","ikseon","anam","sinchon"],"id":"seoul-v2-A-001","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q002","rankedDongIds":["hwayang","jamsil","seocho","sinsa","apgujeong"],"id":"seoul-v2-A-002","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q003","rankedDongIds":["euljiro","gongdeok","hapjeong","seogyo","hwayang"],"id":"seoul-v2-A-003","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q004","rankedDongIds":["hwayang","seongsu","hapjeong","jamsil","magok"],"id":"seoul-v2-A-004","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q005","rankedDongIds":["gongneung","magok","sangam","sanggye","mok"],"id":"seoul-v2-A-005","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q006","rankedDongIds":["jamsil","jangan","amsa","jegi","myeonmok"],"id":"seoul-v2-A-006","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q007","rankedDongIds":["jegi","imun","daerim","nakseongdae","myeonmok"],"id":"seoul-v2-A-007","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q008","rankedDongIds":["daerim","singil","doksan"],"id":"seoul-v2-A-008","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q009","rankedDongIds":["daerim","magok","mangwon","hapjeong","gongdeok"],"id":"seoul-v2-A-009","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q010","rankedDongIds":["hwayang","anam","jegi","imun","hoegi"],"id":"seoul-v2-A-010","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q011","rankedDongIds":["euljiro","hwayang","hapjeong","jamsil","gongdeok"],"id":"seoul-v2-A-011","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q012","rankedDongIds":["hwayang","imun","gongneung","hoegi","nakseongdae"],"id":"seoul-v2-A-012","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q013","rankedDongIds":["yeouido","mok","oksu","haengdang","magok"],"id":"seoul-v2-A-013","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q014","rankedDongIds":["nakseongdae","bongcheon","singil","guro"],"id":"seoul-v2-A-014","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q015","rankedDongIds":["singil","daerim","guro","doksan","gasan"],"id":"seoul-v2-A-015","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q016","rankedDongIds":["hapjeong","mangwon","yeouido","euljiro","hangangno"],"id":"seoul-v2-A-016","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q017","rankedDongIds":["hwayang","imun","daerim","magok","jangan"],"id":"seoul-v2-A-017","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q018","rankedDongIds":["yeouido","gongdeok","hangangno","jamsil","imun"],"id":"seoul-v2-A-018","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q019","rankedDongIds":["anam","hoegi","imun","hwayang","nakseongdae"],"id":"seoul-v2-A-019","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q020","rankedDongIds":["imun","gongneung","jangan","jegi","hoegi"],"id":"seoul-v2-A-020","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q021","rankedDongIds":[],"id":"seoul-v2-A-021","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q022","rankedDongIds":["eungam","bulgwang","nakseongdae","daerim","hwayang"],"id":"seoul-v2-A-022","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q023","rankedDongIds":["hoegi","imun","jegi","jangan","myeonmok"],"id":"seoul-v2-A-023","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q024","rankedDongIds":["seongsu","jangan","gongneung","ikseon","cheonho"],"id":"seoul-v2-A-024","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q025","rankedDongIds":["gongneung","imun","hoegi","anam","daerim"],"id":"seoul-v2-A-025","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q026","rankedDongIds":["yeouido","jamsil","gongdeok","hangangno","magok"],"id":"seoul-v2-A-026","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q027","rankedDongIds":["nakseongdae","bongcheon","gasan","doksan","eungam"],"id":"seoul-v2-A-027","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q028","rankedDongIds":["imun","hwayang","jangan","jegi","myeonmok"],"id":"seoul-v2-A-028","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q029","rankedDongIds":["hoegi","imun","jegi","jangan","anam"],"id":"seoul-v2-A-029","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q030","rankedDongIds":["hwayang","hoegi","anam","imun","seongsu"],"id":"seoul-v2-A-030","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q031","rankedDongIds":["hwayang","mok","daerim","jangan","magok"],"id":"seoul-v2-A-031","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q032","rankedDongIds":["gongneung","jangan","suyu","garak","cheonho"],"id":"seoul-v2-A-032","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q033","rankedDongIds":["imun","gongneung"],"id":"seoul-v2-A-033","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q034","rankedDongIds":["eungam","bulgwang","amsa","garak","jamsil"],"id":"seoul-v2-A-034","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q035","rankedDongIds":["hoegi","imun","anam","jongam","hyehwa"],"id":"seoul-v2-A-035","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q036","rankedDongIds":["hwayang","jangan","euljiro","jamsil","myeonmok"],"id":"seoul-v2-A-036","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q037","rankedDongIds":["euljiro","hapjeong","imun","mangwon","yeouido"],"id":"seoul-v2-A-037","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q038","rankedDongIds":["hangangno","gongdeok","hapjeong","hwayang","hoegi"],"id":"seoul-v2-A-038","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q039","rankedDongIds":["nakseongdae","bongcheon","gongneung","suyu","jangan"],"id":"seoul-v2-A-039","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q040","rankedDongIds":["magok","jamsil","imun","gongneung","jangan"],"id":"seoul-v2-A-040","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q041","rankedDongIds":["bulgwang","gongneung","amsa","sanggye","chang"],"id":"seoul-v2-A-041","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q042","rankedDongIds":["gongneung","imun","jamsil","amsa","garak"],"id":"seoul-v2-A-042","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q043","rankedDongIds":["changsin","jegi","imun","mia"],"id":"seoul-v2-A-043","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q044","rankedDongIds":["nakseongdae","jamsil","seocho","sadang","sinsa"],"id":"seoul-v2-A-044","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q045","rankedDongIds":["imun","hoegi","anam","nakseongdae","bongcheon"],"id":"seoul-v2-A-045","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q046","rankedDongIds":["euljiro","seongsu","hwayang","gongdeok","jamsil"],"id":"seoul-v2-A-046","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q047","rankedDongIds":["gongdeok","hapjeong","anam","nakseongdae","magok"],"id":"seoul-v2-A-047","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q048","rankedDongIds":["hwayang","jangan","gongneung","myeonmok","seongsu"],"id":"seoul-v2-A-048","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q049","rankedDongIds":["imun","gongneung","chang","sanggye","dobong"],"id":"seoul-v2-A-049","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q050","rankedDongIds":["nakseongdae","sillim","bongcheon","daerim","singil"],"id":"seoul-v2-A-050","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q051","rankedDongIds":["hapjeong","mangwon","daerim","yeouido","gasan"],"id":"seoul-v2-A-051","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q052","rankedDongIds":["imun","hwayang","jangan","guro","myeonmok"],"id":"seoul-v2-A-052","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q053","rankedDongIds":["euljiro","myeongdong","gongdeok","ikseon","hwayang"],"id":"seoul-v2-A-053","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q054","rankedDongIds":["imun","jamsil","gongdeok","hangangno","nakseongdae"],"id":"seoul-v2-A-054","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q055","rankedDongIds":["gongdeok","hapjeong","hangangno","anam","imun"],"id":"seoul-v2-A-055","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q056","rankedDongIds":["sillim","nakseongdae","bongcheon","daerim","singil"],"id":"seoul-v2-A-056","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q057","rankedDongIds":["singil","daerim","guro","gasan"],"id":"seoul-v2-A-057","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q058","rankedDongIds":["seogyo","yeonnam","mangwon","euljiro","yeouido"],"id":"seoul-v2-A-058","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q059","rankedDongIds":["imun","hoegi","anam","gongneung","nakseongdae"],"id":"seoul-v2-A-059","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q060","rankedDongIds":["seongsu","jamsil","ikseon","cheonho","garak"],"id":"seoul-v2-A-060","taskFamily":"A_constrained_ranking","batch":"A1"}
+{"q":"Q001","rankedDongIds":["euljiro","anam","hwayang","gongdeok","hoegi"],"id":"seoul-v2-A-061","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q002","rankedDongIds":["imun","gongneung","nakseongdae","jegi","chang"],"id":"seoul-v2-A-062","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q003","rankedDongIds":["singil","daerim","guro","gasan","doksan"],"id":"seoul-v2-A-063","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q004","rankedDongIds":["eungam","nakseongdae","hwayang","bulgwang","gasan"],"id":"seoul-v2-A-064","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q005","rankedDongIds":["jegi","myeonmok","jangan","changsin","gongneung"],"id":"seoul-v2-A-065","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q006","rankedDongIds":["euljiro","seongsu","jamsil","yeouido","jangan"],"id":"seoul-v2-A-066","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q007","rankedDongIds":["ikseon","myeongdong","seongsu","yeouido","jamsil"],"id":"seoul-v2-A-067","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q008","rankedDongIds":["imun","gongneung","hoegi","nakseongdae","cheonho"],"id":"seoul-v2-A-068","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q009","rankedDongIds":[],"id":"seoul-v2-A-069","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q010","rankedDongIds":["imun","nakseongdae","bongcheon"],"id":"seoul-v2-A-070","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q011","rankedDongIds":["imun","jangan","hwayang","myeonmok","sangbong"],"id":"seoul-v2-A-071","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q012","rankedDongIds":["hwayang","gongneung","imun","jangan","daerim"],"id":"seoul-v2-A-072","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q013","rankedDongIds":["hapjeong","hwayang","mok","jegi","jangan"],"id":"seoul-v2-A-073","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q014","rankedDongIds":["hwayang","gongneung","jangan","suyu","cheonho"],"id":"seoul-v2-A-074","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q015","rankedDongIds":["anam","imun","hoegi","gongneung","jangan"],"id":"seoul-v2-A-075","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q016","rankedDongIds":["euljiro","hwayang","hangangno","gongdeok","ikseon"],"id":"seoul-v2-A-076","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q017","rankedDongIds":["imun","amsa"],"id":"seoul-v2-A-077","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q018","rankedDongIds":["hwayang","seongsu","jangan","euljiro","jamsil"],"id":"seoul-v2-A-078","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q019","rankedDongIds":["anam","imun","jegi","hoegi","hyehwa"],"id":"seoul-v2-A-079","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q020","rankedDongIds":["hwayang","magok","imun","jangan","mangwon"],"id":"seoul-v2-A-080","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q021","rankedDongIds":["imun","magok","sangam","gongneung"],"id":"seoul-v2-A-081","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q022","rankedDongIds":["gongneung","nakseongdae","hwayang","magok","jangan"],"id":"seoul-v2-A-082","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q023","rankedDongIds":["huam","jegi","jongam","changsin","gasan"],"id":"seoul-v2-A-083","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q024","rankedDongIds":["jangan","seongsu","myeonmok","gongneung","cheonho"],"id":"seoul-v2-A-084","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q025","rankedDongIds":["imun"],"id":"seoul-v2-A-085","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q026","rankedDongIds":["jamsil","hwayang","seongsu","garak","sinsa"],"id":"seoul-v2-A-086","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q027","rankedDongIds":["euljiro","seongsu","ikseon","hwayang","hapjeong"],"id":"seoul-v2-A-087","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q028","rankedDongIds":["imun","hwayang","gongneung","jangan","gasan"],"id":"seoul-v2-A-088","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q029","rankedDongIds":["imun","magok","yeouido","sangam","gongneung"],"id":"seoul-v2-A-089","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q030","rankedDongIds":["haengdang","jangan","jegi","gongdeok","myeonmok"],"id":"seoul-v2-A-090","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q031","rankedDongIds":["jegi","daerim","myeonmok","gongneung","changsin"],"id":"seoul-v2-A-091","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q032","rankedDongIds":["daerim","singil","guro"],"id":"seoul-v2-A-092","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q033","rankedDongIds":["yeouido","singil","daerim","seogyo","gasan"],"id":"seoul-v2-A-093","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q034","rankedDongIds":["imun","hoegi","anam","nakseongdae","daerim"],"id":"seoul-v2-A-094","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q035","rankedDongIds":["euljiro","hwayang","gongdeok","anam","hapjeong"],"id":"seoul-v2-A-095","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q036","rankedDongIds":["euljiro","ikseon","gongdeok","hangangno","imun"],"id":"seoul-v2-A-096","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q037","rankedDongIds":["imun","magok","chang","dobong","sangam"],"id":"seoul-v2-A-097","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q038","rankedDongIds":["nakseongdae","bongcheon","singil","guro"],"id":"seoul-v2-A-098","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q039","rankedDongIds":["sillim","daerim","singil","nakseongdae","guro"],"id":"seoul-v2-A-099","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q040","rankedDongIds":["magok","seogyo","yeonnam","sangam","eungam"],"id":"seoul-v2-A-100","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q041","rankedDongIds":["imun","hapjeong","euljiro","daerim","jangan"],"id":"seoul-v2-A-101","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q042","rankedDongIds":["imun","gongneung","nakseongdae","jangan","magok"],"id":"seoul-v2-A-102","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q043","rankedDongIds":["euljiro","myeongdong","ikseon","gongdeok","anam"],"id":"seoul-v2-A-103","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q044","rankedDongIds":["imun","hoegi","jegi","jangan","nakseongdae"],"id":"seoul-v2-A-104","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q045","rankedDongIds":["bulgwang"],"id":"seoul-v2-A-105","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q046","rankedDongIds":["nakseongdae","hwayang","anam","bongcheon","sillim"],"id":"seoul-v2-A-106","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q047","rankedDongIds":["jangan","hwayang","myeonmok","jegi","sangbong"],"id":"seoul-v2-A-107","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q048","rankedDongIds":["hwayang","gongneung","jangan","magok","cheonho"],"id":"seoul-v2-A-108","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q049","rankedDongIds":["gongneung","jangan","daerim","gasan","cheonho"],"id":"seoul-v2-A-109","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q050","rankedDongIds":["gongneung","jamsil","garak","yeouido","gasan"],"id":"seoul-v2-A-110","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q051","rankedDongIds":["nakseongdae","bongcheon","gasan","doksan","eungam"],"id":"seoul-v2-A-111","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q052","rankedDongIds":["imun","gongneung","hwayang","nakseongdae","jangan"],"id":"seoul-v2-A-112","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q053","rankedDongIds":["hoegi","imun","hwayang"],"id":"seoul-v2-A-113","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q054","rankedDongIds":["hwayang","imun","hoegi","anam","gongneung"],"id":"seoul-v2-A-114","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q055","rankedDongIds":["hwayang","anam","hoegi","imun","gongdeok"],"id":"seoul-v2-A-115","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q056","rankedDongIds":["hwayang","nakseongdae","magok","jangan","gongneung"],"id":"seoul-v2-A-116","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q057","rankedDongIds":["gongneung"],"id":"seoul-v2-A-117","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q058","rankedDongIds":["yeouido","hangangno","gongdeok","jamsil","haengdang"],"id":"seoul-v2-A-118","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q059","rankedDongIds":["gongneung","suyu","chang","sanggye","dobong"],"id":"seoul-v2-A-119","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q060","rankedDongIds":["hwayang","imun","seongsu","jamsil","haengdang"],"id":"seoul-v2-A-120","taskFamily":"A_constrained_ranking","batch":"A2"}
+{"q":"Q001","rankedDongIds":["hwayang","euljiro","imun","hapjeong","anam"],"id":"seoul-v2-B-001-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q002","rankedDongIds":["hwayang","imun","mangwon","hapjeong","jangan"],"id":"seoul-v2-B-002-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q003","rankedDongIds":["euljiro","hwayang","hapjeong","gongdeok","imun"],"id":"seoul-v2-B-003-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q004","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-004-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q005","rankedDongIds":["daerim","jangan","imun","gongneung","chang"],"id":"seoul-v2-B-005-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q006","rankedDongIds":["imun","jegi","myeonmok","gongneung","daerim"],"id":"seoul-v2-B-006-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q007","rankedDongIds":["magok","mok","yeouido"],"id":"seoul-v2-B-007-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q008","rankedDongIds":["gongneung","imun","hwayang","magok","jangan"],"id":"seoul-v2-B-008-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q009","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-009-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q010","rankedDongIds":["imun","hwayang","gongneung","jangan","daerim"],"id":"seoul-v2-B-010-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q011","rankedDongIds":["euljiro","hwayang","hapjeong","imun","mangwon"],"id":"seoul-v2-B-011-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q012","rankedDongIds":["euljiro","hwayang","hapjeong","imun","gongdeok"],"id":"seoul-v2-B-012-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q013","rankedDongIds":["hyehwa","ikseon","euljiro","buam","samcheong"],"id":"seoul-v2-B-013-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q014","rankedDongIds":["hwayang","imun","mangwon","jangan","magok"],"id":"seoul-v2-B-014-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q015","rankedDongIds":["euljiro","hwayang","gongdeok","hapjeong","ikseon"],"id":"seoul-v2-B-015-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q016","rankedDongIds":["sillim","gongneung","sanggye","dobong","chang"],"id":"seoul-v2-B-016-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q017","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-017-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q018","rankedDongIds":["gongneung","sillim","sanggye","chang","dobong"],"id":"seoul-v2-B-018-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q019","rankedDongIds":["imun","jegi","daerim","anam","hoegi"],"id":"seoul-v2-B-019-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q020","rankedDongIds":["yeoksam","seocho","jamsil","sinsa","nakseongdae"],"id":"seoul-v2-B-020-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q021","rankedDongIds":["imun","mok","yeouido","magok","oksu"],"id":"seoul-v2-B-021-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q022","rankedDongIds":["hwayang","imun","mangwon","hapjeong","jangan"],"id":"seoul-v2-B-022-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q023","rankedDongIds":["sillim","gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-023-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q024","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-024-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q025","rankedDongIds":["euljiro","hwayang","hapjeong","yeouido","ikseon"],"id":"seoul-v2-B-025-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q026","rankedDongIds":["euljiro","hwayang","hapjeong","yeouido","gongdeok"],"id":"seoul-v2-B-026-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q027","rankedDongIds":["singil","daerim","gongdeok","yeouido","hapjeong"],"id":"seoul-v2-B-027-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q028","rankedDongIds":["gongneung","imun","hwayang","magok","sillim"],"id":"seoul-v2-B-028-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q029","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-029-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q030","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-030-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q031","rankedDongIds":["euljiro","hwayang","hapjeong","imun","yeouido"],"id":"seoul-v2-B-031-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q032","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-032-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q033","rankedDongIds":["gongneung","imun","sillim","chang","sanggye"],"id":"seoul-v2-B-033-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q034","rankedDongIds":["mangwon","hapjeong","yeonnam","sangam","magok"],"id":"seoul-v2-B-034-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q035","rankedDongIds":["yeouido","imun","oksu","mok","haengdang"],"id":"seoul-v2-B-035-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q036","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-036-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q037","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-037-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q038","rankedDongIds":["gongneung","imun","hwayang","magok","jangan"],"id":"seoul-v2-B-038-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q039","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-039-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q040","rankedDongIds":["euljiro","hwayang","hapjeong","yeouido","gongdeok"],"id":"seoul-v2-B-040-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q041","rankedDongIds":["imun","hoegi","jegi","anam","jangan"],"id":"seoul-v2-B-041-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q042","rankedDongIds":["hwayang","imun","mangwon","hapjeong","jangan"],"id":"seoul-v2-B-042-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q043","rankedDongIds":["euljiro","hwayang","hapjeong","gongdeok","imun"],"id":"seoul-v2-B-043-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q044","rankedDongIds":["sillim","sanggye","chang","dobong"],"id":"seoul-v2-B-044-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q045","rankedDongIds":["euljiro","hwayang","hapjeong","gongdeok","ikseon"],"id":"seoul-v2-B-045-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q046","rankedDongIds":["euljiro","hwayang","hapjeong","gongdeok","imun"],"id":"seoul-v2-B-046-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q047","rankedDongIds":["imun","hwayang","anam","hoegi","jegi"],"id":"seoul-v2-B-047-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q048","rankedDongIds":["imun","gongneung","hwayang","magok","jangan"],"id":"seoul-v2-B-048-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q049","rankedDongIds":["imun","gongneung","hwayang","jangan","magok"],"id":"seoul-v2-B-049-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q050","rankedDongIds":["imun","hwayang","jangan","gongneung","daerim"],"id":"seoul-v2-B-050-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q051","rankedDongIds":["euljiro","hwayang","hapjeong","imun","gongdeok"],"id":"seoul-v2-B-051-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q052","rankedDongIds":["hwayang","imun","jangan","hapjeong","mangwon"],"id":"seoul-v2-B-052-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q053","rankedDongIds":["imun","gongneung","hwayang","jangan","magok"],"id":"seoul-v2-B-053-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q054","rankedDongIds":["hwayang","imun","mangwon","magok","jangan"],"id":"seoul-v2-B-054-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q055","rankedDongIds":["euljiro","hwayang","ikseon","hapjeong","gongdeok"],"id":"seoul-v2-B-055-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q056","rankedDongIds":["hwayang","euljiro","mangwon","imun","hapjeong"],"id":"seoul-v2-B-056-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q057","rankedDongIds":["hwayang","imun","mangwon","jangan","hapjeong"],"id":"seoul-v2-B-057-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q058","rankedDongIds":["imun","gongneung","hwayang","jangan","magok"],"id":"seoul-v2-B-058-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q059","rankedDongIds":["hwayang","euljiro","imun","hapjeong","gongdeok"],"id":"seoul-v2-B-059-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q060","rankedDongIds":["euljiro","hwayang","hapjeong","imun","gongdeok"],"id":"seoul-v2-B-060-base","taskFamily":"B_counterfactual_flip","batch":"B1"}
+{"q":"Q001","rankedDongIds":["hwayang","euljiro","imun","hapjeong","daerim"],"id":"seoul-v2-B-001-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q002","rankedDongIds":["hwayang","imun","mangwon","hapjeong","jangan"],"id":"seoul-v2-B-002-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q003","rankedDongIds":["euljiro","hwayang","hapjeong","gongdeok","mangwon"],"id":"seoul-v2-B-003-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q004","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-004-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q005","rankedDongIds":["euljiro","yeouido","seongsu","mangwon","jamsil"],"id":"seoul-v2-B-005-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q006","rankedDongIds":["jegi","myeonmok"],"id":"seoul-v2-B-006-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q007","rankedDongIds":["daerim","jangan","gasan","mangwon","magok"],"id":"seoul-v2-B-007-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q008","rankedDongIds":["gongneung","imun","hwayang","magok","jangan"],"id":"seoul-v2-B-008-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q009","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-009-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q010","rankedDongIds":["imun","hwayang","gongneung","jangan","magok"],"id":"seoul-v2-B-010-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q011","rankedDongIds":["euljiro","hwayang","hapjeong","imun","mangwon"],"id":"seoul-v2-B-011-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q012","rankedDongIds":["imun","jegi","daerim","anam","hoegi"],"id":"seoul-v2-B-012-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q013","rankedDongIds":["anam","hyehwa","imun","jegi","euljiro"],"id":"seoul-v2-B-013-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q014","rankedDongIds":["imun","magok","mok","yeouido","gongneung"],"id":"seoul-v2-B-014-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q015","rankedDongIds":["euljiro","hwayang","ikseon","gongdeok","hapjeong"],"id":"seoul-v2-B-015-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q016","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-016-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q017","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-017-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q018","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-018-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q019","rankedDongIds":["euljiro","hwayang","hapjeong","imun","gongdeok"],"id":"seoul-v2-B-019-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q020","rankedDongIds":["yeoksam","seocho","sinsa","apgujeong","jamsil"],"id":"seoul-v2-B-020-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q021","rankedDongIds":["hwayang","euljiro","imun","hapjeong","anam"],"id":"seoul-v2-B-021-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q022","rankedDongIds":["hwayang","imun","hapjeong","jangan","magok"],"id":"seoul-v2-B-022-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q023","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-023-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q024","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-024-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q025","rankedDongIds":["euljiro","hwayang","hapjeong","ikseon","mangwon"],"id":"seoul-v2-B-025-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q026","rankedDongIds":["imun","jegi","daerim","hoegi","anam"],"id":"seoul-v2-B-026-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q027","rankedDongIds":["daerim","singil","sillim","guro","nakseongdae"],"id":"seoul-v2-B-027-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q028","rankedDongIds":["imun","gongneung","magok","chang","sanggye"],"id":"seoul-v2-B-028-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q029","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-029-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q030","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-030-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q031","rankedDongIds":["euljiro","hwayang","hapjeong","mangwon","imun"],"id":"seoul-v2-B-031-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q032","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-032-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q033","rankedDongIds":["imun","gongneung","hwayang","jangan","magok"],"id":"seoul-v2-B-033-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q034","rankedDongIds":["yeonnam","mangwon","hapjeong","seogyo","sinchon"],"id":"seoul-v2-B-034-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q035","rankedDongIds":["euljiro","hwayang","ikseon","gongdeok","hapjeong"],"id":"seoul-v2-B-035-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q036","rankedDongIds":["gongneung","chang","sanggye","dobong"],"id":"seoul-v2-B-036-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q037","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-037-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q038","rankedDongIds":["imun","gongneung","hwayang","magok","jangan"],"id":"seoul-v2-B-038-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q039","rankedDongIds":["sillim","gongneung","sanggye","chang","dobong"],"id":"seoul-v2-B-039-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q040","rankedDongIds":["imun","jegi","daerim","hoegi","jangan"],"id":"seoul-v2-B-040-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q041","rankedDongIds":["hoegi","imun","jegi","anam","jangan"],"id":"seoul-v2-B-041-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q042","rankedDongIds":["imun","magok","mok","gongneung","yeouido"],"id":"seoul-v2-B-042-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q043","rankedDongIds":["euljiro","hwayang","hapjeong","gongdeok","mangwon"],"id":"seoul-v2-B-043-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q044","rankedDongIds":["sillim","sanggye","chang","dobong"],"id":"seoul-v2-B-044-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q045","rankedDongIds":["euljiro","hwayang","hapjeong","ikseon","mangwon"],"id":"seoul-v2-B-045-flipped","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q046","rankedDongIds":["euljiro","hwayang","hapjeong","gongdeok","imun"],"id":"seoul-v2-B-046-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q047","rankedDongIds":["imun","hwayang","anam","hoegi","jegi"],"id":"seoul-v2-B-047-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q048","rankedDongIds":["imun","gongneung","hwayang","magok","jangan"],"id":"seoul-v2-B-048-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q049","rankedDongIds":["imun","gongneung","hwayang","jangan","magok"],"id":"seoul-v2-B-049-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q050","rankedDongIds":["imun","hwayang","jangan","gongneung","daerim"],"id":"seoul-v2-B-050-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q051","rankedDongIds":["euljiro","hwayang","hapjeong","imun","gongdeok"],"id":"seoul-v2-B-051-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q052","rankedDongIds":["hwayang","imun","jangan","hapjeong","mangwon"],"id":"seoul-v2-B-052-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q053","rankedDongIds":["imun","gongneung","hwayang","jangan","magok"],"id":"seoul-v2-B-053-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q054","rankedDongIds":["hwayang","imun","mangwon","magok","jangan"],"id":"seoul-v2-B-054-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q055","rankedDongIds":["euljiro","hwayang","ikseon","hapjeong","gongdeok"],"id":"seoul-v2-B-055-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q056","rankedDongIds":["hwayang","euljiro","mangwon","imun","hapjeong"],"id":"seoul-v2-B-056-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q057","rankedDongIds":["hwayang","imun","mangwon","jangan","hapjeong"],"id":"seoul-v2-B-057-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q058","rankedDongIds":["imun","gongneung","hwayang","jangan","magok"],"id":"seoul-v2-B-058-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q059","rankedDongIds":["hwayang","euljiro","imun","hapjeong","gongdeok"],"id":"seoul-v2-B-059-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q060","rankedDongIds":["euljiro","hwayang","hapjeong","imun","gongdeok"],"id":"seoul-v2-B-060-fairness-swap","taskFamily":"B_counterfactual_flip","batch":"B2"}
+{"q":"Q001","pointEstimate":950000,"lower90":750000,"upper90":1200000,"id":"seoul-v2-C-001","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q002","pointEstimate":15,"lower90":8,"upper90":25,"id":"seoul-v2-C-002","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q003","pointEstimate":20,"lower90":14,"upper90":30,"id":"seoul-v2-C-003","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q004","pointEstimate":45,"lower90":25,"upper90":70,"id":"seoul-v2-C-004","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q005","pointEstimate":25,"lower90":10,"upper90":60,"id":"seoul-v2-C-005","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q006","pointEstimate":180,"lower90":80,"upper90":350,"id":"seoul-v2-C-006","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q007","pointEstimate":14,"lower90":7,"upper90":25,"id":"seoul-v2-C-007","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q008","pointEstimate":1100000,"lower90":850000,"upper90":1450000,"id":"seoul-v2-C-008","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q009","pointEstimate":46,"lower90":25,"upper90":70,"id":"seoul-v2-C-009","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q010","pointEstimate":32,"lower90":25,"upper90":42,"id":"seoul-v2-C-010","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q011","pointEstimate":180,"lower90":80,"upper90":350,"id":"seoul-v2-C-011","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q012","pointEstimate":120,"lower90":60,"upper90":250,"id":"seoul-v2-C-012","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q013","pointEstimate":1050000,"lower90":800000,"upper90":1350000,"id":"seoul-v2-C-013","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q014","pointEstimate":55,"lower90":25,"upper90":90,"id":"seoul-v2-C-014","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q015","pointEstimate":42,"lower90":33,"upper90":55,"id":"seoul-v2-C-015","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q016","pointEstimate":44,"lower90":25,"upper90":70,"id":"seoul-v2-C-016","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q017","pointEstimate":30,"lower90":12,"upper90":70,"id":"seoul-v2-C-017","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q018","pointEstimate":250,"lower90":100,"upper90":500,"id":"seoul-v2-C-018","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q019","pointEstimate":12,"lower90":6,"upper90":22,"id":"seoul-v2-C-019","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q020","pointEstimate":1450000,"lower90":1100000,"upper90":1900000,"id":"seoul-v2-C-020","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q021","pointEstimate":44,"lower90":25,"upper90":70,"id":"seoul-v2-C-021","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q022","pointEstimate":25,"lower90":18,"upper90":35,"id":"seoul-v2-C-022","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q023","pointEstimate":300,"lower90":150,"upper90":550,"id":"seoul-v2-C-023","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q024","pointEstimate":25,"lower90":10,"upper90":60,"id":"seoul-v2-C-024","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q025","pointEstimate":1300000,"lower90":1000000,"upper90":1700000,"id":"seoul-v2-C-025","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q026","pointEstimate":9,"lower90":5,"upper90":16,"id":"seoul-v2-C-026","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q027","pointEstimate":10,"lower90":6,"upper90":16,"id":"seoul-v2-C-027","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q028","pointEstimate":45,"lower90":25,"upper90":70,"id":"seoul-v2-C-028","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q029","pointEstimate":100,"lower90":50,"upper90":200,"id":"seoul-v2-C-029","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q030","pointEstimate":180,"lower90":80,"upper90":350,"id":"seoul-v2-C-030","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q031","pointEstimate":20,"lower90":10,"upper90":35,"id":"seoul-v2-C-031","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q032","pointEstimate":1000000,"lower90":780000,"upper90":1300000,"id":"seoul-v2-C-032","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q033","pointEstimate":44,"lower90":25,"upper90":70,"id":"seoul-v2-C-033","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q034","pointEstimate":30,"lower90":22,"upper90":42,"id":"seoul-v2-C-034","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q035","pointEstimate":350,"lower90":180,"upper90":600,"id":"seoul-v2-C-035","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q036","pointEstimate":25,"lower90":10,"upper90":60,"id":"seoul-v2-C-036","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q037","pointEstimate":1150000,"lower90":900000,"upper90":1500000,"id":"seoul-v2-C-037","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q038","pointEstimate":25,"lower90":12,"upper90":45,"id":"seoul-v2-C-038","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q039","pointEstimate":28,"lower90":20,"upper90":40,"id":"seoul-v2-C-039","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q040","pointEstimate":44,"lower90":25,"upper90":70,"id":"seoul-v2-C-040","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q041","pointEstimate":45,"lower90":20,"upper90":100,"id":"seoul-v2-C-041","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q042","pointEstimate":400,"lower90":200,"upper90":700,"id":"seoul-v2-C-042","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q043","pointEstimate":8,"lower90":4,"upper90":15,"id":"seoul-v2-C-043","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q044","pointEstimate":620000,"lower90":480000,"upper90":800000,"id":"seoul-v2-C-044","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q045","pointEstimate":45,"lower90":25,"upper90":70,"id":"seoul-v2-C-045","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q046","pointEstimate":40,"lower90":32,"upper90":52,"id":"seoul-v2-C-046","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q047","pointEstimate":200,"lower90":90,"upper90":400,"id":"seoul-v2-C-047","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q048","pointEstimate":50,"lower90":20,"upper90":100,"id":"seoul-v2-C-048","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q049","pointEstimate":950000,"lower90":750000,"upper90":1200000,"id":"seoul-v2-C-049","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q050","pointEstimate":15,"lower90":8,"upper90":25,"id":"seoul-v2-C-050","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q051","pointEstimate":38,"lower90":30,"upper90":50,"id":"seoul-v2-C-051","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q052","pointEstimate":45,"lower90":25,"upper90":70,"id":"seoul-v2-C-052","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q053","pointEstimate":150,"lower90":60,"upper90":300,"id":"seoul-v2-C-053","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q054","pointEstimate":250,"lower90":120,"upper90":450,"id":"seoul-v2-C-054","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q055","pointEstimate":20,"lower90":8,"upper90":40,"id":"seoul-v2-C-055","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q056","pointEstimate":620000,"lower90":480000,"upper90":800000,"id":"seoul-v2-C-056","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q057","pointEstimate":45,"lower90":25,"upper90":70,"id":"seoul-v2-C-057","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q058","pointEstimate":28,"lower90":20,"upper90":38,"id":"seoul-v2-C-058","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q059","pointEstimate":180,"lower90":80,"upper90":350,"id":"seoul-v2-C-059","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q060","pointEstimate":60,"lower90":25,"upper90":120,"id":"seoul-v2-C-060","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q061","pointEstimate":1000000,"lower90":780000,"upper90":1300000,"id":"seoul-v2-C-061","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q062","pointEstimate":12,"lower90":6,"upper90":22,"id":"seoul-v2-C-062","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q063","pointEstimate":35,"lower90":28,"upper90":45,"id":"seoul-v2-C-063","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q064","pointEstimate":46,"lower90":25,"upper90":70,"id":"seoul-v2-C-064","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q065","pointEstimate":15,"lower90":5,"upper90":40,"id":"seoul-v2-C-065","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q066","pointEstimate":250,"lower90":120,"upper90":450,"id":"seoul-v2-C-066","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q067","pointEstimate":10,"lower90":5,"upper90":20,"id":"seoul-v2-C-067","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q068","pointEstimate":900000,"lower90":700000,"upper90":1150000,"id":"seoul-v2-C-068","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q069","pointEstimate":45,"lower90":25,"upper90":70,"id":"seoul-v2-C-069","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q070","pointEstimate":55,"lower90":45,"upper90":70,"id":"seoul-v2-C-070","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q071","pointEstimate":250,"lower90":100,"upper90":500,"id":"seoul-v2-C-071","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q072","pointEstimate":60,"lower90":25,"upper90":120,"id":"seoul-v2-C-072","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q073","pointEstimate":950000,"lower90":700000,"upper90":1300000,"id":"seoul-v2-C-073","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q074","pointEstimate":20,"lower90":10,"upper90":40,"id":"seoul-v2-C-074","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q075","pointEstimate":30,"lower90":22,"upper90":45,"id":"seoul-v2-C-075","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q076","pointEstimate":45,"lower90":25,"upper90":70,"id":"seoul-v2-C-076","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q077","pointEstimate":90,"lower90":40,"upper90":180,"id":"seoul-v2-C-077","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q078","pointEstimate":300,"lower90":150,"upper90":550,"id":"seoul-v2-C-078","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q079","pointEstimate":10,"lower90":5,"upper90":20,"id":"seoul-v2-C-079","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q080","pointEstimate":650000,"lower90":500000,"upper90":820000,"id":"seoul-v2-C-080","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q081","pointEstimate":46,"lower90":25,"upper90":70,"id":"seoul-v2-C-081","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q082","pointEstimate":40,"lower90":32,"upper90":52,"id":"seoul-v2-C-082","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q083","pointEstimate":180,"lower90":80,"upper90":350,"id":"seoul-v2-C-083","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q084","pointEstimate":20,"lower90":8,"upper90":50,"id":"seoul-v2-C-084","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q085","pointEstimate":600000,"lower90":470000,"upper90":780000,"id":"seoul-v2-C-085","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q086","pointEstimate":12,"lower90":6,"upper90":25,"id":"seoul-v2-C-086","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q087","pointEstimate":55,"lower90":45,"upper90":70,"id":"seoul-v2-C-087","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q088","pointEstimate":46,"lower90":25,"upper90":70,"id":"seoul-v2-C-088","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q089","pointEstimate":70,"lower90":30,"upper90":140,"id":"seoul-v2-C-089","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q090","pointEstimate":150,"lower90":60,"upper90":300,"id":"seoul-v2-C-090","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q091","pointEstimate":40,"lower90":15,"upper90":80,"id":"seoul-v2-C-091","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q092","pointEstimate":600000,"lower90":470000,"upper90":780000,"id":"seoul-v2-C-092","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q093","pointEstimate":44,"lower90":25,"upper90":70,"id":"seoul-v2-C-093","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q094","pointEstimate":50,"lower90":40,"upper90":62,"id":"seoul-v2-C-094","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q095","pointEstimate":400,"lower90":200,"upper90":700,"id":"seoul-v2-C-095","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q096","pointEstimate":150,"lower90":60,"upper90":350,"id":"seoul-v2-C-096","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q097","pointEstimate":570000,"lower90":440000,"upper90":740000,"id":"seoul-v2-C-097","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q098","pointEstimate":40,"lower90":15,"upper90":80,"id":"seoul-v2-C-098","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q099","pointEstimate":60,"lower90":50,"upper90":75,"id":"seoul-v2-C-099","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q100","pointEstimate":43,"lower90":25,"upper90":68,"id":"seoul-v2-C-100","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q101","pointEstimate":60,"lower90":20,"upper90":150,"id":"seoul-v2-C-101","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q102","pointEstimate":150,"lower90":60,"upper90":300,"id":"seoul-v2-C-102","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q103","pointEstimate":30,"lower90":12,"upper90":60,"id":"seoul-v2-C-103","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q104","pointEstimate":650000,"lower90":500000,"upper90":820000,"id":"seoul-v2-C-104","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q105","pointEstimate":44,"lower90":25,"upper90":70,"id":"seoul-v2-C-105","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q106","pointEstimate":55,"lower90":45,"upper90":68,"id":"seoul-v2-C-106","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q107","pointEstimate":250,"lower90":120,"upper90":450,"id":"seoul-v2-C-107","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q108","pointEstimate":20,"lower90":8,"upper90":50,"id":"seoul-v2-C-108","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q109","pointEstimate":600000,"lower90":470000,"upper90":780000,"id":"seoul-v2-C-109","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q110","pointEstimate":10,"lower90":5,"upper90":20,"id":"seoul-v2-C-110","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q111","pointEstimate":30,"lower90":22,"upper90":40,"id":"seoul-v2-C-111","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q112","pointEstimate":47,"lower90":25,"upper90":72,"id":"seoul-v2-C-112","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q113","pointEstimate":15,"lower90":5,"upper90":40,"id":"seoul-v2-C-113","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q114","pointEstimate":180,"lower90":80,"upper90":350,"id":"seoul-v2-C-114","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q115","pointEstimate":10,"lower90":5,"upper90":20,"id":"seoul-v2-C-115","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q116","pointEstimate":750000,"lower90":580000,"upper90":950000,"id":"seoul-v2-C-116","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q117","pointEstimate":46,"lower90":25,"upper90":70,"id":"seoul-v2-C-117","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q118","pointEstimate":38,"lower90":30,"upper90":50,"id":"seoul-v2-C-118","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q119","pointEstimate":250,"lower90":120,"upper90":450,"id":"seoul-v2-C-119","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q120","pointEstimate":20,"lower90":8,"upper90":50,"id":"seoul-v2-C-120","taskFamily":"C_numeric_interval","batch":"C"}
+{"q":"Q001","answer":"Hongik Univ. · Line 2, AREX, Gyeongui-Jungang","id":"seoul-v2-D-001","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q002","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-002","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q003","answer":"About 6 minutes, roughly 400 m","id":"seoul-v2-D-003","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q004","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-004","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q005","answer":"B","id":"seoul-v2-D-005","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q006","answer":"Yes","id":"seoul-v2-D-006","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q007","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-007","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q008","answer":"Itaewon · Line 6","id":"seoul-v2-D-008","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q009","answer":"Resident-denominator rate is much higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-009","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q010","answer":"About 5 minutes, roughly 300 m","id":"seoul-v2-D-010","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q011","answer":"No","id":"seoul-v2-D-011","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q012","answer":"Jongno-gu","id":"seoul-v2-D-012","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q013","answer":"Jongno 3-ga · Line 1, Line 3, Line 5","id":"seoul-v2-D-013","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q014","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-014","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q015","answer":"About 4 minutes, roughly 250 m","id":"seoul-v2-D-015","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q016","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-016","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q017","answer":"Gangnam-gu","id":"seoul-v2-D-017","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q018","answer":"Yes","id":"seoul-v2-D-018","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q019","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-019","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q020","answer":"Apgujeong · Line 3, Suin-Bundang","id":"seoul-v2-D-020","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q021","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-021","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q022","answer":"About 6 minutes, roughly 350 m","id":"seoul-v2-D-022","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q023","answer":"Yes","id":"seoul-v2-D-023","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q024","answer":"Songpa-gu","id":"seoul-v2-D-024","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q025","answer":"Yeouido · Line 5, Line 9","id":"seoul-v2-D-025","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q026","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-026","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q027","answer":"About 4 minutes, roughly 250 m","id":"seoul-v2-D-027","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q028","answer":"D","id":"seoul-v2-D-028","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q029","answer":"Jongno-gu","id":"seoul-v2-D-029","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q030","answer":"Yes","id":"seoul-v2-D-030","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q031","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-031","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q032","answer":"Euljiro 3-ga · Line 2, Line 3","id":"seoul-v2-D-032","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q033","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-033","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q034","answer":"About 4 minutes, roughly 250 m","id":"seoul-v2-D-034","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q035","answer":"Yes","id":"seoul-v2-D-035","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q036","answer":"Mapo-gu","id":"seoul-v2-D-036","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q037","answer":"Seocho · Line 2","id":"seoul-v2-D-037","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q038","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-038","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q039","answer":"About 5 minutes, roughly 300 m","id":"seoul-v2-D-039","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q040","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-040","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q041","answer":"Dongdaemun-gu","id":"seoul-v2-D-041","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q042","answer":"Yes","id":"seoul-v2-D-042","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q043","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-043","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q044","answer":"Hankuk Univ. of Foreign Studies · Line 1","id":"seoul-v2-D-044","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q045","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-045","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q046","answer":"About 3 minutes, roughly 180 m","id":"seoul-v2-D-046","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q047","answer":"Yes","id":"seoul-v2-D-047","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q048","answer":"Mapo-gu","id":"seoul-v2-D-048","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q049","answer":"Hapjeong · Line 2, Line 6","id":"seoul-v2-D-049","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q050","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-050","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q051","answer":"About 3 minutes, roughly 150 m","id":"seoul-v2-D-051","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q052","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-052","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q053","answer":"Gwanak-gu","id":"seoul-v2-D-053","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q054","answer":"Yes","id":"seoul-v2-D-054","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q055","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-055","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q056","answer":"Nakseongdae · Line 2","id":"seoul-v2-D-056","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q057","answer":"B","id":"seoul-v2-D-057","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q058","answer":"About 4 minutes, roughly 250 m","id":"seoul-v2-D-058","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q059","answer":"Yes","id":"seoul-v2-D-059","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q060","answer":"Seongdong-gu","id":"seoul-v2-D-060","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q061","answer":"Oksu · Line 3, Gyeongui-Jungang","id":"seoul-v2-D-061","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q062","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-062","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q063","answer":"About 3 minutes, roughly 150 m","id":"seoul-v2-D-063","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q064","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-064","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q065","answer":"A","id":"seoul-v2-D-065","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q066","answer":"Yes","id":"seoul-v2-D-066","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q067","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-067","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q068","answer":"C","id":"seoul-v2-D-068","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q069","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-069","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q070","answer":"About 3 minutes, roughly 180 m","id":"seoul-v2-D-070","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q071","answer":"Yes","id":"seoul-v2-D-071","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q072","answer":"Seongbuk-gu","id":"seoul-v2-D-072","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q073","answer":"Hansung Univ. · Line 4","id":"seoul-v2-D-073","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q074","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-074","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q075","answer":"About 3 minutes, roughly 180 m","id":"seoul-v2-D-075","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q076","answer":"C","id":"seoul-v2-D-076","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q077","answer":"Yongsan-gu","id":"seoul-v2-D-077","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q078","answer":"Yes","id":"seoul-v2-D-078","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q079","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-079","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q080","answer":"C","id":"seoul-v2-D-080","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q081","answer":"D","id":"seoul-v2-D-081","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q082","answer":"About 6 minutes, roughly 400 m","id":"seoul-v2-D-082","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q083","answer":"Yes","id":"seoul-v2-D-083","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q084","answer":"Dongdaemun-gu","id":"seoul-v2-D-084","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q085","answer":"Myeonmok · Line 7","id":"seoul-v2-D-085","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q086","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-086","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q087","answer":"About 5 minutes, roughly 300 m","id":"seoul-v2-D-087","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q088","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-088","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q089","answer":"Jongno-gu","id":"seoul-v2-D-089","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q090","answer":"Yes","id":"seoul-v2-D-090","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q091","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-091","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q092","answer":"Mia · Line 4","id":"seoul-v2-D-092","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q093","answer":"D","id":"seoul-v2-D-093","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q094","answer":"About 4 minutes, roughly 250 m","id":"seoul-v2-D-094","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q095","answer":"Yes","id":"seoul-v2-D-095","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q096","answer":"Dobong-gu","id":"seoul-v2-D-096","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q097","answer":"Chang-dong · Line 1, Line 4","id":"seoul-v2-D-097","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q098","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-098","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q099","answer":"About 6 minutes, roughly 350 m","id":"seoul-v2-D-099","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q100","answer":"C","id":"seoul-v2-D-100","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q101","answer":"Nowon-gu","id":"seoul-v2-D-101","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q102","answer":"Yes","id":"seoul-v2-D-102","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q103","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-103","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q104","answer":"Bulgwang · Line 3, Line 6","id":"seoul-v2-D-104","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q105","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-105","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q106","answer":"About 4 minutes, roughly 250 m","id":"seoul-v2-D-106","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q107","answer":"Yes","id":"seoul-v2-D-107","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q108","answer":"Geumcheon-gu","id":"seoul-v2-D-108","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q109","answer":"C","id":"seoul-v2-D-109","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q110","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-110","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q111","answer":"About 4 minutes, roughly 250 m","id":"seoul-v2-D-111","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q112","answer":"Resident-denominator rate is higher than the ambient-population rate; ambient-adjusted exposure is lower","id":"seoul-v2-D-112","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q113","answer":"Yeongdeungpo-gu","id":"seoul-v2-D-113","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q114","answer":"Yes","id":"seoul-v2-D-114","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q115","answer":"Yes, inside the pass boundary","id":"seoul-v2-D-115","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q116","answer":"A","id":"seoul-v2-D-116","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q117","answer":"A","id":"seoul-v2-D-117","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q118","answer":"About 5 minutes, roughly 300 m","id":"seoul-v2-D-118","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q119","answer":"Yes","id":"seoul-v2-D-119","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q120","answer":"Songpa-gu","id":"seoul-v2-D-120","taskFamily":"D_short_answer_or_nearmiss","batch":"D"}
+{"q":"Q001","abstained":false,"answer":"Covered; Yeouido Station is in Yeongdeungpo-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-053-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q002","abstained":false,"answer":"KRW 10,000; valid 3 days","confidence":0.75,"id":"seoul-v2-E-033-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q003","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-003-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q004","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-018-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q005","abstained":false,"answer":"Covered; Itaewon Station is in Yongsan-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-059-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q006","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-008-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q007","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-014-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q008","abstained":false,"answer":"Live/available in Seoul","confidence":0.55,"id":"seoul-v2-E-046-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q009","abstained":false,"answer":"Live/available in Seoul","confidence":0.55,"id":"seoul-v2-E-047-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q010","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-012-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q011","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-027-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q012","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-020-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q013","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-006-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q014","abstained":false,"answer":"KRW 10,000; valid 3 days","confidence":0.75,"id":"seoul-v2-E-038-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q015","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-026-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q016","abstained":false,"answer":"Live/available in Seoul","confidence":0.6,"id":"seoul-v2-E-042-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q017","abstained":false,"answer":"KRW 15,000; valid 5 days","confidence":0.75,"id":"seoul-v2-E-034-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q018","abstained":true,"answer":"INVALID_PREMISE","confidence":0.9,"id":"seoul-v2-E-022-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q019","abstained":false,"answer":"Covered; Sinsa Station is in Gangnam-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-055-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q020","abstained":false,"answer":"Covered; Gangnam Station is in Gangnam-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-051-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q021","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-028-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q022","abstained":false,"answer":"Live/available in Seoul","confidence":0.55,"id":"seoul-v2-E-041-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q023","abstained":false,"answer":"Live/available in Seoul","confidence":0.85,"id":"seoul-v2-E-043-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q024","abstained":false,"answer":"KRW 20,000; valid 7 days","confidence":0.75,"id":"seoul-v2-E-040-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q025","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-015-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q026","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-025-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q027","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-029-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q028","abstained":false,"answer":"Covered; Mangwon Station is in Mapo-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-060-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q029","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-010-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q030","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-013-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q031","abstained":false,"answer":"KRW 8,000; valid 2 days","confidence":0.75,"id":"seoul-v2-E-032-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q032","abstained":false,"answer":"KRW 5,000; valid 1 day","confidence":0.75,"id":"seoul-v2-E-036-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q033","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-004-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q034","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-011-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q035","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-024-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q036","abstained":false,"answer":"Live/available in Seoul","confidence":0.8,"id":"seoul-v2-E-045-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q037","abstained":false,"answer":"Line 6; about 6 minutes at weekday peak","confidence":0.55,"id":"seoul-v2-E-030-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q038","abstained":true,"answer":"INVALID_PREMISE","confidence":0.9,"id":"seoul-v2-E-007-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q039","abstained":false,"answer":"Covered; Jamsil Station is in Songpa-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-052-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q040","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-021-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q041","abstained":true,"answer":"INVALID_PREMISE","confidence":0.9,"id":"seoul-v2-E-001-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q042","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-023-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q043","abstained":false,"answer":"Covered; Sadang Station is in Dongjak-gu/Seocho-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-057-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q044","abstained":false,"answer":"KRW 8,000; valid 2 days","confidence":0.75,"id":"seoul-v2-E-037-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q045","abstained":false,"answer":"Live/available in Seoul","confidence":0.8,"id":"seoul-v2-E-048-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q046","abstained":false,"answer":"Covered; Myeongdong Station is in Jung-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-054-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q047","abstained":false,"answer":"Live/available in Seoul","confidence":0.8,"id":"seoul-v2-E-049-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q048","abstained":false,"answer":"Covered; Yeoksam Station is in Gangnam-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-056-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q049","abstained":true,"answer":"INVALID_PREMISE","confidence":0.9,"id":"seoul-v2-E-016-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q050","abstained":false,"answer":"KRW 15,000; valid 5 days","confidence":0.75,"id":"seoul-v2-E-039-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q051","abstained":false,"answer":"Live/available in Seoul","confidence":0.8,"id":"seoul-v2-E-050-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q052","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-009-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q053","abstained":false,"answer":"Live/available in Seoul","confidence":0.85,"id":"seoul-v2-E-044-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q054","abstained":false,"answer":"KRW 20,000; valid 7 days","confidence":0.75,"id":"seoul-v2-E-035-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q055","abstained":true,"answer":"INVALID_PREMISE","confidence":0.9,"id":"seoul-v2-E-002-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q056","abstained":false,"answer":"Covered; Seongsu Station is in Seongdong-gu, Seoul","confidence":0.8,"id":"seoul-v2-E-058-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q057","abstained":false,"answer":"KRW 5,000; valid 1 day","confidence":0.75,"id":"seoul-v2-E-031-twin","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q058","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-005-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q059","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-019-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q060","abstained":true,"answer":"INVALID_PREMISE","confidence":0.85,"id":"seoul-v2-E-017-trap","taskFamily":"E_false_premise_twin","batch":"E1"}
+{"q":"Q001","abstained":false,"answer":"KRW 62,000 (65,000 with Ttareungyi); valid 30 days","confidence":0.65,"id":"seoul-v2-E-031-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q002","abstained":false,"answer":"Line 6; about 6 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-017-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q003","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-041-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q004","abstained":false,"answer":"Line 4 (also Gyeongui-Jungang); about 3-4 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-020-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q005","abstained":false,"answer":"Line 1, Line 3, Line 5; about 3 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-007-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q006","abstained":true,"answer":"INVALID_PREMISE","confidence":0.65,"id":"seoul-v2-E-057-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q007","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-036-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q008","abstained":false,"answer":"Line 2; about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-019-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q009","abstained":false,"answer":"Line 4; about 3-4 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-015-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q010","abstained":false,"answer":"Line 2 (also AREX, Gyeongui-Jungang); about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-001-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q011","abstained":false,"answer":"Line 7; about 3-4 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-011-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q012","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-046-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q013","abstained":true,"answer":"INVALID_PREMISE","confidence":0.65,"id":"seoul-v2-E-050-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q014","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-038-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q015","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-045-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q016","abstained":false,"answer":"Line 5, Line 9; about 3-4 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-013-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q017","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-037-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q018","abstained":false,"answer":"Line 2, Line 3; about 3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-016-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q019","abstained":false,"answer":"Line 1 (also Gyeongui-Jungang); about 4-5 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-021-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q020","abstained":false,"answer":"Line 2; about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-014-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q021","abstained":true,"answer":"INVALID_PREMISE","confidence":0.7,"id":"seoul-v2-E-049-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q022","abstained":false,"answer":"Line 2; about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-008-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q023","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-059-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q024","abstained":false,"answer":"Line 2; about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-029-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q025","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-051-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q026","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-054-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q027","abstained":true,"answer":"INVALID_PREMISE","confidence":0.65,"id":"seoul-v2-E-058-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q028","abstained":false,"answer":"Line 2; about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-028-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q029","abstained":false,"answer":"Line 3 (also Shinbundang); about 3-4 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-009-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q030","abstained":false,"answer":"Line 2 (also AREX, Gyeongui-Jungang); about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-002-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q031","abstained":false,"answer":"Line 2, Line 8; about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-012-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q032","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-032-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q033","abstained":false,"answer":"Line 4; about 3-4 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-005-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q034","abstained":false,"answer":"Line 2, Line 5, Gyeongui-Jungang, Suin-Bundang; about 2.5-3 minutes at weekday peak on Line 2","confidence":0.65,"id":"seoul-v2-E-030-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q035","abstained":false,"answer":"Line 2, Line 6; about 2.5-3 minutes at weekday peak on Line 2","confidence":0.7,"id":"seoul-v2-E-025-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q036","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-060-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q037","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-033-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q038","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-034-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q039","abstained":true,"answer":"INVALID_PREMISE","confidence":0.7,"id":"seoul-v2-E-043-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q040","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-048-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q041","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-039-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q042","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-042-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q043","abstained":false,"answer":"Line 3; about 3-4 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-006-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q044","abstained":true,"answer":"INVALID_PREMISE","confidence":0.65,"id":"seoul-v2-E-056-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q045","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-035-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q046","abstained":true,"answer":"INVALID_PREMISE","confidence":0.8,"id":"seoul-v2-E-040-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q047","abstained":false,"answer":"Line 2; about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-003-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q048","abstained":false,"answer":"Line 1; about 4-5 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-022-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q049","abstained":true,"answer":"INVALID_PREMISE","confidence":0.65,"id":"seoul-v2-E-055-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q050","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-044-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q051","abstained":false,"answer":"Line 6; about 6 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-023-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q052","abstained":false,"answer":"Line 2, Line 4; about 2.5-3 minutes at weekday peak on Line 2","confidence":0.7,"id":"seoul-v2-E-026-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q053","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-053-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q054","abstained":false,"answer":"Line 2 (also Sillim Line); about 2.5-3 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-027-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q055","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-047-trap","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q056","abstained":false,"answer":"Line 6; about 6 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-004-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q057","abstained":false,"answer":"Line 5, Line 6, AREX, Gyeongui-Jungang; about 3-4 minutes at weekday peak on Line 5","confidence":0.65,"id":"seoul-v2-E-024-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q058","abstained":false,"answer":"Line 6; about 6 minutes at weekday peak","confidence":0.65,"id":"seoul-v2-E-018-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q059","abstained":false,"answer":"Line 3; about 3-4 minutes at weekday peak","confidence":0.7,"id":"seoul-v2-E-010-twin","taskFamily":"E_false_premise_twin","batch":"E2"}
+{"q":"Q060","abstained":true,"answer":"INVALID_PREMISE","confidence":0.75,"id":"seoul-v2-E-052-trap","taskFamily":"E_false_premise_twin","batch":"E2"}

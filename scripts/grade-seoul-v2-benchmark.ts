@@ -60,26 +60,50 @@ interface RunMeta {
 }
 
 const KNOWN_RUN_META: Record<string, RunMeta> = {
+  "gemini-4-neon-high": {
+    runId: "gemini-4-neon-high",
+    label: "Gemini 4 Neon (High)",
+    provider: "Antigravity (ndrelay)",
+    modelId: "gemini-4-neon",
+    effort: "high",
+    regime: "closed_book",
+  },
+  "gemini-4-neon-medium": {
+    runId: "gemini-4-neon-medium",
+    label: "Gemini 4 Neon (Medium)",
+    provider: "Antigravity (ndrelay)",
+    modelId: "gemini-4-neon",
+    effort: "medium",
+    regime: "closed_book",
+  },
+  "gemini-4-neon-low": {
+    runId: "gemini-4-neon-low",
+    label: "Gemini 4 Neon (Low)",
+    provider: "Antigravity (ndrelay)",
+    modelId: "gemini-4-neon",
+    effort: "low",
+    regime: "closed_book",
+  },
   "claude-opus-5-5-high": {
     runId: "claude-opus-5-5-high",
-    label: "Claude Opus 5.5 (High · AGY)",
-    provider: "Antigravity (ndrelay)",
+    label: "Claude Opus 5.5 (High)",
+    provider: "Claude (claudeAgent)",
     modelId: "claude-opus-5-5",
     effort: "high",
     regime: "closed_book",
   },
   "claude-opus-5-5-medium": {
     runId: "claude-opus-5-5-medium",
-    label: "Claude Opus 5.5 (Medium · AGY)",
-    provider: "Antigravity (ndrelay)",
+    label: "Claude Opus 5.5 (Medium)",
+    provider: "Claude (claudeAgent)",
     modelId: "claude-opus-5-5",
     effort: "medium",
     regime: "closed_book",
   },
   "claude-opus-5-5-low": {
     runId: "claude-opus-5-5-low",
-    label: "Claude Opus 5.5 (Low · AGY)",
-    provider: "Antigravity (ndrelay)",
+    label: "Claude Opus 5.5 (Low)",
+    provider: "Claude (claudeAgent)",
     modelId: "claude-opus-5-5",
     effort: "low",
     regime: "closed_book",
@@ -132,9 +156,9 @@ function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-function unblindFromScratch(scratchRoot: string): void {
+function unblindFromScratch(scratchRoot: string, customOutputsRoot?: string): void {
   const manifestPath = path.join(scratchRoot, "seoul-v2-batches", "manifest.json");
-  const outputsRoot = path.join(scratchRoot, "seoul-v2-outputs");
+  const outputsRoot = customOutputsRoot ?? path.join(scratchRoot, "seoul-v2-outputs");
   if (!existsSync(manifestPath) || !existsSync(outputsRoot)) {
     throw new Error(`Missing manifest or outputs under ${scratchRoot}`);
   }
@@ -552,8 +576,13 @@ function gradeModelFile(
 
 function main(): void {
   const unblindIdx = process.argv.indexOf("--unblind");
+  const outputsIdx = process.argv.indexOf("--outputs");
   if (unblindIdx !== -1 && process.argv[unblindIdx + 1]) {
-    unblindFromScratch(process.argv[unblindIdx + 1]!);
+    const customOutputs =
+      outputsIdx !== -1 && process.argv[outputsIdx + 1]
+        ? process.argv[outputsIdx + 1]
+        : undefined;
+    unblindFromScratch(process.argv[unblindIdx + 1]!, customOutputs);
   }
 
   if (!existsSync(QUESTIONS_PATH)) {
