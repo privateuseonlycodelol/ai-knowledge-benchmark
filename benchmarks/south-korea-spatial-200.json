@@ -3,6 +3,8 @@
   "countryCode": "KR",
   "countryName": "South Korea",
   "seed": "korea-spatial-200-v1",
+  "sha256": "0fb9e6d6216411cf912111d11f0cf55c606d01d98493d732003c4814d2fb4dc7",
+  "questionsFile": "benchmarks/south-korea-spatial-200/questions.jsonl",
   "itemCount": 200,
   "evaluationMode": "closed-book (no tools, no web search)",
   "sources": [
@@ -21,7 +23,10 @@
   "results": [
     {
       "rank": 1,
-      "model": "Gemini 4 Neon",
+      "model": "Gemini 4 Neon (medium)",
+      "modelId": "gemini-4-neon",
+      "reasoningSetting": "thought_level: medium",
+      "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/gemini-4-neon-medium.txt",
       "correct": 195,
       "incorrect": 5,
       "unanswered": 0,
@@ -46,6 +51,9 @@
     {
       "rank": 2,
       "model": "Claude Opus 5.5 (high)",
+      "modelId": "claude-opus-5-5",
+      "reasoningSetting": "effort: high",
+      "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/claude-opus-5-5-high.txt",
       "correct": 180,
       "incorrect": 12,
       "unanswered": 8,
@@ -70,6 +78,9 @@
     {
       "rank": 3,
       "model": "Muse Ember 1.1 (max)",
+      "modelId": "muse-ember-1.1",
+      "reasoningSetting": "reasoningEffort: max",
+      "rawResponseFile": "benchmarks/south-korea-spatial-200/responses/muse-ember-1-1-max.txt",
       "correct": 144,
       "incorrect": 18,
       "unanswered": 38,
