@@ -37,25 +37,25 @@ import { cn } from "@/components/ui/primitives";
 /* ------------------------------------------------------------------ */
 
 export const MODEL_COLORS: readonly string[] = [
+  "#0284c7",
+  "#9a5b32",
+  "#7c42fe",
+  "#004c43",
+  "#ff7734",
   "#2563eb",
-  "#059669",
-  "#d97706",
-  "#7c3aed",
+  "#1f2937",
   "#db2777",
-  "#0891b2",
-  "#4d7c0f",
-  "#dc2626",
   "#0f766e",
   "#9333ea",
 ];
 
 export const BENCHMARK_COLORS: Record<BenchmarkSlug, string> = {
-  "flight-routing": "#2563eb",
-  "urban-transit-layout": "#059669",
+  "flight-routing": "#0284c7",
+  "urban-transit-layout": "#004c43",
   "weather-landscape": "#0891b2",
-  "cost-economy": "#d97706",
-  "culture-food": "#db2777",
-  "politics-hallucination": "#7c3aed",
+  "cost-economy": "#ff7734",
+  "culture-food": "#741a67",
+  "politics-hallucination": "#7c42fe",
 };
 
 const HALLUCINATION_COLOR = "#dc2626";
