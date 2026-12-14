@@ -248,6 +248,23 @@ export default function ReportDetailPage({
   const aggregate = report.aggregate;
   const totalTokens =
     run.totalPromptTokens + run.totalCompletionTokens + run.totalReasoningTokens;
+  const telemetryUnavailableLabel = report.telemetrySummary.isPackImport
+    ? "N/A (pack import)"
+    : "—";
+  const governanceSplit = report.governanceTrapSplit ?? null;
+  const splitRows = governanceSplit
+    ? [
+        { label: "Governance facts", summary: governanceSplit.governance },
+        {
+          label: "Hallucination traps",
+          summary: governanceSplit.hallucinationTraps,
+        },
+        {
+          label: "Factual answerable",
+          summary: governanceSplit.factualAnswerable,
+        },
+      ]
+    : [];
 
   return (
     <div className="space-y-8">
@@ -299,6 +316,17 @@ export default function ReportDetailPage({
               partial coverage · {aggregate.coveragePct.toFixed(0)}% of weight
             </Badge>
           ) : null}
+          {report.telemetryStatus === "complete" ? (
+            <Badge variant="verified">telemetry complete</Badge>
+          ) : report.telemetryStatus === "partial" ? (
+            <Badge variant="warning">telemetry partial</Badge>
+          ) : (
+            <Badge variant="neutral">
+              {report.telemetrySummary.isPackImport
+                ? "telemetry unavailable · pack import"
+                : "telemetry unavailable"}
+            </Badge>
+          )}
           <Badge variant="neutral" className="font-mono">
             condition {shortHash(run.condition.conditionHash)}
           </Badge>
@@ -406,8 +434,18 @@ export default function ReportDetailPage({
                 Avg latency · Tokens · Cost
               </dt>
               <dd className="tnum mt-0.5 text-neutral-900 dark:text-neutral-50">
-                {formatInt(Math.round(run.avgLatencyMs))} ms · {formatInt(totalTokens)} ·{" "}
-                {formatCost(run.estimatedCostUsd)}
+                {report.telemetryStatus === "unavailable" && run.avgLatencyMs === 0
+                  ? telemetryUnavailableLabel
+                  : `${formatInt(Math.round(run.avgLatencyMs))} ms`}{" "}
+                ·{" "}
+                {report.telemetryStatus === "unavailable" && totalTokens === 0
+                  ? telemetryUnavailableLabel
+                  : formatInt(totalTokens)}{" "}
+                ·{" "}
+                {report.telemetryStatus === "unavailable" &&
+                run.estimatedCostUsd === 0
+                  ? telemetryUnavailableLabel
+                  : formatCost(run.estimatedCostUsd)}
               </dd>
             </div>
             <div>
@@ -472,7 +510,7 @@ export default function ReportDetailPage({
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px]">
+              <table className="w-full min-w-[920px]">
                 <thead>
                   <tr className="border-b border-neutral-200 dark:border-neutral-800">
                     <th className={thLeftCls}>Benchmark</th>
@@ -480,6 +518,7 @@ export default function ReportDetailPage({
                     <th className={thCls}>Raw Accuracy</th>
                     <th className={thCls}>Hallucination</th>
                     <th className={thCls}>Abstention</th>
+                    <th className={thCls}>Over-Refusal</th>
                     <th className={thCls}>N</th>
                     <th className={thCls}>Correct</th>
                   </tr>
@@ -513,6 +552,9 @@ export default function ReportDetailPage({
                           {summary ? formatPct(summary.abstentionRatePct) : "—"}
                         </td>
                         <td className="tnum px-3 py-3 text-right align-top text-sm text-neutral-700 dark:text-neutral-300">
+                          {summary ? formatPct(summary.overRefusalRatePct) : "—"}
+                        </td>
+                        <td className="tnum px-3 py-3 text-right align-top text-sm text-neutral-700 dark:text-neutral-300">
                           {summary ? formatInt(summary.total) : "—"}
                         </td>
                         <td className="tnum px-3 py-3 text-right align-top text-sm text-neutral-700 dark:text-neutral-300">
@@ -523,6 +565,83 @@ export default function ReportDetailPage({
                       </tr>
                     );
                   })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Governance vs. Hallucination Traps &amp; Calibration</CardTitle>
+          <CardDescription>
+            Civic and governance facts are scored separately from UNANSWERED
+            hallucination traps, so trap abstention never inflates or deflates
+            factual accuracy. Over-refusal counts answerable items left
+            unanswered.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {splitRows.length === 0 ? (
+            <p className="py-6 text-center text-sm text-neutral-500 dark:text-neutral-400">
+              No governance or trap results recorded for this run.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[760px]">
+                <thead>
+                  <tr className="border-b border-neutral-200 dark:border-neutral-800">
+                    <th className={thLeftCls}>Slice</th>
+                    <th className={thCls}>N</th>
+                    <th className={thCls}>Accuracy</th>
+                    <th className={thCls}>95% Wilson CI</th>
+                    <th className={thCls}>Hallucination</th>
+                    <th className={thCls}>Trap Abstentions</th>
+                    <th className={thCls}>Over-Refusal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {splitRows.map((row) => (
+                    <tr
+                      key={row.label}
+                      className="border-b border-neutral-100 last:border-0 dark:border-neutral-800/60"
+                    >
+                      <td className="px-3 py-3 text-sm font-medium text-neutral-900 dark:text-neutral-50">
+                        {row.label}
+                      </td>
+                      <td className="tnum px-3 py-3 text-right text-sm text-neutral-700 dark:text-neutral-300">
+                        {row.summary.total > 0
+                          ? formatInt(row.summary.total)
+                          : "—"}
+                      </td>
+                      <td className="tnum px-3 py-3 text-right text-sm text-neutral-700 dark:text-neutral-300">
+                        {row.summary.total > 0
+                          ? formatPct(row.summary.accuracyPct)
+                          : "—"}
+                      </td>
+                      <td className="tnum px-3 py-3 text-right text-sm whitespace-nowrap text-neutral-700 dark:text-neutral-300">
+                        {row.summary.total > 0
+                          ? `[${row.summary.ci95.lower.toFixed(1)}–${row.summary.ci95.upper.toFixed(1)}%]`
+                          : "—"}
+                      </td>
+                      <td className="tnum px-3 py-3 text-right text-sm text-neutral-700 dark:text-neutral-300">
+                        {row.summary.total > 0
+                          ? formatPct(row.summary.hallucinationRatePct)
+                          : "—"}
+                      </td>
+                      <td className="tnum px-3 py-3 text-right text-sm text-neutral-700 dark:text-neutral-300">
+                        {row.summary.total > 0
+                          ? formatInt(row.summary.trapAbstentionCount)
+                          : "—"}
+                      </td>
+                      <td className="tnum px-3 py-3 text-right text-sm whitespace-nowrap text-neutral-700 dark:text-neutral-300">
+                        {row.summary.answerableCount > 0
+                          ? `${formatPct(row.summary.overRefusalRatePct)} (${formatInt(row.summary.overRefusalCount)}/${formatInt(row.summary.answerableCount)})`
+                          : "—"}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

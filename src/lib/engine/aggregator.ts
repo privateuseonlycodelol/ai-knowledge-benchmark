@@ -9,6 +9,7 @@ import type {
   EvaluationResultRecord,
   EvidenceTier,
   EvaluationRunRecord,
+  GovernanceTrapSplit,
   ExternalReportedResult,
   FailurePattern,
   LeaderboardEntry,
@@ -229,6 +230,28 @@ export function computeTelemetryStatus(
   return { status, summary };
 }
 
+export function computeGovernanceTrapSplit(
+  results: EvaluationResultRecord[]
+): GovernanceTrapSplit {
+  const isTrap = (r: EvaluationResultRecord): boolean => isTrapResult(r);
+  return {
+    hallucinationTraps: computeScoreBreakdown(results.filter(isTrap), 0),
+    governance: computeScoreBreakdown(
+      results.filter(
+        (r) =>
+          !isTrap(r) &&
+          (r.category === "local-politics" ||
+            r.benchmarkSlug === "politics-hallucination")
+      ),
+      0
+    ),
+    factualAnswerable: computeScoreBreakdown(
+      results.filter((r) => !isTrap(r)),
+      0
+    ),
+  };
+}
+
 export function buildDetailedReport(
   repo: BenchmarkRepository,
   runId: string,
@@ -292,6 +315,7 @@ export function buildDetailedReport(
       deltaFromMeanPct,
     },
     sampleResults: results.slice(0, Math.max(0, sampleLimit)),
+    governanceTrapSplit: computeGovernanceTrapSplit(results),
     telemetryStatus: telemetry.status,
     telemetrySummary: telemetry.summary,
   };

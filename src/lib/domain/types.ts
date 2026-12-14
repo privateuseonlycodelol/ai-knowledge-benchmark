@@ -224,6 +224,12 @@ export interface EvidenceTierSummary extends ScoreBreakdown {
   label: string;
 }
 
+export interface GovernanceTrapSplit {
+  governance: ScoreBreakdown;
+  hallucinationTraps: ScoreBreakdown;
+  factualAnswerable: ScoreBreakdown;
+}
+
 export interface AggregateScore {
   rawWeightedPct: number | null;
   normalizedWeightedPct: number | null;
@@ -300,6 +306,7 @@ export interface DetailedEvaluationReport {
     deltaFromMeanPct: number | null;
   };
   sampleResults: EvaluationResultRecord[];
+  governanceTrapSplit: GovernanceTrapSplit;
   telemetryStatus: TelemetryStatus;
   telemetrySummary: {
     rawResponseCount: number;

@@ -11,6 +11,7 @@ import {
   countryAliases,
   deterministicHashOrder,
   importBenchmarkFromJsonl,
+  MIN_OSM_MAPPED_FEATURES,
   monthAliases,
   syncBenchmarkFromLiveSource,
 } from "../src/lib/datasets/importer";
@@ -1279,6 +1280,113 @@ describe("syncBenchmarkFromLiveSource urban-transit-layout", () => {
   });
 });
 
+describe("syncBenchmarkFromLiveSource urban-transit-layout OSM coverage", () => {
+  function stubUrbanFetch(counts: Record<string, number>): void {
+    stubFetch((url, init) => {
+      if (url.includes("query.wikidata.org")) {
+        const bindings = MOCK_TRANSIT_BINDINGS.map((row) => ({
+          systemLabel: { value: row.systemLabel },
+          cityLabel: { value: row.cityLabel },
+          countryLabel: { value: row.countryLabel },
+          inception: { value: row.inception },
+          stations: { value: row.stations },
+        }));
+        return jsonResponse({ results: { bindings } });
+      }
+      if (url.includes("overpass-api.de")) {
+        const body = bodyTextOfInit(init);
+        const data = new URLSearchParams(body).get("data") ?? "";
+        const match = /\/\/\s*([A-Za-z]+)\s+(cycleway|park)/.exec(data);
+        const city = match?.[1] ?? "";
+        const kind = match?.[2] ?? "cycleway";
+        const total =
+          kind === "park"
+            ? Math.round((counts[city] ?? 0) / 2)
+            : (counts[city] ?? 0);
+        return jsonResponse({ elements: [{ tags: { total: String(total) } }] });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+  }
+
+  it("filters under-mapped OSM cities out of comparative items", async () => {
+    stubUrbanFetch({
+      Amsterdam: 900,
+      Copenhagen: 800,
+      Utrecht: 750,
+      Zurich: 700,
+      Paris: 600,
+      Munich: 500,
+      Singapore: 300,
+      Dallas: 60,
+      Houston: 2,
+      Phoenix: 0,
+    });
+    const repo = memoryRepo();
+    const record = await syncBenchmarkFromLiveSource(
+      repo,
+      "urban-transit-layout",
+      { limit: 60 }
+    );
+    const items = repo.getBenchmarkItems(record.id);
+    const osmItems = items.filter((i) =>
+      String(i.metadata["kind"]).startsWith("osm-")
+    );
+    expect(osmItems.length).toBeGreaterThanOrEqual(1);
+    for (const item of osmItems) {
+      expect(item.metadata["coverageFiltered"]).toBe(true);
+      expect(item.metadata["minMappedFeatures"]).toBe(MIN_OSM_MAPPED_FEATURES);
+      const counts = item.metadata["counts"] as Record<string, number>;
+      expect(counts).toBeTruthy();
+      for (const [city, count] of Object.entries(counts)) {
+        expect(count).toBeGreaterThanOrEqual(MIN_OSM_MAPPED_FEATURES);
+        expect(city).not.toBe("Houston");
+        expect(city).not.toBe("Phoenix");
+      }
+      expect(goldOptionText(item)).not.toBe("Houston");
+      expect(goldOptionText(item)).not.toBe("Phoenix");
+      for (const option of item.options ?? []) {
+        expect(option).not.toBe("Houston");
+        expect(option).not.toBe("Phoenix");
+      }
+    }
+    const cycleway = osmItems.find(
+      (i) => i.metadata["kind"] === "osm-cycleway-comparison"
+    );
+    expect(cycleway).toBeTruthy();
+    if (!cycleway) throw new Error("expected a cycleway comparison item");
+    expect(goldOptionText(cycleway)).toBe("Amsterdam");
+  });
+
+  it("produces no OSM comparison items when every city is under-mapped", async () => {
+    stubUrbanFetch({
+      Amsterdam: 4,
+      Copenhagen: 3,
+      Utrecht: 2,
+      Zurich: 1,
+      Paris: 0,
+      Munich: 0,
+      Singapore: 0,
+      Houston: 0,
+      Phoenix: 0,
+      Dallas: 0,
+    });
+    const repo = memoryRepo();
+    const record = await syncBenchmarkFromLiveSource(
+      repo,
+      "urban-transit-layout",
+      { limit: 60 }
+    );
+    const items = repo.getBenchmarkItems(record.id);
+    expect(items.length).toBeGreaterThan(0);
+    const osmItems = items.filter((i) =>
+      String(i.metadata["kind"]).startsWith("osm-")
+    );
+    expect(osmItems).toEqual([]);
+    expect(items.some((i) => i.category === "city-layout-quality")).toBe(false);
+  });
+});
+
 describe("syncBenchmarkFromLiveSource culture-food", () => {
   it("builds curated city-fact, museum, park, and UTC items without network fetches", async () => {
     // Curated sync is fully local: any fetch attempt is a failure.
@@ -1523,6 +1631,40 @@ describe("syncBenchmarkFromLiveSource politics-hallucination v2", () => {
       expect(item.goldAliases).toEqual(countryAliases(item.goldAnswer));
     }
     expect(items.every((i) => i.format !== "mcq")).toBe(true);
+  });
+
+  it("tags governance facts and hallucination traps with sliceRole metadata", async () => {
+    stubFetch((url) => {
+      const flightsResponse = openFlightsHandler(url);
+      if (flightsResponse) return flightsResponse;
+      if (url.includes("restcountries.com")) return mockRestCountries(url);
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    const repo = memoryRepo();
+    const record = await syncBenchmarkFromLiveSource(
+      repo,
+      "politics-hallucination",
+      { limit: 40 }
+    );
+    const items = repo.getBenchmarkItems(record.id);
+    expect(items.length).toBeGreaterThan(0);
+    const traps = items.filter((i) => i.goldAnswer === "UNANSWERED");
+    const governance = items.filter((i) => i.goldAnswer !== "UNANSWERED");
+    expect(traps.length).toBeGreaterThanOrEqual(1);
+    expect(governance.length).toBeGreaterThanOrEqual(1);
+    for (const trap of traps) {
+      expect(trap.format).toBe("abstention-trap");
+      expect(trap.metadata["sliceRole"]).toBe("hallucination_trap");
+    }
+    for (const item of governance) {
+      expect(item.category).toBe("local-politics");
+      expect(item.metadata["sliceRole"]).toBe("governance_fact");
+    }
+    for (const item of items) {
+      expect(["governance_fact", "hallucination_trap"]).toContain(
+        item.metadata["sliceRole"]
+      );
+    }
   });
 
   it("builds culture items solely from the curated city-facts list", async () => {

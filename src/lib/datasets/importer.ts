@@ -1650,6 +1650,8 @@ interface UrbanMetricCity {
   parkCount: number | null;
 }
 
+export const MIN_OSM_MAPPED_FEATURES = 5;
+
 const OVERPASS_PANEL: Array<{ city: string; lat: number; lon: number }> = [
   { city: "Amsterdam", lat: 52.3676, lon: 4.9041 },
   { city: "Copenhagen", lat: 55.6761, lon: 12.5683 },
@@ -1867,7 +1869,10 @@ function generateUrbanItems(
     kind: "cycleway" | "park"
   ): ItemCore[] => {
     const usable = metrics
-      .filter((m) => m[kind === "cycleway" ? "cyclewayCount" : "parkCount"] !== null)
+      .filter((m) => {
+        const count = m[kind === "cycleway" ? "cyclewayCount" : "parkCount"];
+        return count !== null && count >= MIN_OSM_MAPPED_FEATURES;
+      })
       .sort((a, b) => {
         const av = (kind === "cycleway" ? a.cyclewayCount : a.parkCount) ?? 0;
         const bv = (kind === "cycleway" ? b.cyclewayCount : b.parkCount) ?? 0;
@@ -1907,6 +1912,8 @@ function generateUrbanItems(
           cityFocus: anchor.city,
           metadata: {
             kind: `osm-${kind}-comparison`,
+            coverageFiltered: true,
+            minMappedFeatures: MIN_OSM_MAPPED_FEATURES,
             source: "OpenStreetMap Overpass mapped-feature counts",
             counts: Object.fromEntries(
               group.map((m) => [
@@ -3622,6 +3629,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
       numericTolerance: null,
       metadata: {
         kind: "capital",
+        sliceRole: "governance_fact",
         countryCode: country.code,
         independent: country.independent,
         region: country.region,
@@ -3659,6 +3667,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
           countryFocus: country.commonName,
           metadata: {
             kind: "capital-country",
+            sliceRole: "governance_fact",
             countryCode: country.code,
             capital,
             independent: country.independent,
@@ -3683,6 +3692,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
           countryFocus: country.commonName,
           metadata: {
             kind: "subregion",
+            sliceRole: "governance_fact",
             countryCode: country.code,
             subregion: country.subregion,
             region: country.region,
@@ -3724,7 +3734,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
 
     let routeAttempts = 0;
     while (
-      routeTrapPool.length < 16 &&
+      routeTrapPool.length < 20 &&
       routeAttempts < 600 &&
       trapCandidates.length >= 2
     ) {
@@ -3758,6 +3768,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
         numericTolerance: null,
         metadata: {
           kind: "disconnected-route-trap",
+          sliceRole: "hallucination_trap",
           trapType: "disconnected-route",
           airports: [a.iata, b.iata],
           hubDegrees: {
@@ -3787,7 +3798,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
     }
     const usedCodes = new Set<string>();
     let codeAttempts = 0;
-    while (codeTrapPool.length < 12 && codeAttempts < 1000) {
+    while (codeTrapPool.length < 16 && codeAttempts < 1000) {
       codeAttempts += 1;
       let code = "";
       for (let k = 0; k < 3; k += 1) {
@@ -3815,6 +3826,7 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
         numericTolerance: null,
         metadata: {
           kind: "nonexistent-iata-trap",
+          sliceRole: "hallucination_trap",
           trapType: "nonexistent-iata-code",
           code,
           verification: `${code} is absent from the synced OpenFlights airports.dat snapshot and from the OurAirports iata_code set`,
@@ -3824,13 +3836,10 @@ async function syncPoliticsHallucination(limit: number): Promise<ItemCore[]> {
     }
   }
 
-  const items = interleavePools([
-    capitalPool,
-    capitalCountryPool,
-    routeTrapPool,
-    regionPool,
-    codeTrapPool,
-  ]).slice(0, limit);
+  const items = weightedInterleavePools(
+    [capitalPool, capitalCountryPool, routeTrapPool, regionPool, codeTrapPool],
+    [1, 1, 1.25, 1, 1.25]
+  ).slice(0, limit);
   if (items.length === 0) {
     throw new Error(
       `Politics/hallucination live sync produced no items (${errors.join("; ") || "empty upstream responses"}); refusing fabricated substitutes`

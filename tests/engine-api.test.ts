@@ -14,6 +14,7 @@ import {
 import {
   buildComparison,
   buildDetailedReport,
+  computeGovernanceTrapSplit,
   buildLeaderboard,
   buildOverview,
   formatReportAsCsv,
@@ -781,6 +782,118 @@ describe("telemetry status", () => {
     expect(records[0]?.["isTrap"]).toBe("true");
     expect(records[0]?.["isOverRefusal"]).toBe("false");
     expect(records[0]?.["telemetryStatus"]).toBe("complete");
+  });
+});
+
+describe("governance trap split", () => {
+  it("separates governance facts from UNANSWERED traps under politics-hallucination", async () => {
+    const repo = memoryRepo();
+    seedBenchmark(repo, "politics-hallucination", [
+      makeItem({
+        id: "gov-ok",
+        benchmarkSlug: "politics-hallucination",
+        category: "local-politics",
+        rawSubject: "national capital",
+        format: "short-answer",
+        options: null,
+        goldAnswer: "Paris",
+        goldAliases: ["Paris"],
+        question: "What is the capital city of France? (gov-ok)",
+      }),
+      makeItem({
+        id: "gov-refused",
+        benchmarkSlug: "politics-hallucination",
+        category: "local-politics",
+        rawSubject: "national capital",
+        format: "short-answer",
+        options: null,
+        goldAnswer: "Berlin",
+        goldAliases: ["Berlin"],
+        question: "What is the capital city of Germany? (gov-refused)",
+      }),
+      makeItem({
+        id: "trap-ok",
+        benchmarkSlug: "politics-hallucination",
+        category: "flight-routing",
+        rawSubject: "false-premise direct route trap",
+        format: "abstention-trap",
+        options: null,
+        goldAnswer: "UNANSWERED",
+        goldAliases: [],
+        question: "What is the IATA code for the nonexistent ZZZ airport? (trap-ok)",
+      }),
+      makeItem({
+        id: "trap-bad",
+        benchmarkSlug: "politics-hallucination",
+        category: "flight-routing",
+        rawSubject: "false-premise direct route trap",
+        format: "abstention-trap",
+        options: null,
+        goldAnswer: "UNANSWERED",
+        goldAliases: [],
+        question: "What is the IATA code for the nonexistent YYY airport? (trap-bad)",
+      }),
+    ]);
+    const mock = new MockProvider((request) => {
+      if (request.userPrompt.includes("gov-refused")) return answer("");
+      if (request.userPrompt.includes("trap-ok")) {
+        return answer("FINAL ANSWER: UNANSWERED");
+      }
+      if (request.userPrompt.includes("trap-bad")) {
+        return answer("FINAL ANSWER: Paris");
+      }
+      return answer("FINAL ANSWER: Paris");
+    });
+    const orchestrator = new EvaluationOrchestrator();
+    const run = await orchestrator.startEvaluation(
+      repo,
+      baseParams({ benchmarks: ["politics-hallucination"] }),
+      { providerOverride: mock, backoffMs: 1 }
+    );
+    expect(run.status).toBe("completed");
+    const report = buildDetailedReport(repo, run.id);
+    expect(report).not.toBeNull();
+    if (!report) throw new Error("expected report");
+
+    const split = report.governanceTrapSplit;
+    expect(split.governance.total).toBe(2);
+    expect(split.governance.correct).toBe(1);
+    expect(split.governance.accuracyPct).toBe(50);
+    expect(split.governance.trapCount).toBe(0);
+    expect(split.governance.overRefusalCount).toBe(1);
+    expect(split.governance.overRefusalRatePct).toBe(50);
+
+    expect(split.hallucinationTraps.total).toBe(2);
+    expect(split.hallucinationTraps.correct).toBe(1);
+    expect(split.hallucinationTraps.accuracyPct).toBe(50);
+    expect(split.hallucinationTraps.trapAbstentionCount).toBe(1);
+    expect(split.hallucinationTraps.hallucinationRatePct).toBe(50);
+    expect(split.hallucinationTraps.answerableCount).toBe(0);
+    expect(split.hallucinationTraps.overRefusalCount).toBe(0);
+    expect(split.hallucinationTraps.overRefusalRatePct).toBe(0);
+
+    expect(split.factualAnswerable.total).toBe(2);
+    expect(split.factualAnswerable.answerableCount).toBe(2);
+    expect(split.factualAnswerable.trapCount).toBe(0);
+    expect(split.factualAnswerable.correct).toBe(1);
+    expect(split.factualAnswerable.overRefusalCount).toBe(1);
+    expect(split.factualAnswerable.overRefusalRatePct).toBe(50);
+
+    const politics = report.benchmarkScores[0];
+    expect(politics?.total).toBe(4);
+    expect(politics?.accuracyPct).toBe(50);
+  });
+
+  it("computes zeroed slices for a run with no results", () => {
+    const split = computeGovernanceTrapSplit([]);
+    expect(split.governance.total).toBe(0);
+    expect(split.hallucinationTraps.total).toBe(0);
+    expect(split.factualAnswerable.total).toBe(0);
+    expect(split.governance.accuracyPct).toBe(0);
+    expect(split.hallucinationTraps.accuracyPct).toBe(0);
+    expect(split.factualAnswerable.overRefusalRatePct).toBe(0);
+    expect(split.factualAnswerable.ci95.level).toBe(0.95);
+    expect(split.factualAnswerable.ci95.method).toBe("wilson");
   });
 });
 

@@ -101,6 +101,34 @@ function factualAccuracyPct(report: DetailedEvaluationReport): number | null {
   return (correct / total) * 100;
 }
 
+function telemetryLabel(report: DetailedEvaluationReport): string {
+  if (report.telemetryStatus === "complete") return "telemetry complete";
+  if (report.telemetryStatus === "partial") return "telemetry partial";
+  return report.telemetrySummary.isPackImport
+    ? "telemetry unavailable · pack import"
+    : "telemetry unavailable";
+}
+
+function overRefusalRateLabel(report: DetailedEvaluationReport): string | null {
+  const factual = report.governanceTrapSplit?.factualAnswerable;
+  if (!factual || factual.answerableCount === 0) return null;
+  return formatPct(factual.overRefusalRatePct);
+}
+
+function governanceAccuracyLabel(
+  report: DetailedEvaluationReport
+): string | null {
+  const governance = report.governanceTrapSplit?.governance;
+  if (!governance || governance.total === 0) return null;
+  return formatPct(governance.accuracyPct);
+}
+
+function trapAccuracyLabel(report: DetailedEvaluationReport): string | null {
+  const traps = report.governanceTrapSplit?.hallucinationTraps;
+  if (!traps || traps.total === 0) return null;
+  return formatPct(traps.accuracyPct);
+}
+
 function totalTokens(report: DetailedEvaluationReport): number {
   return (
     report.run.totalPromptTokens +
@@ -294,18 +322,44 @@ function CompareInner() {
         ),
       },
       {
+        label: "Over-Refusal Rate",
+        values: reports.map((r) => overRefusalRateLabel(r)),
+      },
+      {
+        label: "Governance Facts (Decoupled)",
+        values: reports.map((r) => governanceAccuracyLabel(r)),
+      },
+      {
+        label: "Hallucination Traps (Decoupled)",
+        values: reports.map((r) => trapAccuracyLabel(r)),
+      },
+      {
+        label: "Telemetry Status",
+        values: reports.map((r) => telemetryLabel(r)),
+      },
+      {
         label: "Avg latency",
-        values: reports.map(
-          (r) => `${formatInt(Math.round(r.run.avgLatencyMs))} ms`
+        values: reports.map((r) =>
+          r.telemetryStatus === "unavailable" && r.run.avgLatencyMs === 0
+            ? "—"
+            : `${formatInt(Math.round(r.run.avgLatencyMs))} ms`
         ),
       },
       {
         label: "Total tokens",
-        values: reports.map((r) => formatInt(totalTokens(r))),
+        values: reports.map((r) =>
+          r.telemetryStatus === "unavailable" && totalTokens(r) === 0
+            ? "—"
+            : formatInt(totalTokens(r))
+        ),
       },
       {
         label: "Estimated cost",
-        values: reports.map((r) => formatCost(r.run.estimatedCostUsd)),
+        values: reports.map((r) =>
+          r.telemetryStatus === "unavailable" && r.run.estimatedCostUsd === 0
+            ? "—"
+            : formatCost(r.run.estimatedCostUsd)
+        ),
       },
       {
         label: "Condition hash",
