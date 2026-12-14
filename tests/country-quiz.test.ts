@@ -4,6 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import { createRepository, type BenchmarkRepository } from "@/lib/db/repository";
 import {
+  COUNTRY_QUIZ_CLIMATE_END_DATE,
+  COUNTRY_QUIZ_CLIMATE_START_DATE,
   expandCountryMatchKeys,
   generateCountryQuiz,
 } from "@/lib/datasets/country-quiz";
@@ -325,6 +327,110 @@ describe("country-specific knowledge quizzes", () => {
     expect(result.items.some((i) => i.format === "abstention-trap")).toBe(true);
     expect(result.items.some((i) => i.question.includes("capital"))).toBe(true);
     expect(result.items.some((i) => i.category === "flight-routing")).toBe(true);
+  });
+
+  it("requests multi-year ERA5 climate normals and records the climate window", async () => {
+    expect(COUNTRY_QUIZ_CLIMATE_START_DATE).toBe("2015-01-01");
+    expect(COUNTRY_QUIZ_CLIMATE_END_DATE).toBe("2024-12-31");
+
+    const monthlyTemp = [0, 5, 10, 15, 20, 23, 25, 23, 20, 15, 10, 5];
+    const times: string[] = [];
+    const temps: number[] = [];
+    const precips: number[] = [];
+    for (let year = 2015; year <= 2024; year += 1) {
+      for (let month = 0; month < 12; month += 1) {
+        const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+        for (let day = 1; day <= days; day += 1) {
+          times.push(
+            `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
+          );
+          temps.push(monthlyTemp[month]!);
+          precips.push(month === 6 ? 2 : 1);
+        }
+      }
+    }
+
+    const requestedUrls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : input.toString();
+      requestedUrls.push(url);
+      if (url.includes("restcountries.com")) {
+        return new Response(
+          JSON.stringify([
+            {
+              name: { common: "Switzerland", official: "Swiss Confederation" },
+              cca2: "CH",
+              cca3: "CHE",
+              capital: ["Bern"],
+              region: "Europe",
+              subregion: "Western Europe",
+              currencies: { CHF: { name: "Swiss franc", symbol: "Fr." } },
+              languages: { deu: "German", fra: "French", ita: "Italian" },
+              borders: ["FRA"],
+              car: { side: "right" },
+              landlocked: true,
+              population: 8800000,
+              latlng: [47.0, 8.0],
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      if (url.includes("airports.dat") || url.includes("routes.dat")) {
+        return new Response("", { status: 200 });
+      }
+      if (url.includes("open-meteo.com")) {
+        return new Response(
+          JSON.stringify({
+            daily: {
+              time: times,
+              temperature_2m_mean: temps,
+              precipitation_sum: precips,
+            },
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response("not found", { status: 404 });
+    });
+
+    const result = await generateCountryQuiz(repo, {
+      country: "Switzerland",
+      questionCount: 15,
+      categories: ["weather-climate"],
+      sourceMode: "live",
+      includeSyncedItems: false,
+      seed: "ch-climate-window-test",
+    });
+
+    const climateUrl = requestedUrls.find((u) =>
+      u.includes("archive-api.open-meteo.com")
+    );
+    expect(climateUrl).toBeTruthy();
+    expect(climateUrl).toContain("start_date=2015-01-01");
+    expect(climateUrl).toContain("end_date=2024-12-31");
+
+    const climateItems = result.items.filter(
+      (i) => i.metadata["climateWindow"] !== undefined
+    );
+    expect(climateItems.length).toBeGreaterThanOrEqual(1);
+    for (const item of climateItems) {
+      expect(item.metadata["climateWindow"]).toBe("2015-01-01..2024-12-31");
+      expect(item.category).toBe("weather-climate");
+    }
+    const warmest = climateItems.find((i) =>
+      i.question.includes("warmest")
+    );
+    expect(warmest).toBeTruthy();
+    // July precip is 2 mm/day over 31 days in each of 10 years: the
+    // 10-year sum (620) must be normalized to the mean monthly total (62).
+    expect(warmest?.metadata["meanPrecipMm"]).toBe(62);
+    expect(warmest?.metadata["meanTempC"]).toBe(25);
+    const coldest = climateItems.find((i) =>
+      i.question.includes("coldest")
+    );
+    expect(coldest).toBeTruthy();
+    expect(coldest?.metadata["meanPrecipMm"]).toBe(31);
   });
 
   it("prioritizes Seoul & Busan district topography, hydrology, parks, and museums in hard mode", async () => {

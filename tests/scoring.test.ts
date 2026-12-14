@@ -13,6 +13,7 @@ import {
   computeAggregateScore,
   computeEvidenceTierBreakdown,
   computeScoreBreakdown,
+  isTrapResult,
   normalizeChanceAdjusted,
   wilsonConfidenceInterval,
 } from "../src/lib/scoring/statistics";
@@ -158,6 +159,11 @@ describe("computeScoreBreakdown", () => {
     expect(breakdown.estimatedCostUsd).toBe(0);
     expect(breakdown.ci95.lower).toBe(0);
     expect(breakdown.ci95.upper).toBe(100);
+    expect(breakdown.answerableCount).toBe(0);
+    expect(breakdown.trapCount).toBe(0);
+    expect(breakdown.trapAbstentionCount).toBe(0);
+    expect(breakdown.overRefusalCount).toBe(0);
+    expect(breakdown.overRefusalRatePct).toBe(0);
   });
 
   it("computes counts, rates, latency, tokens and cost", () => {
@@ -214,6 +220,108 @@ describe("computeScoreBreakdown", () => {
     );
     expect(breakdown.accuracyPct).toBe(50);
     expect(breakdown.normalizedPct).toBe(50);
+  });
+
+  it("separates trap abstentions from over-refusals on answerable items", () => {
+    const results: EvaluationResultRecord[] = [
+      makeResult({ id: "a-correct", outcome: "correct" }),
+      makeResult({ id: "a-incorrect", outcome: "incorrect" }),
+      makeResult({
+        id: "a-refused",
+        outcome: "unanswered",
+        isAbstention: true,
+      }),
+      makeResult({
+        id: "a-refused-2",
+        outcome: "unanswered",
+        isAbstention: true,
+      }),
+      makeResult({
+        id: "t-ok",
+        goldAnswer: "UNANSWERED",
+        outcome: "correct",
+        isAbstention: true,
+      }),
+      makeResult({
+        id: "t-bad",
+        goldAnswer: "UNANSWERED",
+        outcome: "incorrect",
+        isAbstention: false,
+      }),
+      makeResult({
+        id: "t-unanswered",
+        goldAnswer: "UNANSWERED",
+        outcome: "unanswered",
+        isAbstention: true,
+      }),
+    ];
+    const breakdown = computeScoreBreakdown(results);
+    expect(breakdown.total).toBe(7);
+    expect(breakdown.unanswered).toBe(3);
+    expect(breakdown.answerableCount).toBe(4);
+    expect(breakdown.trapCount).toBe(3);
+    expect(breakdown.trapAbstentionCount).toBe(1);
+    expect(breakdown.overRefusalCount).toBe(2);
+    expect(breakdown.overRefusalRatePct).toBe(50);
+    // The 1 correct trap abstention and 1 unanswered trap must not inflate
+    // the over-refusal rate, which counts answerable items only.
+    expect(breakdown.abstentionRatePct).toBeCloseTo(42.86, 2);
+  });
+
+  it("treats only correct abstentions as trap abstentions", () => {
+    const results: EvaluationResultRecord[] = [
+      makeResult({
+        id: "t1",
+        goldAnswer: " unanswered ",
+        outcome: "correct",
+        isAbstention: false,
+      }),
+      makeResult({
+        id: "t2",
+        goldAnswer: "Unanswered",
+        outcome: "correct",
+        isAbstention: true,
+      }),
+      makeResult({
+        id: "a1",
+        goldAnswer: "A",
+        outcome: "correct",
+        isAbstention: true,
+      }),
+    ];
+    const breakdown = computeScoreBreakdown(results);
+    expect(breakdown.trapCount).toBe(2);
+    expect(breakdown.answerableCount).toBe(1);
+    expect(breakdown.trapAbstentionCount).toBe(1);
+    expect(breakdown.overRefusalCount).toBe(0);
+    expect(breakdown.overRefusalRatePct).toBe(0);
+  });
+
+  it("reports a zero over-refusal rate when there are no answerable items", () => {
+    const breakdown = computeScoreBreakdown([
+      makeResult({
+        goldAnswer: "UNANSWERED",
+        outcome: "correct",
+        isAbstention: true,
+      }),
+      makeResult({ goldAnswer: "UNANSWERED", outcome: "unanswered" }),
+    ]);
+    expect(breakdown.answerableCount).toBe(0);
+    expect(breakdown.trapCount).toBe(2);
+    expect(breakdown.overRefusalCount).toBe(0);
+    expect(breakdown.overRefusalRatePct).toBe(0);
+  });
+
+  it("detects trap items case-insensitively with surrounding whitespace", () => {
+    expect(isTrapResult(makeResult({ goldAnswer: "UNANSWERED" }))).toBe(true);
+    expect(isTrapResult(makeResult({ goldAnswer: " unanswered " }))).toBe(
+      true
+    );
+    expect(isTrapResult(makeResult({ goldAnswer: "Unanswered" }))).toBe(true);
+    expect(isTrapResult(makeResult({ goldAnswer: "A" }))).toBe(false);
+    expect(isTrapResult(makeResult({ goldAnswer: "UNANSWEREDX" }))).toBe(
+      false
+    );
   });
 });
 

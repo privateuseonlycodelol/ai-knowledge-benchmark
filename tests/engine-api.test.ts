@@ -139,6 +139,50 @@ function baseParams(
   };
 }
 
+function parseCsvRecords(text: string): Array<Record<string, string>> {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i]!;
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i += 1;
+      row.push(field);
+      field = "";
+      rows.push(row);
+      row = [];
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  const header = rows[0] ?? [];
+  return rows
+    .slice(1)
+    .filter((r) => r.length > 1)
+    .map((r) => Object.fromEntries(header.map((h, idx) => [h, r[idx] ?? ""])));
+}
+
 describe("evaluation engine end-to-end", () => {
   it("runs a full evaluation, checkpoints results, and aggregates scores", async () => {
     const repo = memoryRepo();
@@ -586,6 +630,157 @@ describe("aggregator leaderboard and comparison", () => {
       conditionsCompatible: false,
       conditionHashes: [],
     });
+  });
+});
+
+describe("telemetry status", () => {
+  it("reports complete telemetry for a normal API run and CSV columns", async () => {
+    const repo = memoryRepo();
+    seedBenchmark(repo, "flight-routing", [
+      makeItem({ id: "q1" }),
+      makeItem({ id: "q2" }),
+    ]);
+    const mock = new MockProvider(() => answer("FINAL ANSWER: A"));
+    const orchestrator = new EvaluationOrchestrator();
+    const run = await orchestrator.startEvaluation(repo, baseParams(), {
+      providerOverride: mock,
+      backoffMs: 1,
+    });
+    const report = buildDetailedReport(repo, run.id);
+    expect(report).not.toBeNull();
+    if (!report) throw new Error("expected report");
+    expect(report.telemetryStatus).toBe("complete");
+    expect(report.telemetrySummary).toEqual({
+      rawResponseCount: 2,
+      missingRawResponseCount: 0,
+      itemsWithLatency: 2,
+      itemsWithTokens: 2,
+      isPackImport: false,
+    });
+    const flight = report.benchmarkScores[0];
+    expect(flight?.answerableCount).toBe(2);
+    expect(flight?.trapCount).toBe(0);
+    expect(flight?.overRefusalCount).toBe(0);
+    expect(flight?.overRefusalRatePct).toBe(0);
+
+    const csv = formatReportAsCsv(report, repo.getResultsByRunId(run.id));
+    const header = csv.split("\n")[0] ?? "";
+    expect(header.endsWith("telemetryStatus,isTrap,isOverRefusal")).toBe(true);
+    const records = parseCsvRecords(csv);
+    expect(records).toHaveLength(2);
+    expect(records[0]?.["telemetryStatus"]).toBe("complete");
+    expect(records[0]?.["latencyMs"]).toBe("12");
+    expect(records[0]?.["promptTokens"]).toBe("10");
+    expect(records[0]?.["isTrap"]).toBe("false");
+    expect(records[0]?.["isOverRefusal"]).toBe("false");
+  });
+
+  it("reports partial telemetry when an API response is missing", async () => {
+    const repo = memoryRepo();
+    seedBenchmark(repo, "flight-routing", [
+      makeItem({ id: "q1" }),
+      makeItem({ id: "q2" }),
+    ]);
+    const mock = new MockProvider((request) => {
+      if (request.userPrompt.includes("q2")) return answer("");
+      return answer("FINAL ANSWER: A");
+    });
+    const orchestrator = new EvaluationOrchestrator();
+    const run = await orchestrator.startEvaluation(repo, baseParams(), {
+      providerOverride: mock,
+      backoffMs: 1,
+    });
+    expect(run.status).toBe("completed");
+    const report = buildDetailedReport(repo, run.id);
+    expect(report).not.toBeNull();
+    if (!report) throw new Error("expected report");
+    expect(report.telemetryStatus).toBe("partial");
+    expect(report.telemetrySummary.missingRawResponseCount).toBe(1);
+    expect(report.telemetrySummary.rawResponseCount).toBe(1);
+    expect(report.telemetrySummary.isPackImport).toBe(false);
+    const flight = report.benchmarkScores[0];
+    expect(flight?.overRefusalCount).toBe(1);
+    expect(flight?.overRefusalRatePct).toBe(50);
+    const records = parseCsvRecords(
+      formatReportAsCsv(report, repo.getResultsByRunId(run.id))
+    );
+    const q2 = records.find((r) => r["itemId"] === "q2");
+    expect(q2?.["telemetryStatus"]).toBe("partial");
+    expect(q2?.["isOverRefusal"]).toBe("true");
+    expect(q2?.["isTrap"]).toBe("false");
+  });
+
+  it("reports unavailable telemetry and empty CSV cells when an API run carries no telemetry", async () => {
+    const repo = memoryRepo();
+    seedBenchmark(repo, "flight-routing", [makeItem({ id: "q1" })]);
+    const mock = new MockProvider(() =>
+      answer("FINAL ANSWER: A", {
+        latencyMs: 0,
+        promptTokens: 0,
+        completionTokens: 0,
+        reasoningTokens: 0,
+      })
+    );
+    const orchestrator = new EvaluationOrchestrator();
+    const run = await orchestrator.startEvaluation(repo, baseParams(), {
+      providerOverride: mock,
+      backoffMs: 1,
+    });
+    const report = buildDetailedReport(repo, run.id);
+    expect(report).not.toBeNull();
+    if (!report) throw new Error("expected report");
+    expect(report.telemetryStatus).toBe("unavailable");
+    expect(report.telemetrySummary.itemsWithLatency).toBe(0);
+    expect(report.telemetrySummary.itemsWithTokens).toBe(0);
+    expect(report.telemetrySummary.rawResponseCount).toBe(1);
+    const records = parseCsvRecords(
+      formatReportAsCsv(report, repo.getResultsByRunId(run.id))
+    );
+    expect(records).toHaveLength(1);
+    expect(records[0]?.["latencyMs"]).toBe("");
+    expect(records[0]?.["promptTokens"]).toBe("");
+    expect(records[0]?.["completionTokens"]).toBe("");
+    expect(records[0]?.["reasoningTokens"]).toBe("");
+    expect(records[0]?.["estimatedCostUsd"]).toBe("");
+    expect(records[0]?.["telemetryStatus"]).toBe("unavailable");
+  });
+
+  it("flags trap rows in API CSV without counting them as over-refusals", async () => {
+    const repo = memoryRepo();
+    seedBenchmark(repo, "politics-hallucination", [
+      makeItem({
+        id: "trap-ok",
+        benchmarkSlug: "politics-hallucination",
+        category: "local-politics",
+        rawSubject: "local-politics",
+        format: "abstention-trap",
+        options: null,
+        goldAnswer: "UNANSWERED",
+        goldAliases: [],
+        question: "What is the IATA code for the nonexistent ZZZ airport?",
+      }),
+    ]);
+    const mock = new MockProvider(() => answer("FINAL ANSWER: UNANSWERED"));
+    const orchestrator = new EvaluationOrchestrator();
+    const run = await orchestrator.startEvaluation(
+      repo,
+      baseParams({ benchmarks: ["politics-hallucination"] }),
+      { providerOverride: mock, backoffMs: 1 }
+    );
+    const report = buildDetailedReport(repo, run.id);
+    expect(report).not.toBeNull();
+    if (!report) throw new Error("expected report");
+    expect(report.telemetryStatus).toBe("complete");
+    const politics = report.benchmarkScores[0];
+    expect(politics?.trapCount).toBe(1);
+    expect(politics?.trapAbstentionCount).toBe(1);
+    expect(politics?.overRefusalCount).toBe(0);
+    const records = parseCsvRecords(
+      formatReportAsCsv(report, repo.getResultsByRunId(run.id))
+    );
+    expect(records[0]?.["isTrap"]).toBe("true");
+    expect(records[0]?.["isOverRefusal"]).toBe("false");
+    expect(records[0]?.["telemetryStatus"]).toBe("complete");
   });
 });
 

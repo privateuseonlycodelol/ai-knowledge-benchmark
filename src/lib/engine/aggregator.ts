@@ -14,6 +14,7 @@ import type {
   LeaderboardEntry,
   ProviderId,
   RunStatus,
+  TelemetryStatus,
   VerificationSource,
 } from "../domain/types";
 import type { BenchmarkRepository } from "../db/repository";
@@ -21,6 +22,7 @@ import {
   computeAggregateScore,
   computeEvidenceTierBreakdown,
   computeScoreBreakdown,
+  isTrapResult,
 } from "../scoring/statistics";
 
 export type ExternalResultWithVerification = ExternalReportedResult & {
@@ -174,6 +176,59 @@ function analyzeFailurePatterns(
   }));
 }
 
+export function computeTelemetryStatus(
+  run: EvaluationRunRecord,
+  results: EvaluationResultRecord[]
+): { status: TelemetryStatus; summary: DetailedEvaluationReport["telemetrySummary"] } {
+  const isPackImport =
+    run.condition.promptTemplateVersion.startsWith("pack-") ||
+    (run.notes ?? "").toLowerCase().includes("prompt-pack");
+  let rawResponseCount = 0;
+  let missingRawResponseCount = 0;
+  let itemsWithLatency = 0;
+  let itemsWithTokens = 0;
+  let nonErrorCount = 0;
+  for (const result of results) {
+    if (result.rawResponse.trim().length > 0) rawResponseCount += 1;
+    if (result.outcome !== "error") {
+      nonErrorCount += 1;
+      if (result.rawResponse.trim().length === 0) {
+        missingRawResponseCount += 1;
+      }
+    }
+    if (result.latencyMs > 0) itemsWithLatency += 1;
+    if (
+      result.promptTokens + result.completionTokens + result.reasoningTokens >
+      0
+    ) {
+      itemsWithTokens += 1;
+    }
+  }
+  const summary: DetailedEvaluationReport["telemetrySummary"] = {
+    rawResponseCount,
+    missingRawResponseCount,
+    itemsWithLatency,
+    itemsWithTokens,
+    isPackImport,
+  };
+  let status: TelemetryStatus;
+  if (
+    results.length === 0 ||
+    (itemsWithLatency === 0 && itemsWithTokens === 0)
+  ) {
+    status = "unavailable";
+  } else if (
+    missingRawResponseCount > 0 ||
+    (!isPackImport &&
+      (itemsWithLatency < nonErrorCount || itemsWithTokens < nonErrorCount))
+  ) {
+    status = "partial";
+  } else {
+    status = "complete";
+  }
+  return { status, summary };
+}
+
 export function buildDetailedReport(
   repo: BenchmarkRepository,
   runId: string,
@@ -223,6 +278,7 @@ export function buildDetailedReport(
   }
 
   const sampleLimit = opts?.sampleLimit ?? opts?.sampleResultsLimit ?? 10;
+  const telemetry = computeTelemetryStatus(run, results);
   return {
     run,
     aggregate: scored.aggregate,
@@ -236,6 +292,8 @@ export function buildDetailedReport(
       deltaFromMeanPct,
     },
     sampleResults: results.slice(0, Math.max(0, sampleLimit)),
+    telemetryStatus: telemetry.status,
+    telemetrySummary: telemetry.summary,
   };
 }
 
@@ -568,9 +626,16 @@ export function formatReportAsCsv(
     "promptSent",
     "rawResponse",
     "createdAt",
+    "telemetryStatus",
+    "isTrap",
+    "isOverRefusal",
   ];
   const lines = [header.join(",")];
+  const telemetryUnavailable = report.telemetryStatus === "unavailable";
+  const unavailableZero = (value: number): number | null =>
+    telemetryUnavailable && value === 0 ? null : value;
   for (const result of results) {
+    const trap = isTrapResult(result);
     lines.push(
       [
         report.run.id,
@@ -585,15 +650,18 @@ export function formatReportAsCsv(
         result.goldAnswer,
         result.gradingMethod,
         result.gradingNotes,
-        result.latencyMs,
-        result.promptTokens,
-        result.completionTokens,
-        result.reasoningTokens,
-        result.estimatedCostUsd,
+        unavailableZero(result.latencyMs),
+        unavailableZero(result.promptTokens),
+        unavailableZero(result.completionTokens),
+        unavailableZero(result.reasoningTokens),
+        unavailableZero(result.estimatedCostUsd),
         result.errorMessage,
         result.promptSent,
         result.rawResponse,
         result.createdAt,
+        report.telemetryStatus ?? null,
+        trap,
+        !trap && result.outcome === "unanswered",
       ]
         .map(csvCell)
         .join(",")

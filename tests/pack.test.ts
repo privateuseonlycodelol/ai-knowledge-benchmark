@@ -8,7 +8,10 @@ import {
   importPackResponses,
   parsePackResponses,
 } from "../src/lib/engine/pack";
-import { buildLeaderboard } from "../src/lib/engine/aggregator";
+import {
+  buildLeaderboard,
+  formatReportAsCsv,
+} from "../src/lib/engine/aggregator";
 import {
   PROMPT_TEMPLATE_VERSION,
   buildEvaluationCondition,
@@ -25,6 +28,52 @@ function memoryRepo(): BenchmarkRepository {
   const repo = createRepository(":memory:");
   openRepos.push(repo);
   return repo;
+}
+
+function parseCsvRecords(text: string): Array<Record<string, string>> {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i]!;
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i += 1;
+      row.push(field);
+      field = "";
+      rows.push(row);
+      row = [];
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  const header = rows[0] ?? [];
+  return rows
+    .slice(1)
+    .filter((r) => r.length > 1)
+    .map((r) =>
+      Object.fromEntries(header.map((h, idx) => [h, r[idx] ?? ""]))
+    );
 }
 
 afterEach(() => {
@@ -435,5 +484,146 @@ describe("importPackResponses", () => {
       })
     ).toThrow(/Unknown benchmark item/);
     expect(repo.listRuns()).toHaveLength(0);
+  });
+});
+
+describe("pack telemetry status and CSV export", () => {
+  it("marks plain pack imports unavailable and exports empty telemetry cells", () => {
+    const repo = memoryRepo();
+    seedFlight(repo);
+    const pack = generatePromptPack(repo, {
+      benchmarks: ["flight-routing"],
+      sampleSizePerBenchmark: null,
+    });
+    const result = importPackResponses(repo, {
+      modelId: "pack-telemetry-model",
+      providerId: "openai",
+      sourceMode: "web_interface",
+      benchmarks: pack.benchmarks,
+      datasetVersions: pack.datasetVersions,
+      itemIds: pack.items.map((i) => i.itemId),
+      rawOutput: [
+        "[Q1 | ITEM:flight-q1]",
+        "FINAL ANSWER: A",
+        "[Q2 | ITEM:flight-q2]",
+        "FINAL ANSWER: B",
+      ].join("\n"),
+    });
+    expect(result.report.telemetryStatus).toBe("unavailable");
+    expect(result.report.telemetrySummary).toEqual({
+      rawResponseCount: 2,
+      missingRawResponseCount: 1,
+      itemsWithLatency: 0,
+      itemsWithTokens: 0,
+      isPackImport: true,
+    });
+
+    const csv = formatReportAsCsv(
+      result.report,
+      repo.getResultsByRunId(result.run.id)
+    );
+    const header = csv.split("\n")[0] ?? "";
+    expect(header.startsWith("runId,modelId,benchmarkSlug")).toBe(true);
+    expect(header.endsWith("telemetryStatus,isTrap,isOverRefusal")).toBe(
+      true
+    );
+    const records = parseCsvRecords(csv);
+    expect(records).toHaveLength(3);
+    const q1 = records.find((r) => r["itemId"] === "flight-q1");
+    const q3 = records.find((r) => r["itemId"] === "flight-q3");
+    expect(q1?.["telemetryStatus"]).toBe("unavailable");
+    expect(q1?.["latencyMs"]).toBe("");
+    expect(q1?.["promptTokens"]).toBe("");
+    expect(q1?.["completionTokens"]).toBe("");
+    expect(q1?.["reasoningTokens"]).toBe("");
+    expect(q1?.["estimatedCostUsd"]).toBe("");
+    expect(q1?.["isTrap"]).toBe("false");
+    expect(q1?.["isOverRefusal"]).toBe("false");
+    expect(q3?.["outcome"]).toBe("unanswered");
+    expect(q3?.["isOverRefusal"]).toBe("true");
+    expect(q3?.["isTrap"]).toBe("false");
+  });
+
+  it("keeps provided structured pack latency in the CSV export", () => {
+    const repo = memoryRepo();
+    seedFlight(repo);
+    const pack = generatePromptPack(repo, {
+      benchmarks: ["flight-routing"],
+      sampleSizePerBenchmark: 2,
+    });
+    const result = importPackResponses(repo, {
+      modelId: "structured-telemetry-model",
+      providerId: "gemini",
+      sourceMode: "manual_import",
+      benchmarks: pack.benchmarks,
+      datasetVersions: pack.datasetVersions,
+      itemIds: pack.items.map((i) => i.itemId),
+      structuredResponses: [
+        { itemId: "flight-q1", rawResponse: "FINAL ANSWER: A", latencyMs: 40 },
+        { itemId: "flight-q2", rawResponse: "FINAL ANSWER: B", latencyMs: 60 },
+      ],
+    });
+    expect(result.report.telemetrySummary.itemsWithLatency).toBe(2);
+    expect(result.report.telemetrySummary.itemsWithTokens).toBe(0);
+    expect(result.report.telemetrySummary.isPackImport).toBe(true);
+    expect(result.report.telemetryStatus).toBe("complete");
+    const records = parseCsvRecords(
+      formatReportAsCsv(result.report, repo.getResultsByRunId(result.run.id))
+    );
+    expect(records.find((r) => r["itemId"] === "flight-q1")?.["latencyMs"]).toBe(
+      "40"
+    );
+    expect(records.find((r) => r["itemId"] === "flight-q2")?.["latencyMs"]).toBe(
+      "60"
+    );
+    expect(
+      records.find((r) => r["itemId"] === "flight-q1")?.["telemetryStatus"]
+    ).toBe("complete");
+  });
+
+  it("flags trap rows in CSV without counting them as over-refusals", () => {
+    const repo = memoryRepo();
+    seedBenchmark(repo, "politics-hallucination", [
+      makeItem({
+        id: "trap-only",
+        benchmarkSlug: "politics-hallucination",
+        category: "local-politics",
+        rawSubject: "local-politics",
+        format: "abstention-trap",
+        options: null,
+        goldAnswer: "UNANSWERED",
+        goldAliases: [],
+        question: "What is the IATA code for the nonexistent ZZZ airport?",
+      }),
+    ]);
+    const pack = generatePromptPack(repo, {
+      benchmarks: ["politics-hallucination"],
+      sampleSizePerBenchmark: null,
+    });
+    const result = importPackResponses(repo, {
+      modelId: "trap-pack-model",
+      providerId: "deepseek",
+      sourceMode: "manual_import",
+      benchmarks: pack.benchmarks,
+      datasetVersions: pack.datasetVersions,
+      itemIds: pack.items.map((i) => i.itemId),
+      rawOutput: "[Q1 | ITEM:trap-only]\nFINAL ANSWER: UNANSWERED",
+    });
+    const politics = result.report.benchmarkScores.find(
+      (s) => s.benchmarkSlug === "politics-hallucination"
+    );
+    expect(politics?.trapCount).toBe(1);
+    expect(politics?.trapAbstentionCount).toBe(1);
+    expect(politics?.answerableCount).toBe(0);
+    expect(politics?.overRefusalCount).toBe(0);
+    expect(politics?.overRefusalRatePct).toBe(0);
+    const records = parseCsvRecords(
+      formatReportAsCsv(result.report, repo.getResultsByRunId(result.run.id))
+    );
+    expect(records).toHaveLength(1);
+    expect(records[0]?.["isTrap"]).toBe("true");
+    expect(records[0]?.["isOverRefusal"]).toBe("false");
+    expect(records[0]?.["telemetryStatus"]).toBe("unavailable");
+    expect(records[0]?.["latencyMs"]).toBe("");
   });
 });

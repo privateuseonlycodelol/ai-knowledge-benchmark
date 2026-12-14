@@ -28,6 +28,9 @@ const OPENFLIGHTS_ROUTES_URL =
 const REST_COUNTRIES_ALL_URL =
   "https://restcountries.com/v3.1/all?fields=name,cca2,cca3,capital,region,subregion,currencies,languages,borders,car";
 
+export const COUNTRY_QUIZ_CLIMATE_START_DATE = "2015-01-01";
+export const COUNTRY_QUIZ_CLIMATE_END_DATE = "2024-12-31";
+
 const MONTH_NAMES = [
   "January",
   "February",
@@ -1056,7 +1059,7 @@ async function generateCapitalClimateItems(
     2
   )}&longitude=${lon.toFixed(
     2
-  )}&start_date=2024-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=UTC`;
+  )}&start_date=${COUNTRY_QUIZ_CLIMATE_START_DATE}&end_date=${COUNTRY_QUIZ_CLIMATE_END_DATE}&daily=temperature_2m_mean,precipitation_sum&timezone=UTC`;
   const res = await fetchWithTimeout(url, 10000);
   if (!res.ok) {
     throw new Error(`Open-Meteo returned HTTP ${res.status}`);
@@ -1076,6 +1079,11 @@ async function generateCapitalClimateItems(
   const monthTempSum = new Array<number>(12).fill(0);
   const monthTempCnt = new Array<number>(12).fill(0);
   const monthPrecipSum = new Array<number>(12).fill(0);
+  const monthPrecipCnt = new Array<number>(12).fill(0);
+  const monthPrecipYears: Array<Set<number>> = Array.from(
+    { length: 12 },
+    () => new Set<number>()
+  );
 
   for (let i = 0; i < times.length; i += 1) {
     const monthIdx = Number(times[i]!.slice(5, 7)) - 1;
@@ -1088,12 +1096,24 @@ async function generateCapitalClimateItems(
     const p = precips[i];
     if (typeof p === "number" && Number.isFinite(p)) {
       monthPrecipSum[monthIdx] = (monthPrecipSum[monthIdx] ?? 0) + p;
+      monthPrecipCnt[monthIdx] = (monthPrecipCnt[monthIdx] ?? 0) + 1;
+      const year = Number(times[i]!.slice(0, 4));
+      if (Number.isFinite(year)) monthPrecipYears[monthIdx]!.add(year);
     }
   }
 
   const monthMeans = monthTempSum.map((sum, idx) =>
     monthTempCnt[idx]! > 0 ? sum / monthTempCnt[idx]! : NaN
   );
+  // Monthly precipitation sums span every year in the window, so normalize
+  // by the number of distinct years observed for that calendar month.
+  // Fall back to an average-days-per-month divisor when years are absent.
+  const monthPrecipMeans = monthPrecipSum.map((sum, idx) => {
+    const yearCount = monthPrecipYears[idx]!.size;
+    if (yearCount > 0) return sum / yearCount;
+    const cnt = monthPrecipCnt[idx] ?? 0;
+    return cnt > 0 ? sum / (cnt / 30.44) : NaN;
+  });
   if (monthMeans.some((m) => !Number.isFinite(m))) return [];
 
   let warmestIdx = 0;
@@ -1136,8 +1156,15 @@ async function generateCapitalClimateItems(
         format: "mcq",
         numericTolerance: null,
         metadata: {
-          source: "Open-Meteo ERA5 (2024)",
+          source: "Open-Meteo ERA5 climate normals (2015-2024)",
+          climateWindow: `${COUNTRY_QUIZ_CLIMATE_START_DATE}..${COUNTRY_QUIZ_CLIMATE_END_DATE}`,
           meanTempC: Math.round(monthMeans[warmestIdx]! * 10) / 10,
+          ...(Number.isFinite(monthPrecipMeans[warmestIdx])
+            ? {
+                meanPrecipMm:
+                  Math.round((monthPrecipMeans[warmestIdx] ?? 0) * 10) / 10,
+              }
+            : {}),
         },
       });
     }
@@ -1170,8 +1197,15 @@ async function generateCapitalClimateItems(
         format: "mcq",
         numericTolerance: null,
         metadata: {
-          source: "Open-Meteo ERA5 (2024)",
+          source: "Open-Meteo ERA5 climate normals (2015-2024)",
+          climateWindow: `${COUNTRY_QUIZ_CLIMATE_START_DATE}..${COUNTRY_QUIZ_CLIMATE_END_DATE}`,
           meanTempC: Math.round(monthMeans[coldestIdx]! * 10) / 10,
+          ...(Number.isFinite(monthPrecipMeans[coldestIdx])
+            ? {
+                meanPrecipMm:
+                  Math.round((monthPrecipMeans[coldestIdx] ?? 0) * 10) / 10,
+              }
+            : {}),
         },
       });
     }

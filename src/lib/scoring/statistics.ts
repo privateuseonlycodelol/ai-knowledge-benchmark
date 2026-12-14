@@ -90,6 +90,10 @@ export function normalizeChanceAdjusted(
   return round2(clamp(adjusted, 0, 100));
 }
 
+export function isTrapResult(result: EvaluationResultRecord): boolean {
+  return result.goldAnswer.trim().toUpperCase() === "UNANSWERED";
+}
+
 export function computeScoreBreakdown(
   results: EvaluationResultRecord[],
   chanceBaseline: number = 0
@@ -102,12 +106,25 @@ export function computeScoreBreakdown(
   let latencySum = 0;
   let totalTokens = 0;
   let estimatedCostUsd = 0;
+  let answerableCount = 0;
+  let trapCount = 0;
+  let trapAbstentionCount = 0;
+  let overRefusalCount = 0;
 
   for (const result of results) {
     if (result.outcome === "correct") correct += 1;
     else if (result.outcome === "incorrect") incorrect += 1;
     else if (result.outcome === "unanswered") unanswered += 1;
     else errors += 1;
+    if (isTrapResult(result)) {
+      trapCount += 1;
+      if (result.outcome === "correct" && result.isAbstention === true) {
+        trapAbstentionCount += 1;
+      }
+    } else {
+      answerableCount += 1;
+      if (result.outcome === "unanswered") overRefusalCount += 1;
+    }
     latencySum += result.latencyMs;
     totalTokens +=
       result.promptTokens + result.completionTokens + result.reasoningTokens;
@@ -128,6 +145,14 @@ export function computeScoreBreakdown(
       total > 0 ? round2((incorrect / total) * 100) : 0,
     abstentionRatePct:
       total > 0 ? round2((unanswered / total) * 100) : 0,
+    answerableCount,
+    trapCount,
+    trapAbstentionCount,
+    overRefusalCount,
+    overRefusalRatePct:
+      answerableCount > 0
+        ? round2((overRefusalCount / answerableCount) * 100)
+        : 0,
     ci95: wilsonConfidenceInterval(correct, total),
     avgLatencyMs: total > 0 ? round2(latencySum / total) : 0,
     totalTokens,

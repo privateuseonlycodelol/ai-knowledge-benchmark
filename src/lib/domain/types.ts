@@ -48,6 +48,8 @@ export type RunStatus =
 
 export type ItemOutcome = "correct" | "incorrect" | "unanswered" | "error";
 
+export type TelemetryStatus = "complete" | "partial" | "unavailable";
+
 export interface BenchmarkDefinition {
   slug: BenchmarkSlug;
   name: string;
@@ -195,6 +197,11 @@ export interface ScoreBreakdown {
   normalizedPct: number; // chance-adjusted 0..100
   hallucinationRatePct: number; // incorrect / total * 100
   abstentionRatePct: number; // unanswered / total * 100
+  answerableCount: number; // items where goldAnswer is not UNANSWERED
+  trapCount: number; // items where goldAnswer is UNANSWERED
+  trapAbstentionCount: number; // trap items answered correctly via abstention
+  overRefusalCount: number; // answerable items left unanswered
+  overRefusalRatePct: number; // overRefusalCount / answerableCount * 100
   ci95: ConfidenceInterval;
   avgLatencyMs: number;
   totalTokens: number;
@@ -293,6 +300,14 @@ export interface DetailedEvaluationReport {
     deltaFromMeanPct: number | null;
   };
   sampleResults: EvaluationResultRecord[];
+  telemetryStatus: TelemetryStatus;
+  telemetrySummary: {
+    rawResponseCount: number;
+    missingRawResponseCount: number;
+    itemsWithLatency: number;
+    itemsWithTokens: number;
+    isPackImport: boolean;
+  };
 }
 
 export interface CountryQuizRecord {
