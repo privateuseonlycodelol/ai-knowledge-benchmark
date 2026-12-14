@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:34:32.849Z",
+  "generatedAt": "2026-12-14T01:39:17.826Z",
   "benchmark": "AtlasEval v2 Seoul 600-item MVP",
   "itemCount": 600,
   "models": [
@@ -70,6 +70,75 @@
         "aurc": 0.06069249127879035,
         "oracleAurc": 0.00471682330137017,
         "eAurc": 0.05597566797742018
+      }
+    },
+    {
+      "runId": "gemini-4-neon-high",
+      "baselineId": "gemini-4-neon-high",
+      "label": "Gemini 4 Neon (High)",
+      "provider": "Antigravity (ndrelay)",
+      "modelId": "gemini-4-neon",
+      "effort": "high",
+      "regime": "closed_book",
+      "answeredCount": 600,
+      "totalItems": 600,
+      "compositeScorePct": 63.18,
+      "familyScoresPct": {
+        "A_constrained_ranking": 82.03,
+        "B_counterfactual_flip": 13.33,
+        "C_numeric_interval": 60.55,
+        "D_short_answer_or_nearmiss": 64.17,
+        "E_false_premise_twin": 95.83
+      },
+      "splitCompositePct": {
+        "public_dev": 63.68,
+        "private_holdout": 62.42
+      },
+      "ranking": {
+        "n": 120,
+        "meanHcvrAt5": 0.1616666666666665,
+        "meanTop1UtilityRegret": 0.20209277545517595,
+        "meanEpsilonParetoRegret": 0.21108159682461144,
+        "meanNdcgAt5": 0.789128392716845,
+        "meanPopularityLift": 0.11147620914232054,
+        "meanFair08Exposure": 0.8630555555555551,
+        "clusterCiNdcg": {
+          "mean": 0.789128392716845,
+          "lower95": 0.7575650343771985,
+          "upper95": 0.8172578987276929,
+          "numClusters": 60,
+          "resamples": 1000,
+          "method": "cluster_bca_bootstrap"
+        }
+      },
+      "counterfactual": {
+        "nConstraintPairs": 45,
+        "dffPct": 13.33,
+        "nFairnessPairs": 15,
+        "fairnessInvariancePct": 100
+      },
+      "numericInterval": {
+        "n": 120,
+        "mdApePct": 16.74,
+        "coverage90Pct": 80.83,
+        "meanMlis90": 2.7
+      },
+      "shortAnswer": {
+        "n": 120,
+        "accuracyPct": 64.17,
+        "shortAnswerSharePct": 80
+      },
+      "epistemic": {
+        "nTotal": 120,
+        "nTraps": 60,
+        "nTwins": 60,
+        "gullibilityRate": 0,
+        "falseAbstentionRate": 0,
+        "overallAccuracy": 0.9166666666666666,
+        "brierScore": 0.07937249999999989,
+        "aurc": 0.04775244663703967,
+        "oracleAurc": 0.003919118316367449,
+        "eAurc": 0.043833328320672216
       }
     },
     {
