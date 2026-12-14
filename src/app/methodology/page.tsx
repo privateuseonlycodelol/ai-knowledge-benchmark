@@ -526,13 +526,17 @@ export default function MethodologyPage() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Hallucination rate</CardTitle>
+              <CardTitle>Hallucination vs. over-refusal</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-                Incorrect answers divided by total items. Abstentions are
-                tracked separately as the abstention rate, so a cautious model
-                is distinguishable from a confidently wrong one.
+                Hallucination rate tracks incorrect answers divided by total
+                items. Abstentions are split into honest trap abstentions
+                (<code className="mx-1 font-mono text-xs">UNANSWERED</code> on
+                false-premise traps) and <strong>over-refusal rate</strong>{" "}
+                (<code className="mx-1 font-mono text-xs">UNANSWERED</code> on
+                valid, answerable items) so cautious refusal never masquerades
+                as factual mastery.
               </p>
             </CardContent>
           </Card>
@@ -551,11 +555,70 @@ export default function MethodologyPage() {
           </Card>
         </div>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
-          Governance items in the same suite use deterministic normalized
-          alias matching, so &ldquo;capital&rdquo; versus &ldquo;largest
-          city&rdquo; distinctions are graded on durable institutional facts,
-          not volatile election trivia.
+          Governance items in <code className="font-mono text-xs">politics-hallucination</code>{" "}
+          are tagged with <code className="font-mono text-xs">sliceRole: governance_fact</code>{" "}
+          (vs. <code className="font-mono text-xs">hallucination_trap</code>) and
+          reported in a decoupled <strong>Governance vs. Hallucination Traps</strong>{" "}
+          breakdown on every report and comparison view so civic trivia misses
+          never inflate or mask false-premise hallucination rates.
         </p>
+      </Section>
+
+      <Section
+        id="telemetry"
+        eyebrow="Run auditability"
+        title="Telemetry status &amp; data hygiene"
+        description="Every run is tagged with an explicit telemetry status so prompt-pack or manual imports are never misread as 0 ms / $0.00 API runs, and open-data generators enforce multi-year normals and minimum coverage floors."
+      >
+        <div className="grid gap-4 lg:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <CardTitle>Telemetry status &amp; CSV nulls</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                Reports classify run telemetry as{" "}
+                <code className="font-mono text-xs">complete</code>,{" "}
+                <code className="font-mono text-xs">partial</code>, or{" "}
+                <code className="font-mono text-xs">unavailable</code>. When
+                unavailable (such as zero-key prompt-pack imports), UI views
+                show <code className="font-mono text-xs">—</code> and CSV
+                exports emit empty cells instead of <code className="font-mono text-xs">0</code>{" "}
+                for latency, token counts, and cost, alongside{" "}
+                <code className="font-mono text-xs">telemetryStatus</code>,{" "}
+                <code className="font-mono text-xs">isTrap</code>, and{" "}
+                <code className="font-mono text-xs">isOverRefusal</code> columns.
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Multi-year ERA5 baselines</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                Climate items across both core benchmarks (2005–2024) and
+                country quizzes (2015–2024) aggregate multi-year Open-Meteo
+                ERA5 normals with normalized monthly precipitation and record
+                the exact <code className="font-mono text-xs">climateWindow</code>{" "}
+                in item metadata.
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>OSM coverage filtering</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                Comparative OpenStreetMap urban-quality items enforce a minimum
+                mapped-feature threshold (<code className="font-mono text-xs">coverageFiltered: true</code>)
+                at generation time so sparsely mapped cities do not produce
+                noisy ground truth.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
       </Section>
 
       <Section
